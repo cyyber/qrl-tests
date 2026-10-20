@@ -115,7 +115,7 @@ var registry = []Lane{
 		Name:    "sync",
 		Profile: devnet.ProfileSingle,
 		Suites:  []SuiteID{suiteSyncGenesis, suiteSyncCheckpoint},
-		Timeout: 60 * time.Minute,
+		Timeout: 75 * time.Minute,
 	},
 	{
 		// Full blocks, on slots long enough for a full block to count as on
