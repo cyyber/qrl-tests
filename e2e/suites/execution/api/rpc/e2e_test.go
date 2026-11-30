@@ -85,6 +85,7 @@ var _ = ginkgo.Describe(
 			sender common.Address
 			// emitter is an EventEmitter the suite deployed.
 			emitter common.Address
+			binding *contracts.EventEmitter
 			// account is the account the node manages through clef, which
 			// signs for it. The shared wallet is not one of the node's.
 			account common.Address
@@ -137,7 +138,7 @@ var _ = ginkgo.Describe(
 			auth.Context = ctx
 			var deployment *types.Transaction
 			var err error
-			emitter, deployment, _, err = contracts.DeployEventEmitter(auth, node.Execution,
+			emitter, deployment, binding, err = contracts.DeployEventEmitter(auth, node.Execution,
 				big.NewInt(1), "rpc", []byte("deployed"),
 				contracts.EventEmitterRecord{Amount: big.NewInt(2), Recipient: node.Address, Tag: [64]byte{3}},
 				[]uint16{4, 5})
@@ -324,6 +325,26 @@ var _ = ginkgo.Describe(
 			expectCalls(ctx, node, emitter)
 		}, ginkgo.NodeTimeout(specTimeout))
 
+		ginkgo.It("reports block, pending transaction and log filter changes, a filter's logs, and no filter once uninstalled", func(ctx ginkgo.SpecContext) {
+			expectFilters(ctx, node, chain, emitter, binding)
+		}, ginkgo.NodeTimeout(specTimeout))
+
+		ginkgo.It("delivers new heads and pending transactions to WebSocket subscriptions", func(ctx ginkgo.SpecContext) {
+			expectSubscriptions(ctx, node, chain, recipient)
+		}, ginkgo.NodeTimeout(specTimeout))
+
+		ginkgo.It("creates the access list of a transfer and of a contract call", func(ctx ginkgo.SpecContext) {
+			expectAccessLists(ctx, node, recipient, emitter)
+		}, ginkgo.NodeTimeout(specTimeout))
+
+		ginkgo.It("fills a transaction, which the node's account signs and a block includes", func(ctx ginkgo.SpecContext) {
+			expectFilledAndSigned(ctx, node, account, recipient)
+		}, ginkgo.NodeTimeout(specTimeout))
+
+		ginkgo.It("signs a message with the node's account", func(ctx ginkgo.SpecContext) {
+			expectSignedMessage(ctx, node, account, recipient)
+		}, ginkgo.NodeTimeout(specTimeout))
+
 		ginkgo.It("suggests a gas price above the priority fee, and counts the node's peers", func(ctx ginkgo.SpecContext) {
 			tip := testsuite.MustSucceed(node.Execution.SuggestGasTipCap(ctx))
 			gomega.Expect(testsuite.MustSucceed(node.Execution.SuggestGasPrice(ctx)).Cmp(tip)).To(gomega.Equal(1))
@@ -372,6 +393,14 @@ func callObject(ctx context.Context, node *live.Node, method string, args ...any
 	var result map[string]any
 	gomega.Expect(node.Execution.Client().CallContext(ctx, &result, method, args...)).To(gomega.Succeed())
 	gomega.Expect(result).NotTo(gomega.BeNil(), "%s returned null", method)
+	return result
+}
+
+// call calls a method and decodes its result.
+func call[T any](ctx context.Context, node *live.Node, method string, args ...any) T {
+	ginkgo.GinkgoHelper()
+	var result T
+	gomega.Expect(node.Execution.Client().CallContext(ctx, &result, method, args...)).To(gomega.Succeed(), "%s%v", method, args)
 	return result
 }
 
