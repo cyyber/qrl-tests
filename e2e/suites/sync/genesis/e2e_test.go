@@ -3,7 +3,6 @@
 package genesis
 
 import (
-	"math/big"
 	"testing"
 	"time"
 
@@ -15,7 +14,6 @@ import (
 	"github.com/cyyber/qrl-tests/e2e/internal/testsuite"
 	ginkgo "github.com/onsi/ginkgo/v2"
 	gomega "github.com/onsi/gomega"
-	"github.com/theQRL/go-qrl/rpc"
 )
 
 const (
@@ -74,15 +72,7 @@ var _ = ginkgo.Describe(
 		ginkgo.It("has a finalized history to sync", func(ctx ginkgo.SpecContext) {
 			written = testsuite.MustSucceed(history.Write(ctx, source.Execution, source.Wallet, source.ChainID, historyPlan))
 
-			finalized := big.NewInt(int64(rpc.FinalizedBlockNumber))
-			gomega.Eventually(func(g gomega.Gomega) {
-				header, err := source.Execution.HeaderByNumber(ctx, finalized)
-				g.Expect(err).NotTo(gomega.HaveOccurred())
-				g.Expect(header.Number.Uint64()).To(gomega.BeNumerically(">=", finalizedBlocksBeforeSync))
-			}).WithContext(ctx).
-				WithTimeout(finalizedBlocksBeforeSync*chain.SlotDuration + 8*chain.EpochDuration).
-				WithPolling(chain.SlotDuration).
-				Should(gomega.Succeed())
+			testsuite.WaitForFinalizedBlock(ctx, source.Execution, chain, finalizedBlocksBeforeSync)
 		}, ginkgo.SpecTimeout(30*time.Minute))
 
 		ginkgo.It("syncs with gqrl in full mode and Qrysm from genesis", func(ctx ginkgo.SpecContext) {
