@@ -282,7 +282,7 @@ func expectRelayed(ctx context.Context, node *syncnode.Node, source *live.Node) 
 // receiptSummary is the part of a receipt both nodes must agree on.
 type receiptSummary struct {
 	Status            uint64
-	BlockHash         common.Hash
+	BlockHash         common.Hash512
 	BlockNumber       uint64
 	GasUsed           uint64
 	CumulativeGasUsed uint64

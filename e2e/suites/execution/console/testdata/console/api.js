@@ -8,7 +8,7 @@ check("block APIs agree", function () {
         throw new Error("unexpected qrl.blockNumber: " + blockNumber);
     }
     var block = qrl.getBlock(blockNumber);
-    requireHash("block hash", block.hash);
+    requireHash512("block hash", block.hash);
     requireAddress("block fee recipient", block.miner);
     if (block.number !== blockNumber) {
         throw new Error("block number mismatch: got " + block.number + ", want " + blockNumber);
@@ -70,8 +70,8 @@ check("header APIs agree with block data", function () {
     requireNonNegativeInteger("qrl.blockNumber", blockNumber);
     var block = qrl.getBlock(blockNumber);
     var header = qrl.getHeaderByNumber(blockNumber);
-    requireHash("header hash", header.hash);
-    requireHash("header parentHash", header.parentHash);
+    requireHash512("header hash", header.hash);
+    requireHash512("header parentHash", header.parentHash);
     requireAddress("header fee recipient", header.miner);
     requireHexQuantity("header number", header.number);
     if (header.hash !== block.hash || header.parentHash !== block.parentHash ||

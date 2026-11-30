@@ -43,7 +43,7 @@ func (node *Node) syncTo(ctx context.Context, head *types.Block) error {
 	}
 
 	// Without a beacon node there is no safe or finalized block to name.
-	forkchoice := map[string]common.Hash{
+	forkchoice := map[string]common.Hash512{
 		"headBlockHash":      head.Hash(),
 		"safeBlockHash":      {},
 		"finalizedBlockHash": {},
