@@ -3,7 +3,6 @@
 package checkpoint
 
 import (
-	"math/big"
 	"testing"
 	"time"
 
@@ -15,7 +14,6 @@ import (
 	"github.com/cyyber/qrl-tests/e2e/internal/testsuite"
 	ginkgo "github.com/onsi/ginkgo/v2"
 	gomega "github.com/onsi/gomega"
-	"github.com/theQRL/go-qrl/rpc"
 )
 
 const epochsFinalizedWhileStopped = 2
@@ -84,15 +82,7 @@ var _ = ginkgo.Describe(
 			written = testsuite.MustSucceed(history.Write(ctx, source.Execution, source.Wallet, source.ChainID, historyPlan))
 			writtenBy := testsuite.MustSucceed(source.Execution.BlockNumber(ctx))
 
-			finalized := big.NewInt(int64(rpc.FinalizedBlockNumber))
-			gomega.Eventually(func(g gomega.Gomega) {
-				header, err := source.Execution.HeaderByNumber(ctx, finalized)
-				g.Expect(err).NotTo(gomega.HaveOccurred())
-				g.Expect(header.Number.Uint64()).To(gomega.BeNumerically(">=", writtenBy))
-			}).WithContext(ctx).
-				WithTimeout(8 * chain.EpochDuration).
-				WithPolling(chain.SlotDuration).
-				Should(gomega.Succeed())
+			testsuite.WaitForFinalizedBlock(ctx, source.Execution, chain, writtenBy)
 		}, ginkgo.SpecTimeout(10*time.Minute))
 
 		// The beacon node starts at the checkpoint and holds no block before it,

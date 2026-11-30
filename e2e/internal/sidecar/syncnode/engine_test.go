@@ -20,7 +20,7 @@ type fakeEngine struct {
 
 	calls      []string
 	payload    map[string]json.RawMessage
-	forkchoice map[string]common.Hash
+	forkchoice map[string]common.Hash512
 }
 
 func (engine *fakeEngine) NewPayloadV2(payload map[string]json.RawMessage) map[string]string {
@@ -29,7 +29,7 @@ func (engine *fakeEngine) NewPayloadV2(payload map[string]json.RawMessage) map[s
 	return map[string]string{"status": engine.payloadStatus}
 }
 
-func (engine *fakeEngine) ForkchoiceUpdatedV2(forkchoice map[string]common.Hash, attributes *json.RawMessage) map[string]any {
+func (engine *fakeEngine) ForkchoiceUpdatedV2(forkchoice map[string]common.Hash512, attributes *json.RawMessage) map[string]any {
 	engine.calls = append(engine.calls, "forkchoiceUpdated")
 	engine.forkchoice = forkchoice
 	return map[string]any{"payloadStatus": map[string]string{"status": engine.headStatus}}
@@ -52,7 +52,7 @@ func engineNode(t *testing.T, engine *fakeEngine) *Node {
 func testBlock() *types.Block {
 	recipient := common.Address{7}
 	header := &types.Header{
-		ParentHash:  common.Hash{1},
+		ParentHash:  common.Hash512{1},
 		Coinbase:    common.Address{2},
 		Root:        common.Hash512{3},
 		ReceiptHash: common.Hash512{4},
@@ -83,7 +83,7 @@ func TestSyncTo(t *testing.T) {
 	require.Equal(t, []string{"newPayload", "forkchoiceUpdated"}, engine.calls)
 
 	var (
-		hash         common.Hash
+		hash         common.Hash512
 		number       hexutil.Uint64
 		transactions []hexutil.Bytes
 		withdrawals  types.Withdrawals
@@ -101,7 +101,7 @@ func TestSyncTo(t *testing.T) {
 	require.Len(t, withdrawals, 1)
 	require.Equal(t, uint64(3), withdrawals[0].Amount)
 
-	require.Equal(t, map[string]common.Hash{
+	require.Equal(t, map[string]common.Hash512{
 		"headBlockHash":      block.Hash(),
 		"safeBlockHash":      {},
 		"finalizedBlockHash": {},

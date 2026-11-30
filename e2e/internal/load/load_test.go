@@ -154,8 +154,8 @@ func (node *fakeNode) GetBlockByNumber(number rpc.BlockNumber, _ bool) map[strin
 
 	return map[string]any{
 		"number":           hexutil.Uint64(number),
-		"hash":             common.BigToHash(big.NewInt(int64(number) + 1)),
-		"parentHash":       common.Hash{},
+		"hash":             common.BigToHash512(big.NewInt(int64(number) + 1)),
+		"parentHash":       common.Hash512{},
 		"miner":            common.Address{},
 		"stateRoot":        common.Hash512{},
 		"transactionsRoot": common.Hash512{},
