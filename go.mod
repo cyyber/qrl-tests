@@ -171,4 +171,4 @@ require (
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 )
 
-replace github.com/theQRL/go-qrl => github.com/cyyber/go-qrl v0.3.2-0.20261125074538-62f912831028
+replace github.com/theQRL/go-qrl => github.com/cyyber/go-qrl v0.3.2-0.20261130064857-639acc545e0f
