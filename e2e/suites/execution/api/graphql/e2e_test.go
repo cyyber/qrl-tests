@@ -22,6 +22,7 @@ var recipient = common.BytesToAddress([]byte("graphql e2e recipient"))
 type liveFixture struct {
 	node    *live.Node
 	url     string
+	sender  common.Address
 	emitter common.Address
 
 	minedTx       *types.Transaction
@@ -53,6 +54,7 @@ var _ = ginkgo.Describe(
 
 			var wallet qrlwallet.Wallet
 			wallet, fixture.minedTx, fixture.receipt = testsuite.NewFundedWallet(ctx, fixture.node)
+			fixture.sender = common.Address(wallet.GetAddress())
 			fixture.sendPending(ctx, wallet)
 			fixture.deployEmitter(ctx)
 		}, ginkgo.NodeTimeout(5*time.Minute))
@@ -73,6 +75,17 @@ var _ = ginkgo.Describe(
 		ginkgo.Describe("logs", func() {
 			ginkgo.It("filters logs by address and topic", func(ctx ginkgo.SpecContext) { fixture.expectFilteredLogs(ctx) }, specTimeout)
 			ginkgo.It("finds no logs of another address", func(ctx ginkgo.SpecContext) { fixture.expectNoLogsOfAnotherAddress(ctx) }, specTimeout)
+		})
+
+		ginkgo.Describe("accounts", func() {
+			ginkgo.It("resolves an account", func(ctx ginkgo.SpecContext) { fixture.expectAccount(ctx) }, specTimeout)
+			ginkgo.It("resolves a contract", func(ctx ginkgo.SpecContext) { fixture.expectContract(ctx) }, specTimeout)
+		})
+
+		ginkgo.Describe("calls", func() {
+			ginkgo.It("runs a transfer and estimates its gas", func(ctx ginkgo.SpecContext) { fixture.expectTransferCall(ctx) }, specTimeout)
+			ginkgo.It("runs a contract call and estimates its gas", func(ctx ginkgo.SpecContext) { fixture.expectContractCall(ctx) }, specTimeout)
+			ginkgo.It("returns the revert data of a call that reverts", func(ctx ginkgo.SpecContext) { fixture.expectRevertedCall(ctx) }, specTimeout)
 		})
 	},
 )
