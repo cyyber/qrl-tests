@@ -9,6 +9,7 @@ import (
 	"github.com/cyyber/qrl-tests/e2e/internal/testsuite"
 	ginkgo "github.com/onsi/ginkgo/v2"
 	gomega "github.com/onsi/gomega"
+	"github.com/theQRL/go-qrl/common"
 	qrlwallet "github.com/theQRL/go-qrl/crypto/pqcrypto/wallet"
 )
 
@@ -25,6 +26,7 @@ var _ = ginkgo.BeforeSuite(func(ctx ginkgo.SpecContext) {
 
 	var wallet qrlwallet.Wallet
 	wallet, minedTx, receipt = testsuite.NewFundedWallet(ctx, node)
+	sender = common.Address(wallet.GetAddress())
 	sendPending(ctx, wallet)
 	deployEmitter(ctx)
 }, ginkgo.NodeTimeout(5*time.Minute))
@@ -46,5 +48,16 @@ var _ = ginkgo.Describe("GraphQL API against a live qrl-package network", ginkgo
 	ginkgo.Describe("logs", func() {
 		ginkgo.It("filters logs by address and topic", expectFilteredLogs, specTimeout)
 		ginkgo.It("finds no logs of another address", expectNoLogsOfAnotherAddress, specTimeout)
+	})
+
+	ginkgo.Describe("accounts", func() {
+		ginkgo.It("resolves an account", expectAccount, specTimeout)
+		ginkgo.It("resolves a contract", expectContract, specTimeout)
+	})
+
+	ginkgo.Describe("calls", func() {
+		ginkgo.It("runs a transfer and estimates its gas", expectTransferCall, specTimeout)
+		ginkgo.It("runs a contract call and estimates its gas", expectContractCall, specTimeout)
+		ginkgo.It("returns the revert data of a call that reverts", expectRevertedCall, specTimeout)
 	})
 })

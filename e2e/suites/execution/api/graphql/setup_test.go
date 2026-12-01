@@ -22,6 +22,7 @@ import (
 var (
 	node      *live.Node
 	url       string
+	sender    common.Address
 	recipient = common.BytesToAddress([]byte("graphql e2e recipient"))
 	emitter   common.Address
 
