@@ -40,9 +40,10 @@ func (fixture *liveFixture) deployEmitter(ctx context.Context) {
 	auth := testsuite.MustSucceed(bind.NewKeyedTransactorWithChainID(fixture.node.Wallet, fixture.node.ChainID))
 	auth.Context = ctx
 
-	_, deployTx, binding, err := contracts.DeployEventEmitter(auth, fixture.node.Execution,
+	address, deployTx, binding, err := contracts.DeployEventEmitter(auth, fixture.node.Execution,
 		big.NewInt(1), "graphql", []byte("deployed"), contracts.EventEmitterRecord{Amount: big.NewInt(2), Recipient: recipient}, []uint16{3})
 	gomega.Expect(err).NotTo(gomega.HaveOccurred())
+	fixture.emitter = address
 	fixture.deployReceipt = testsuite.MustSucceed(bind.WaitMined(ctx, fixture.node.Execution, deployTx))
 	gomega.Expect(fixture.deployReceipt.Status).To(gomega.Equal(types.ReceiptStatusSuccessful))
 

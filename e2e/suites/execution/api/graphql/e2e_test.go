@@ -20,8 +20,9 @@ const specTimeout = ginkgo.SpecTimeout(time.Minute)
 var recipient = common.BytesToAddress([]byte("graphql e2e recipient"))
 
 type liveFixture struct {
-	node *live.Node
-	url  string
+	node    *live.Node
+	url     string
+	emitter common.Address
 
 	minedTx       *types.Transaction
 	receipt       *types.Receipt
@@ -67,6 +68,11 @@ var _ = ginkgo.Describe(
 			ginkgo.It("resolves a mined transaction", func(ctx ginkgo.SpecContext) { fixture.expectMinedTransactions(ctx) }, specTimeout)
 			ginkgo.It("resolves a pending transaction", func(ctx ginkgo.SpecContext) { fixture.expectPendingTransaction(ctx) }, specTimeout)
 			ginkgo.It("resolves a transaction's sender and recipient at a block", func(ctx ginkgo.SpecContext) { fixture.expectSenderAndRecipientAtBlock(ctx) }, specTimeout)
+		})
+
+		ginkgo.Describe("logs", func() {
+			ginkgo.It("filters logs by address and topic", func(ctx ginkgo.SpecContext) { fixture.expectFilteredLogs(ctx) }, specTimeout)
+			ginkgo.It("finds no logs of another address", func(ctx ginkgo.SpecContext) { fixture.expectNoLogsOfAnotherAddress(ctx) }, specTimeout)
 		})
 	},
 )
