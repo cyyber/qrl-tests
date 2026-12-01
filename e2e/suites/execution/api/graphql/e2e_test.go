@@ -87,5 +87,11 @@ var _ = ginkgo.Describe(
 			ginkgo.It("runs a contract call and estimates its gas", func(ctx ginkgo.SpecContext) { fixture.expectContractCall(ctx) }, specTimeout)
 			ginkgo.It("returns the revert data of a call that reverts", func(ctx ginkgo.SpecContext) { fixture.expectRevertedCall(ctx) }, specTimeout)
 		})
+
+		ginkgo.Describe("requests", func() {
+			ginkgo.It("resolves the gas price, priority fee, chain ID and sync state", func(ctx ginkgo.SpecContext) { fixture.expectFeesChainIDAndSyncState(ctx) }, specTimeout)
+			ginkgo.It("returns null or an empty list for what the chain does not have", func(ctx ginkgo.SpecContext) { fixture.expectMissing(ctx) }, specTimeout)
+			ginkgo.It("rejects invalid requests", func(ctx ginkgo.SpecContext) { fixture.expectRejectedRequests(ctx) }, specTimeout)
+		})
 	},
 )
