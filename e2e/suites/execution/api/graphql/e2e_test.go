@@ -60,4 +60,10 @@ var _ = ginkgo.Describe("GraphQL API against a live qrl-package network", ginkgo
 		ginkgo.It("runs a contract call and estimates its gas", expectContractCall, specTimeout)
 		ginkgo.It("returns the revert data of a call that reverts", expectRevertedCall, specTimeout)
 	})
+
+	ginkgo.Describe("requests", func() {
+		ginkgo.It("resolves the gas price, priority fee, chain ID and sync state", expectFeesChainIDAndSyncState, specTimeout)
+		ginkgo.It("returns null or an empty list for what the chain does not have", expectMissing, specTimeout)
+		ginkgo.It("rejects invalid requests", expectRejectedRequests, specTimeout)
+	})
 })
