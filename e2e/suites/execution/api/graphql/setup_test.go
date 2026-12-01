@@ -23,6 +23,7 @@ var (
 	node      *live.Node
 	url       string
 	recipient = common.BytesToAddress([]byte("graphql e2e recipient"))
+	emitter   common.Address
 
 	minedTx       *types.Transaction
 	receipt       *types.Receipt
@@ -55,9 +56,10 @@ func deployEmitter(ctx context.Context) {
 	auth := testsuite.MustSucceed(bind.NewKeyedTransactorWithChainID(node.Wallet, node.ChainID))
 	auth.Context = ctx
 
-	_, deployTx, binding, err := contracts.DeployEventEmitter(auth, node.Execution,
+	address, deployTx, binding, err := contracts.DeployEventEmitter(auth, node.Execution,
 		big.NewInt(1), "graphql", []byte("deployed"), contracts.EventEmitterRecord{Amount: big.NewInt(2), Recipient: recipient}, []uint16{3})
 	gomega.Expect(err).NotTo(gomega.HaveOccurred())
+	emitter = address
 	deployReceipt = testsuite.MustSucceed(bind.WaitMined(ctx, node.Execution, deployTx))
 	gomega.Expect(deployReceipt.Status).To(gomega.Equal(types.ReceiptStatusSuccessful))
 

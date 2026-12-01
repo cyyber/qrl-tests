@@ -42,4 +42,9 @@ var _ = ginkgo.Describe("GraphQL API against a live qrl-package network", ginkgo
 		ginkgo.It("resolves a pending transaction", expectPendingTransaction, specTimeout)
 		ginkgo.It("resolves a transaction's sender and recipient at a block", expectSenderAndRecipientAtBlock, specTimeout)
 	})
+
+	ginkgo.Describe("logs", func() {
+		ginkgo.It("filters logs by address and topic", expectFilteredLogs, specTimeout)
+		ginkgo.It("finds no logs of another address", expectNoLogsOfAnotherAddress, specTimeout)
+	})
 })
