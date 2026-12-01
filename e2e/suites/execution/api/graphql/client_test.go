@@ -10,6 +10,8 @@ import (
 	"github.com/cyyber/qrl-tests/e2e/internal/testsuite"
 	ginkgo "github.com/onsi/ginkgo/v2"
 	gomega "github.com/onsi/gomega"
+	"github.com/theQRL/go-qrl/common/hexutil"
+	"github.com/theQRL/go-qrl/core/types"
 )
 
 // object is a JSON object.
@@ -34,4 +36,9 @@ func account(address any) any {
 		return nil
 	}
 	return object{"address": address}
+}
+
+func encode(tx *types.Transaction) string {
+	ginkgo.GinkgoHelper()
+	return hexutil.Encode(testsuite.MustSucceed(tx.MarshalBinary()))
 }

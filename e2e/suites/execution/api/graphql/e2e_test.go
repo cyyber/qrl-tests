@@ -9,6 +9,7 @@ import (
 	"github.com/cyyber/qrl-tests/e2e/internal/testsuite"
 	ginkgo "github.com/onsi/ginkgo/v2"
 	gomega "github.com/onsi/gomega"
+	qrlwallet "github.com/theQRL/go-qrl/crypto/pqcrypto/wallet"
 )
 
 const specTimeout = ginkgo.SpecTimeout(time.Minute)
@@ -22,7 +23,10 @@ var _ = ginkgo.BeforeSuite(func(ctx ginkgo.SpecContext) {
 	url = node.Participant.Execution.GraphQLURL
 	gomega.Expect(url).NotTo(gomega.BeEmpty())
 
-	_, _, receipt = testsuite.NewFundedWallet(ctx, node)
+	var wallet qrlwallet.Wallet
+	wallet, minedTx, receipt = testsuite.NewFundedWallet(ctx, node)
+	sendPending(ctx, wallet)
+	deployEmitter(ctx)
 }, ginkgo.NodeTimeout(5*time.Minute))
 
 var _ = ginkgo.Describe("GraphQL API against a live qrl-package network", ginkgo.Serial, ginkgo.Label("e2e", "graphql"), func() {
@@ -31,5 +35,11 @@ var _ = ginkgo.Describe("GraphQL API against a live qrl-package network", ginkgo
 		ginkgo.It("resolves a block by number and hash", expectBlocksByNumberAndHash, specTimeout)
 		ginkgo.It("resolves a block with withdrawals", expectBlockWithWithdrawals, ginkgo.SpecTimeout(5*time.Minute))
 		ginkgo.It("resolves a range of blocks", expectBlockRange, specTimeout)
+	})
+
+	ginkgo.Describe("transactions", func() {
+		ginkgo.It("resolves a mined transaction", expectMinedTransactions, specTimeout)
+		ginkgo.It("resolves a pending transaction", expectPendingTransaction, specTimeout)
+		ginkgo.It("resolves a transaction's sender and recipient at a block", expectSenderAndRecipientAtBlock, specTimeout)
 	})
 })
