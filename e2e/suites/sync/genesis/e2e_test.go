@@ -39,6 +39,7 @@ var _ = ginkgo.Describe(
 			source   *live.Node
 			chain    chaininfo.Info
 			written  history.History
+			snapNode *syncnode.Node
 			fullNode *syncnode.Node
 		)
 
@@ -62,10 +63,12 @@ var _ = ginkgo.Describe(
 		}, ginkgo.NodeTimeout(time.Minute))
 
 		ginkgo.AfterAll(func() {
+			gomega.Expect(snapNode.Close()).To(gomega.Succeed())
 			gomega.Expect(fullNode.Close()).To(gomega.Succeed())
 		})
 
 		ginkgo.AfterEach(func() {
+			testsuite.ReportLogsOnFailure("snap-mode node", snapNode)
 			testsuite.ReportLogsOnFailure("full-mode node", fullNode)
 		})
 
@@ -74,6 +77,49 @@ var _ = ginkgo.Describe(
 
 			testsuite.WaitForFinalizedBlock(ctx, source.Execution, chain, finalizedBlocksBeforeSync)
 		}, ginkgo.SpecTimeout(30*time.Minute))
+
+		ginkgo.It("syncs with the default settings: gqrl in snap mode, Qrysm from genesis", func(ctx ginkgo.SpecContext) {
+			gomega.Expect(written.Transactions).NotTo(gomega.BeEmpty(), "there is no history to sync")
+			snapNode = startNode(ctx, "sync-snap", "snap")
+
+			sync := synccheck.WaitForHead(ctx, snapNode, source, chain)
+			// gqrl only snap syncs when Qrysm's first forkchoice head is more than 64
+			// blocks past genesis; otherwise it imports every block. Either way the node
+			// must end up the same.
+			ginkgo.AddReportEntry("execution sync path", sync.Path.String())
+			gomega.Expect(sync.Path.Downloaded).To(gomega.BeTrue(),
+				"neither qrl_syncing nor the log shows the execution client downloading the chain")
+			synccheck.ExpectSynced(ctx, snapNode, source, chain, written, 0)
+		}, ginkgo.SpecTimeout(15*time.Minute))
+
+		ginkgo.It("catches up in snap mode after the source finalizes two more epochs while it is stopped", func(ctx ginkgo.SpecContext) {
+			gomega.Expect(snapNode).NotTo(gomega.BeNil(), "the snap-mode node never started")
+			// Closed here so it holds no memory while the full-mode node runs.
+			ginkgo.DeferCleanup(func() {
+				gomega.Expect(snapNode.Close()).To(gomega.Succeed())
+				snapNode = nil
+			})
+
+			stoppedBlock := testsuite.MustSucceed(snapNode.Execution.BlockNumber(ctx))
+			finalizedBefore := testsuite.MustSucceed(source.Beacon.FinalityCheckpoints(ctx)).Finalized.Epoch
+			gomega.Expect(snapNode.Stop(ctx)).To(gomega.Succeed())
+
+			gomega.Eventually(func() (uint64, error) {
+				checkpoints, err := source.Beacon.FinalityCheckpoints(ctx)
+				return checkpoints.Finalized.Epoch, err
+			}).WithContext(ctx).
+				WithTimeout((epochsFinalizedWhileStopped + 6) * chain.EpochDuration).
+				WithPolling(chain.SlotDuration).
+				Should(gomega.BeNumerically(">=", finalizedBefore+epochsFinalizedWhileStopped))
+
+			gomega.Expect(snapNode.Resume(ctx)).To(gomega.Succeed())
+			gomega.Expect(snapNode.Execution.BlockNumber(ctx)).To(gomega.BeNumerically(">=", stoppedBlock),
+				"the execution client lost blocks it had")
+
+			sync := synccheck.WaitForHead(ctx, snapNode, source, chain)
+			ginkgo.AddReportEntry("execution sync path after the restart", sync.Path.String())
+			synccheck.ExpectSynced(ctx, snapNode, source, chain, written, 0)
+		}, ginkgo.SpecTimeout(15*time.Minute))
 
 		ginkgo.It("syncs with gqrl in full mode and Qrysm from genesis", func(ctx ginkgo.SpecContext) {
 			gomega.Expect(written.Transactions).NotTo(gomega.BeEmpty(), "there is no history to sync")
@@ -84,7 +130,7 @@ var _ = ginkgo.Describe(
 			synccheck.ExpectSynced(ctx, fullNode, source, chain, written, 0)
 		}, ginkgo.SpecTimeout(15*time.Minute))
 
-		ginkgo.It("catches up after the source finalizes two more epochs while it is stopped", func(ctx ginkgo.SpecContext) {
+		ginkgo.It("catches up in full mode after the source finalizes two more epochs while it is stopped", func(ctx ginkgo.SpecContext) {
 			gomega.Expect(fullNode).NotTo(gomega.BeNil(), "the full-mode node never started")
 			stoppedBlock := testsuite.MustSucceed(fullNode.Execution.BlockNumber(ctx))
 			finalizedBefore := testsuite.MustSucceed(source.Beacon.FinalityCheckpoints(ctx)).Finalized.Epoch
