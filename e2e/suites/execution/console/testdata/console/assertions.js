@@ -16,6 +16,12 @@ function requireHash(name, value) {
     }
 }
 
+function requireHash512(name, value) {
+    if (typeof value !== "string" || !/^0x[0-9a-f]{128}$/i.test(value)) {
+        throw new Error(name + " is not a 64-byte hash: " + value);
+    }
+}
+
 function requireAddress(name, value) {
     if (typeof value !== "string" || !/^Q[0-9a-fA-F]{128}$/.test(value)) {
         throw new Error(name + " is not a QRL address: " + value);
