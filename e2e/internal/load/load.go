@@ -39,7 +39,7 @@ var ErrFeeCap = errors.New("the fill needs a fee above the node's transaction fe
 // Block is the summary of a block that Fill reads from the chain.
 type Block struct {
 	Number       uint64
-	Hash         common.Hash
+	Hash         common.Hash512
 	Transactions int
 	GasUsed      uint64
 	GasLimit     uint64
@@ -334,7 +334,7 @@ func send(ctx context.Context, client *qrlclient.Client, transfers []*types.Tran
 func readBlock(ctx context.Context, client *qrlclient.Client, number uint64) (Block, error) {
 	var raw *struct {
 		Number       hexutil.Uint64 `json:"number"`
-		Hash         common.Hash    `json:"hash"`
+		Hash         common.Hash512 `json:"hash"`
 		GasUsed      hexutil.Uint64 `json:"gasUsed"`
 		GasLimit     hexutil.Uint64 `json:"gasLimit"`
 		Size         hexutil.Uint64 `json:"size"`
