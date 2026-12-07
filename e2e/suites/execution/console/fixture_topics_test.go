@@ -92,17 +92,17 @@ func prepareTopicParameters(ctx context.Context, node *live.Node) ([]byte, error
 	indexedPayload := []byte{0xab, 0xcd}
 	referenceEvent := indexedABI.Events["IndexedReference"]
 	accountTopic := common.AddressToLogTopic(auth.From)
-	labelTopic := common.HashToLogTopic(crypto.Keccak256Hash([]byte(indexedLabel)))
-	payloadTopic := common.HashToLogTopic(crypto.Keccak256Hash(indexedPayload))
+	labelTopic := common.Hash512ToLogTopic(crypto.Keccak512Hash([]byte(indexedLabel)))
+	payloadTopic := common.Hash512ToLogTopic(crypto.Keccak512Hash(indexedPayload))
 	numberTopics := []common.LogTopic{
-		common.HashToLogTopic(numberEvent.ID),
+		common.Hash512ToLogTopic(numberEvent.ID),
 		flagTopic,
 		deltaTopic,
 		amountTopic,
 	}
-	bytesTopics := []common.LogTopic{common.HashToLogTopic(bytesEvent.ID), codeTopic}
+	bytesTopics := []common.LogTopic{common.Hash512ToLogTopic(bytesEvent.ID), codeTopic}
 	referenceTopics := []common.LogTopic{
-		common.HashToLogTopic(referenceEvent.ID),
+		common.Hash512ToLogTopic(referenceEvent.ID),
 		accountTopic,
 		labelTopic,
 		payloadTopic,

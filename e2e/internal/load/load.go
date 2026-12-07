@@ -316,7 +316,7 @@ func send(ctx context.Context, client *qrlclient.Client, transfers []*types.Tran
 			elems[index] = rpc.BatchElem{
 				Method: "qrl_sendRawTransaction",
 				Args:   []any{hexutil.Encode(raw)},
-				Result: new(common.Hash),
+				Result: new(common.Hash512),
 			}
 		}
 		if err := client.Client().BatchCallContext(ctx, elems); err != nil {
@@ -333,12 +333,12 @@ func send(ctx context.Context, client *qrlclient.Client, transfers []*types.Tran
 
 func readBlock(ctx context.Context, client *qrlclient.Client, number uint64) (Block, error) {
 	var raw *struct {
-		Number       hexutil.Uint64 `json:"number"`
-		Hash         common.Hash512 `json:"hash"`
-		GasUsed      hexutil.Uint64 `json:"gasUsed"`
-		GasLimit     hexutil.Uint64 `json:"gasLimit"`
-		Size         hexutil.Uint64 `json:"size"`
-		Transactions []common.Hash  `json:"transactions"`
+		Number       hexutil.Uint64   `json:"number"`
+		Hash         common.Hash512   `json:"hash"`
+		GasUsed      hexutil.Uint64   `json:"gasUsed"`
+		GasLimit     hexutil.Uint64   `json:"gasLimit"`
+		Size         hexutil.Uint64   `json:"size"`
+		Transactions []common.Hash512 `json:"transactions"`
 	}
 	if err := client.Client().CallContext(ctx, &raw, "qrl_getBlockByNumber", hexutil.EncodeUint64(number), false); err != nil {
 		return Block{}, fmt.Errorf("read block %d: %w", number, err)

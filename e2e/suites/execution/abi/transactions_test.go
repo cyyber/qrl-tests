@@ -128,9 +128,9 @@ func (fixture *liveFixture) assertErrors(ctx context.Context) {
 	// Hyperion:
 	// function failReason() external pure { revert("VM standard revert reason"); }
 	// function failPanic() external pure { assert(false); }
-	// Goal: standard Error(string) and Panic(uint256) payloads decode to their
+	// Goal: standard Error(string) and Panic(uint512) payloads decode to their
 	// human-readable reason.
-	ginkgo.By("decoding standard Error(string) and Panic(uint256) revert payloads")
+	ginkgo.By("decoding standard Error(string) and Panic(uint512) revert payloads")
 	for _, standardError := range []struct {
 		method string
 		want   string
@@ -185,7 +185,7 @@ func (fixture *liveFixture) assertPayableEntrypoints(ctx context.Context) {
 	gomega.Expect(deployedBalance).To(gomega.Equal(big.NewInt(23)))
 
 	// Hyperion:
-	// event Received(uint256 amount);
+	// event Received(uint512 amount);
 	// receive() external payable { emit Received(msg.value); }
 	// Goal: the generated receive entrypoint sends the requested value with
 	// empty calldata, and its receipt plus generated parser reproduce that value.
@@ -207,7 +207,7 @@ func (fixture *liveFixture) assertPayableEntrypoints(ctx context.Context) {
 		log:  *receipt.Logs[0],
 		data: []any{amount},
 		exactTopics: []common.LogTopic{
-			common.HashToLogTopic(fixture.contractABI.Events["Received"].ID),
+			common.Hash512ToLogTopic(fixture.contractABI.Events["Received"].ID),
 		},
 		want: map[string]any{"amount": amount},
 	})
@@ -215,7 +215,7 @@ func (fixture *liveFixture) assertPayableEntrypoints(ctx context.Context) {
 	gomega.Expect(received.Amount).To(gomega.Equal(amount))
 
 	// Hyperion:
-	// event FallbackCalled(bytes payload, uint256 amount);
+	// event FallbackCalled(bytes payload, uint512 amount);
 	// fallback() external payable { emit FallbackCalled(msg.data, msg.value); }
 	// Goal: the generated fallback entrypoint preserves calldata larger than
 	// one VM word and the transferred value in both the transaction and log.
@@ -238,7 +238,7 @@ func (fixture *liveFixture) assertPayableEntrypoints(ctx context.Context) {
 		log:  *receipt.Logs[0],
 		data: []any{payload, amount},
 		exactTopics: []common.LogTopic{
-			common.HashToLogTopic(fixture.contractABI.Events["FallbackCalled"].ID),
+			common.Hash512ToLogTopic(fixture.contractABI.Events["FallbackCalled"].ID),
 		},
 		want: map[string]any{
 			"payload": payload,
@@ -250,7 +250,7 @@ func (fixture *liveFixture) assertPayableEntrypoints(ctx context.Context) {
 	gomega.Expect(fallback.Amount).To(gomega.Equal(amount))
 
 	// Hyperion:
-	// event Paid(address indexed sender, uint16 indexed marker, uint256 amount);
+	// event Paid(address indexed sender, uint16 indexed marker, uint512 amount);
 	// function pay(uint16 marker) external payable {
 	//     emit Paid(msg.sender, marker, msg.value);
 	// }
@@ -270,7 +270,7 @@ func (fixture *liveFixture) assertPayableEntrypoints(ctx context.Context) {
 		log:  *payReceipt.Logs[0],
 		data: []any{amount},
 		exactTopics: []common.LogTopic{
-			common.HashToLogTopic(fixture.contractABI.Events["Paid"].ID),
+			common.Hash512ToLogTopic(fixture.contractABI.Events["Paid"].ID),
 			common.BytesToLeftAlignedLogTopic(fixture.from[:]),
 			u512Topic(new(big.Int).SetUint64(uint64(marker))),
 		},

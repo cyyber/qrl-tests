@@ -17,7 +17,7 @@ check("node-managed signer transfers value between accounts", function () {
         to: recipient,
         value: value
     });
-    requireHash("value transfer transaction hash", txHash);
+    requireHash512("value transfer transaction hash", txHash);
 
     var receipt = waitForReceipt(txHash);
     if (Number(receipt.status) !== 1 ||

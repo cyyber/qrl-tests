@@ -17,8 +17,8 @@ check("raw deployment transaction is accepted and mined", function () {
 });
 
 var contract = qrl.contract(PARAMS.abi).at(deploymentReceipt.contractAddress);
-var expectedLabelTopic = web3.sha3(PARAMS.storeLabel) + zeros(64);
-var expectedPayloadTopic = web3.sha3(PARAMS.storePayload, {encoding: "hex"}) + zeros(64);
+var expectedLabelTopic = PARAMS.labelTopic;
+var expectedPayloadTopic = PARAMS.payloadTopic;
 
 var managed = qrl.accounts;
 if (!(managed instanceof Array) || managed.length === 0) {
@@ -171,7 +171,7 @@ try {
         PARAMS.storePayload,
         {from: sender, gas: 500000}
     );
-    requireHash("store transaction hash", storeTransactionHash);
+    requireHash512("store transaction hash", storeTransactionHash);
     console.log("PASS: state-changing wrapper submits through the node-managed signer");
 } catch (failure) {
     failEvents(failure);

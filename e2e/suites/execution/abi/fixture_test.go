@@ -120,7 +120,7 @@ func (suite *liveSuite) deployEventEmitter(ctx context.Context) *liveFixture {
 	deployed := suite.contractABI.Events["Deployed"]
 	log := receipt.Logs[0]
 	gomega.Expect(log.Topics).To(gomega.Equal([]common.LogTopic{
-		common.HashToLogTopic(deployed.ID),
+		common.Hash512ToLogTopic(deployed.ID),
 	}))
 
 	wantDeploymentData, err := deployed.Inputs.Pack(

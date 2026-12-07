@@ -78,8 +78,8 @@ type EventEmitterRecord struct {
 
 // EventEmitterMetaData contains all meta data concerning the EventEmitter contract.
 var EventEmitterMetaData = &bind.MetaData{
-	ABI: "[{\"inputs\":[{\"internalType\":\"uint512\",\"name\":\"initial\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.Record\",\"name\":\"record\",\"type\":\"tuple\"},{\"internalType\":\"uint16[]\",\"name\":\"numbers\",\"type\":\"uint16[]\"}],\"stateMutability\":\"payable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalType\":\"uint512\",\"name\":\"code\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"reason\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.Record\",\"name\":\"record\",\"type\":\"tuple\"},{\"internalType\":\"uint16[][]\",\"name\":\"nested\",\"type\":\"uint16[][]\"}],\"name\":\"ComplexFailure\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"Halted\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"indexed\":false,\"internalType\":\"structEventEmitter.DynamicRecord\",\"name\":\"record\",\"type\":\"tuple\"},{\"indexed\":false,\"internalType\":\"uint16[3]\",\"name\":\"fixedNumbers\",\"type\":\"uint16[3]\"},{\"indexed\":false,\"internalType\":\"string[2]\",\"name\":\"fixedStrings\",\"type\":\"string[2]\"},{\"indexed\":false,\"internalType\":\"uint16[][2]\",\"name\":\"mixed\",\"type\":\"uint16[][2]\"}],\"name\":\"Composite\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint512\",\"name\":\"value\",\"type\":\"uint512\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"indexed\":false,\"internalType\":\"structEventEmitter.Record\",\"name\":\"record\",\"type\":\"tuple\"},{\"indexed\":false,\"internalType\":\"uint16[]\",\"name\":\"numbers\",\"type\":\"uint16[]\"}],\"name\":\"Deployed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"indexed\":true,\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"}],\"name\":\"Dynamic\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"FallbackCalled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"indexedCallback\",\"type\":\"function\"},{\"indexed\":false,\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"callback\",\"type\":\"function\"},{\"indexed\":false,\"internalType\":\"uint512\",\"name\":\"result\",\"type\":\"uint512\"}],\"name\":\"FunctionObserved\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bool\",\"name\":\"flag\",\"type\":\"bool\"},{\"indexed\":true,\"internalType\":\"bytes5\",\"name\":\"code\",\"type\":\"bytes5\"},{\"indexed\":true,\"internalType\":\"int16\",\"name\":\"delta\",\"type\":\"int16\"}],\"name\":\"IndexedScalars\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"sender\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"uint16\",\"name\":\"marker\",\"type\":\"uint16\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"Paid\",\"type\":\"event\"},{\"anonymous\":true,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint16\",\"name\":\"marker\",\"type\":\"uint16\"},{\"indexed\":false,\"internalType\":\"uint512\",\"name\":\"value\",\"type\":\"uint512\"}],\"name\":\"Pinged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"Received\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"indexed\":true,\"internalType\":\"structEventEmitter.Record\",\"name\":\"record\",\"type\":\"tuple\"}],\"name\":\"RecordSeen\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"indexed\":true,\"internalType\":\"int512\",\"name\":\"delta\",\"type\":\"int512\"},{\"indexed\":false,\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"},{\"indexed\":false,\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"enabled\",\"type\":\"bool\"}],\"name\":\"Stored\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint16\",\"name\":\"value\",\"type\":\"uint16\"}],\"name\":\"Transformed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"value\",\"type\":\"string\"}],\"name\":\"Transformed\",\"type\":\"event\"},{\"stateMutability\":\"payable\",\"type\":\"fallback\"},{\"inputs\":[{\"internalType\":\"uint512\",\"name\":\"value\",\"type\":\"uint512\"}],\"name\":\"addViaLibrary\",\"outputs\":[{\"internalType\":\"uint512\",\"name\":\"\",\"type\":\"uint512\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"int512\",\"name\":\"delta\",\"type\":\"int512\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bool\",\"name\":\"enabled\",\"type\":\"bool\"}],\"name\":\"echo\",\"outputs\":[{\"internalType\":\"uint512\",\"name\":\"\",\"type\":\"uint512\"},{\"internalType\":\"int512\",\"name\":\"\",\"type\":\"int512\"},{\"internalType\":\"bytes64\",\"name\":\"\",\"type\":\"bytes64\"},{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"},{\"internalType\":\"bytes\",\"name\":\"\",\"type\":\"bytes\"},{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"},{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint8\",\"name\":\"smallUnsigned\",\"type\":\"uint8\"},{\"internalType\":\"int8\",\"name\":\"smallSigned\",\"type\":\"int8\"},{\"internalType\":\"uint256\",\"name\":\"wideUnsigned\",\"type\":\"uint256\"},{\"internalType\":\"int256\",\"name\":\"wideSigned\",\"type\":\"int256\"},{\"internalType\":\"bytes5\",\"name\":\"shortBytes\",\"type\":\"bytes5\"},{\"internalType\":\"uint16[3]\",\"name\":\"fixedNumbers\",\"type\":\"uint16[3]\"},{\"internalType\":\"string[2]\",\"name\":\"fixedStrings\",\"type\":\"string[2]\"},{\"internalType\":\"uint16[][2]\",\"name\":\"mixed\",\"type\":\"uint16[][2]\"}],\"name\":\"echoBoundaries\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"},{\"internalType\":\"int8\",\"name\":\"\",\"type\":\"int8\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"int256\",\"name\":\"\",\"type\":\"int256\"},{\"internalType\":\"bytes5\",\"name\":\"\",\"type\":\"bytes5\"},{\"internalType\":\"uint16[3]\",\"name\":\"\",\"type\":\"uint16[3]\"},{\"internalType\":\"string[2]\",\"name\":\"\",\"type\":\"string[2]\"},{\"internalType\":\"uint16[][2]\",\"name\":\"\",\"type\":\"uint16[][2]\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"uint248\",\"name\":\"unsigned248\",\"type\":\"uint248\"},{\"internalType\":\"int248\",\"name\":\"signed248\",\"type\":\"int248\"},{\"internalType\":\"uint256\",\"name\":\"unsigned256\",\"type\":\"uint256\"},{\"internalType\":\"int256\",\"name\":\"signed256\",\"type\":\"int256\"},{\"internalType\":\"uint264\",\"name\":\"unsigned264\",\"type\":\"uint264\"},{\"internalType\":\"int264\",\"name\":\"signed264\",\"type\":\"int264\"},{\"internalType\":\"uint504\",\"name\":\"unsigned504\",\"type\":\"uint504\"},{\"internalType\":\"int504\",\"name\":\"signed504\",\"type\":\"int504\"},{\"internalType\":\"uint512\",\"name\":\"unsigned512\",\"type\":\"uint512\"},{\"internalType\":\"int512\",\"name\":\"signed512\",\"type\":\"int512\"},{\"internalType\":\"bytes31\",\"name\":\"bytes31Value\",\"type\":\"bytes31\"},{\"internalType\":\"bytes32\",\"name\":\"bytes32Value\",\"type\":\"bytes32\"},{\"internalType\":\"bytes33\",\"name\":\"bytes33Value\",\"type\":\"bytes33\"},{\"internalType\":\"bytes63\",\"name\":\"bytes63Value\",\"type\":\"bytes63\"},{\"internalType\":\"bytes64\",\"name\":\"bytes64Value\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.BoundaryEdges\",\"name\":\"edges\",\"type\":\"tuple\"}],\"name\":\"echoBoundaryEdges\",\"outputs\":[{\"components\":[{\"internalType\":\"uint248\",\"name\":\"unsigned248\",\"type\":\"uint248\"},{\"internalType\":\"int248\",\"name\":\"signed248\",\"type\":\"int248\"},{\"internalType\":\"uint256\",\"name\":\"unsigned256\",\"type\":\"uint256\"},{\"internalType\":\"int256\",\"name\":\"signed256\",\"type\":\"int256\"},{\"internalType\":\"uint264\",\"name\":\"unsigned264\",\"type\":\"uint264\"},{\"internalType\":\"int264\",\"name\":\"signed264\",\"type\":\"int264\"},{\"internalType\":\"uint504\",\"name\":\"unsigned504\",\"type\":\"uint504\"},{\"internalType\":\"int504\",\"name\":\"signed504\",\"type\":\"int504\"},{\"internalType\":\"uint512\",\"name\":\"unsigned512\",\"type\":\"uint512\"},{\"internalType\":\"int512\",\"name\":\"signed512\",\"type\":\"int512\"},{\"internalType\":\"bytes31\",\"name\":\"bytes31Value\",\"type\":\"bytes31\"},{\"internalType\":\"bytes32\",\"name\":\"bytes32Value\",\"type\":\"bytes32\"},{\"internalType\":\"bytes33\",\"name\":\"bytes33Value\",\"type\":\"bytes33\"},{\"internalType\":\"bytes63\",\"name\":\"bytes63Value\",\"type\":\"bytes63\"},{\"internalType\":\"bytes64\",\"name\":\"bytes64Value\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.BoundaryEdges\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint16[2][2]\",\"name\":\"fixedMatrix\",\"type\":\"uint16[2][2]\"},{\"internalType\":\"uint16[2][]\",\"name\":\"rows\",\"type\":\"uint16[2][]\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord[2]\",\"name\":\"records\",\"type\":\"tuple[2]\"},{\"components\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.Record\",\"name\":\"fixedRecord\",\"type\":\"tuple\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord\",\"name\":\"dynamicRecord\",\"type\":\"tuple\"},{\"internalType\":\"bytes\",\"name\":\"extra\",\"type\":\"bytes\"}],\"internalType\":\"structEventEmitter.NestedRecord\",\"name\":\"nested\",\"type\":\"tuple\"}],\"name\":\"echoCompositeContainers\",\"outputs\":[{\"internalType\":\"uint16[2][2]\",\"name\":\"\",\"type\":\"uint16[2][2]\"},{\"internalType\":\"uint16[2][]\",\"name\":\"\",\"type\":\"uint16[2][]\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord[2]\",\"name\":\"\",\"type\":\"tuple[2]\"},{\"components\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.Record\",\"name\":\"fixedRecord\",\"type\":\"tuple\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord\",\"name\":\"dynamicRecord\",\"type\":\"tuple\"},{\"internalType\":\"bytes\",\"name\":\"extra\",\"type\":\"bytes\"}],\"internalType\":\"structEventEmitter.NestedRecord\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes[2]\",\"name\":\"fixedBytes\",\"type\":\"bytes[2]\"},{\"internalType\":\"bytes[]\",\"name\":\"byteSlices\",\"type\":\"bytes[]\"},{\"internalType\":\"string[]\",\"name\":\"strings\",\"type\":\"string[]\"}],\"name\":\"echoDynamicContainers\",\"outputs\":[{\"internalType\":\"bytes[2]\",\"name\":\"\",\"type\":\"bytes[2]\"},{\"internalType\":\"bytes[]\",\"name\":\"\",\"type\":\"bytes[]\"},{\"internalType\":\"string[]\",\"name\":\"\",\"type\":\"string[]\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"callback\",\"type\":\"function\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"function(uint512)pureexternalreturns(uint512)[2]\",\"name\":\"fixedCallbacks\",\"type\":\"function[2]\"},{\"internalType\":\"function(uint512)pureexternalreturns(uint512)[]\",\"name\":\"callbacks\",\"type\":\"function[]\"},{\"components\":[{\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"callback\",\"type\":\"function\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"}],\"internalType\":\"structEventEmitter.FunctionRecord\",\"name\":\"record\",\"type\":\"tuple\"}],\"name\":\"echoFunctions\",\"outputs\":[{\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"\",\"type\":\"function\"},{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"},{\"internalType\":\"function(uint512)pureexternalreturns(uint512)[2]\",\"name\":\"\",\"type\":\"function[2]\"},{\"internalType\":\"function(uint512)pureexternalreturns(uint512)[]\",\"name\":\"\",\"type\":\"function[]\"},{\"components\":[{\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"callback\",\"type\":\"function\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"}],\"internalType\":\"structEventEmitter.FunctionRecord\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address[2]\",\"name\":\"fixedAddresses\",\"type\":\"address[2]\"},{\"internalType\":\"address[]\",\"name\":\"addresses\",\"type\":\"address[]\"},{\"internalType\":\"bytes64[2]\",\"name\":\"fixedTags\",\"type\":\"bytes64[2]\"},{\"internalType\":\"bytes64[]\",\"name\":\"tags\",\"type\":\"bytes64[]\"}],\"name\":\"echoLeafContainers\",\"outputs\":[{\"internalType\":\"address[2]\",\"name\":\"\",\"type\":\"address[2]\"},{\"internalType\":\"address[]\",\"name\":\"\",\"type\":\"address[]\"},{\"internalType\":\"bytes64[2]\",\"name\":\"\",\"type\":\"bytes64[2]\"},{\"internalType\":\"bytes64[]\",\"name\":\"\",\"type\":\"bytes64[]\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord\",\"name\":\"record\",\"type\":\"tuple\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord[]\",\"name\":\"records\",\"type\":\"tuple[]\"},{\"internalType\":\"uint16[][][]\",\"name\":\"cube\",\"type\":\"uint16[][][]\"}],\"name\":\"echoNested\",\"outputs\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord\",\"name\":\"\",\"type\":\"tuple\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord[]\",\"name\":\"\",\"type\":\"tuple[]\"},{\"internalType\":\"uint16[][][]\",\"name\":\"\",\"type\":\"uint16[][][]\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord\",\"name\":\"record\",\"type\":\"tuple\"},{\"internalType\":\"uint16[3]\",\"name\":\"fixedNumbers\",\"type\":\"uint16[3]\"},{\"internalType\":\"string[2]\",\"name\":\"fixedStrings\",\"type\":\"string[2]\"},{\"internalType\":\"uint16[][2]\",\"name\":\"mixed\",\"type\":\"uint16[][2]\"}],\"name\":\"emitComposite\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"flag\",\"type\":\"bool\"},{\"internalType\":\"bytes5\",\"name\":\"code\",\"type\":\"bytes5\"},{\"internalType\":\"int16\",\"name\":\"delta\",\"type\":\"int16\"}],\"name\":\"emitIndexedScalars\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint16\",\"name\":\"marker\",\"type\":\"uint16\"},{\"internalType\":\"uint512\",\"name\":\"value\",\"type\":\"uint512\"}],\"name\":\"emitPinged\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.Record\",\"name\":\"record\",\"type\":\"tuple\"}],\"name\":\"emitRecordSeen\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"string\",\"name\":\"value\",\"type\":\"string\"}],\"name\":\"emitTransformed\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint16\",\"name\":\"value\",\"type\":\"uint16\"}],\"name\":\"emitTransformed\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"callback\",\"type\":\"function\"},{\"internalType\":\"uint512\",\"name\":\"value\",\"type\":\"uint512\"}],\"name\":\"exerciseFunction\",\"outputs\":[{\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"\",\"type\":\"function\"},{\"internalType\":\"uint512\",\"name\":\"\",\"type\":\"uint512\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint512\",\"name\":\"code\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"reason\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.Record\",\"name\":\"record\",\"type\":\"tuple\"},{\"internalType\":\"uint16[][]\",\"name\":\"nested\",\"type\":\"uint16[][]\"}],\"name\":\"failComplex\",\"outputs\":[],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"failHalted\",\"outputs\":[],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"failPanic\",\"outputs\":[],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"failReason\",\"outputs\":[],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"observe\",\"outputs\":[{\"internalType\":\"uint512\",\"name\":\"value\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"caller\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint16\",\"name\":\"marker\",\"type\":\"uint16\"}],\"name\":\"pay\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint512\",\"name\":\"value\",\"type\":\"uint512\"}],\"name\":\"plusOne\",\"outputs\":[{\"internalType\":\"uint512\",\"name\":\"\",\"type\":\"uint512\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"int512\",\"name\":\"delta\",\"type\":\"int512\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bool\",\"name\":\"enabled\",\"type\":\"bool\"}],\"name\":\"store\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"string\",\"name\":\"value\",\"type\":\"string\"}],\"name\":\"transform\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint16\",\"name\":\"value\",\"type\":\"uint16\"}],\"name\":\"transform\",\"outputs\":[{\"internalType\":\"uint16\",\"name\":\"\",\"type\":\"uint16\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"stateMutability\":\"payable\",\"type\":\"receive\"}]",
-	Bin: "0x61010060805260805161359e3803a061359ea339a1016080a1b052610023b1610248565b5fa5b0556080517e080761fb3eddcdd63161e23554f1566d1bc4623a2a4f3be0b73987716811df6101091bb0610062b0a7b0a7b0a7b0a7b0a7b0610328565b608051a0b103b0c150505050506103bb565b634e487b716101e01b5f52604160045260445ffd5b608051603fa201603f1916a1016001600160401b03a111a2a21017156100b1576100b1610074565b608052b1b050565b5f5ba3a110156100d357a1a10151a3a201526040016100bb565ba35ba1a110156100ea575fa1a501536001016100d5565b5050505050565b5f6001600160401b03a3111561010957610109610074565b61011c603fa401603f1916604001610089565bb050a2a152a3a3a301111561012f575fa0fd5b61013da36040a301a46100b9565bb3b2505050565b5fa2603fa30112610153575fa0fd5b61013da3a3516040a5016100f1565b5f60c0a2a4031215610172575fa0fd5b60805160c0a1016001600160401b03a111a2a210171561019457610194610074565ba060805250a0b150a251a1526040a301516040a201526080a301516080a2015250b2b15050565b5fa2603fa301126101ca575fa0fd5ba15160406001600160401b03a211156101e5576101e5610074565ba160061b6101f4a2a201610089565bb2a352a4a101a201b2a2a101b0a7a5111561020d575fa0fd5ba3a701b2505ba4a3101561023d57a25161ffffa116a0a21461022d575fa0fd5ba35250b1a301b1b0a301b0610213565bb7b650505050505050565b5fa05fa05f6101c0a6a803121561025d575fa0fd5ba5516040a70151b0b5506001600160401b03a0a2111561027b575fa0fd5ba1a801b150a8603fa3011261028e575fa0fd5b61029da9a3516040a5016100f1565bb5506080a80151b150a0a211156102b2575fa0fd5b6102bea9a3aa01610144565bb4506102cda960c0aa01610162565bb350610180a80151b150a0a211156102e3575fa0fd5b506102f0a8a2a9016101bb565bb15050b2b550b2b5b0b350565b5fa151a0a452610314a16040a6016040a6016100b9565b603f01603f1916b2b0b201604001b2b15050565b5f6101c0a7a3526040a1a1a50152610342a2a501a96102fd565bb150a3a2036080a50152610356a2a86102fd565ba65160c0a60152a1a70151610100a601526080a70151610140a60152a4a103610180a60152a551a0a252a6a301b350b0a201b05f5ba1a110156103ab57a45161ffff16a352b3a301b3b1a301b160010161038b565b50b0bab950505050505050505050565b6131d6a06103c85f395ff3fe61010060805260043610610136575f356101e01ca0630753c06a146101af57a06314fc78fc146101e757a063173105a61461020857a0631e3ed7e41461023557a0632f6077c01461025657a0632fb0dbcd1461026a57a0633b0e4d671461027d57a0633d0e1089146102b057a0634b79d0e3146102cf57a0634dc96ec01461030157a06350aa10c91461032d57a063572a647e1461035b57a06379531c401461037a57a06399cf235f1461039957a0639e420a8f146103b857a063a43e73c9146103e457a063af73dcd11461041257a063b0b754361461044157a063b2c83e2c1461045557a063b94d6fa61461047457a063c66c90281461049357a063e558a3a7146104a757a063ed928c96146104d857a063f404ae991461050a57a063f80412291461052957a063fb1447221461055757610178565b36610178577fa8142743f8f70a4c26f3691cf4ed59718381fb2f18070ec52be1f1022d8555576101001b3460805161016eb1b061129c565b608051a0b103b0c1005b7fe5b92b8ba08394dd9b027fafca0dc888f149e8f420b55893ecee14ea148aa08b6101001b5f363460805161016eb3b2b1b06112d9565b34a0156101ba575fa0fd5b506101ce6101c936600461135c565b610576565b6080516101deb4b3b2b1b061144f565b608051a0b103b0f35b34a0156101f2575fa0fd5b505f546080a051b1a252336040a30152016101de565b34a015610213575fa0fd5b506102276102223660046114e3565b6106d8565b608051b0a1526040016101de565b34a015610240575fa0fd5b5061025461024f366004611537565b61078d565b005b34a015610261575fa0fd5b506102546107ce565b61025461027836600461158b565b6107e8565b34a015610288575fa0fd5b5061029c61029736600461160b565b61082c565b6080516101deb8b7b6b5b4b3b2b1b06117d0565b34a0156102bb575fa0fd5b506102546102ca366004611886565b6108d0565b34a0156102da575fa0fd5b506102ee6102e9366004611886565b610997565b6080516101deb7b6b5b4b3b2b1b0611927565b34a01561030c575fa0fd5b5061032061031b366004611980565b610a64565b6080516101deb1b0611997565b34a015610338575fa0fd5b5061034c610347366004611aad565b610aef565b6080516101deb3b2b1b0611b92565b34a015610366575fa0fd5b50610254610375366004611c5a565b610b37565b34a015610385575fa0fd5b506102276103943660046114e3565b610b8d565b34a0156103a4575fa0fd5b506102546103b3366004611c85565b610b99565b34a0156103c3575fa0fd5b506103d76103d2366004611537565b610be0565b6080516101deb1b0611d1b565b34a0156103ef575fa0fd5b506104036103fe366004611d2d565b610c29565b6080516101deb3b2b1b0611d6c565b34a01561041d575fa0fd5b5061043161042c366004611dda565b610d15565b6080516101deb4b3b2b1b061200b565b34a01561044c575fa0fd5b50610254610e6f565b34a015610460575fa0fd5b5061025461046f3660046120a8565b610eba565b34a01561047f575fa0fd5b5061025461048e3660046120d0565b610ece565b34a01561049e575fa0fd5b50610254610f16565b34a0156104b2575fa0fd5b506104c66104c1366004612119565b610f20565b6080516101deb6b5b4b3b2b1b0612211565b34a0156104e3575fa0fd5b506104f76104f236600461158b565b61107a565b60805161ffffb0b116a1526040016101de565b34a015610515575fa0fd5b5061025461052436600461158b565b611086565b34a015610534575fa0fd5b506105486105433660046122ca565b6110c4565b6080516101deb3b2b1b0612300565b34a015610562575fa0fd5b506102546105713660046123c5565b6110f8565b61057e611122565b60c0610588611122565b60c0a9a9a9a9a9a9a56002a0604002608051b0a101608052a0b2b1b0a260025fb25ba1a410156105c857a235a152604001b1604001b1b2600101b26105aa565bb2505050505050b550a4a4a0a0604002604001608051b0a101608052a0b3b2b1b0a1600160016101001b0316a152604001a3a35fb25ba1a4101561061c57a235a152604001b1604001b1b2600101b26105fe565bb250505050505050b350b0b1b2b350a26002a0604002608051b0a101608052a0b2b1b0a260025fb25ba1a4101561066357a235a152604001b1604001b1b2600101b2610645565bb2505050505050b250a1a1a0a0604002604001608051b0a101608052a0b3b2b1b0a1600160016101001b0316a152604001a3a35fb25ba1a410156106b757a235a152604001b1604001b1b2600101b2610699565bb250505050505050b050b050b350b350b350b350b650b650b650b6b2505050565b6080516301e54c716101e61ba1526004a101a2b0525fb09f__$bb20a486e9d8facd9ad5845e2b631234ea570e84e2b9b419622e47b987957b7503a3e246dfdeefda4e603820934536ce3966f3adbe77b31c79d620f3e0$__b06379531c40b06044016040608051a0a303a1a65af415a015610755573d5fa03e3d5ffd5b505050506080513d603f01603f19163da1a1101561077657a0a20336a2a501375b50a1016080a1b052610787b1612476565bb2b15050565b7f29d8416f597bcc46fa3c441ff72963f4a2852e9c6d77447615f782a1ca0da3576101011ba2a26080516107c2b2b1b061248d565b608051a0b103b0c15050565b608051631ee9080f6101e01ba152600401608051a0b103b0fd5ba061ffff16337f1398d89bb96c43f8c16ef74dee904b456a4fa8a5857191293b848ced1997a3d96101001b34608051610821b1b061129c565b608051a0b103b0c350565b5fa05fa05f610839611140565b61084161115e565b61084961115e565bafafafafafafafafa26003a0604002608051b0a101608052a0b2b1b0a260035fb25ba1a4101561088d57a23561ffff16a152604001b1604001b1b2600101b261086b565bb2505050505050b250a16108a0b06125bd565bb1506108aba16126b4565bb050b750b750b750b750b750b750b750b750b850b850b850b850b850b850b850b8b050565ba85fa1b05550a7a9a77f0971a927eb69632cd5aced366c9dd3ee5626b6c0a27cb781139eeffab9e5372f6101001baaa9a9a9a9a9608051610916b6b5b4b3b2b1b0612708565b608051a0b103b0c4a2a260805161092eb2b1b061274d565b608051a0b103b0206101001ba5a560805161094ab2b1b061274d565b608051b0a1b003a120aba2526101001bb07f4ef7447df163d4aaeab9c66fa93651de5eebb002dcf9b60da1ebaa28ae95e8256101001bb0604001608051a0b103b0c3505050505050505050565b5fa05fa060c0a05fafafafafafafafafafa4a4a0a0603f016040a0b10402604001608051b0a101608052a0b3b2b1b0a1600160016101001b0316a152604001a3a3a0a2a4375fb201b1b0b15250506080a0516040603fa801a1b004a102a201a101b0b252600160016101001b03a716a152b3b850b5b650b3b4b2b350b0b1a5b150a4b0a1b0a401a3a2a0a2a4375fa1a40152603f19603fa20116b050a0a301b250505050505050b150b0b150b650b650b650b650b650b650b650b950b950b950b950b950b950b9b2505050565b6080a0516103c0a101a2525fa0a2526040a201a1b052b1a101a2b05260c0a101a2b052610100a101a2b052610140a101a2b052610180a101a2b0526101c0a101a2b052610200a101a2b052610240a101a2b052610280a101a2b0526102c0a101a2b052610300a101a2b052610340a101a2b052610380a101b1b0b15261078736a3b003a301a361282b565b610af761115e565b60c0a0a7a7a7a7a7610b08a56129d7565bb450610b14a3a5612a2b565bb350b0b150610b23a1a3612a9a565bb3bcb2bb50b2b950b0b75050505050505050565b6080a051a235a1526040a0a40135b0a20152a2a20135a1a30152b051b0a1b00360c001a1206101001bb07f2c56d834ffca88819ed7b3502263457d7af7418782a1d711a6dba651107f26096101011bb05fb0c250565b5f610787a26001612b12565b7f52ebad060d7f3dc17d6ea0e956b35cfd849a6a551b539872ed459157021a97076101011ba4a4a4a4608051610bd2b4b3b2b1b0612d04565b608051a0b103b0c150505050565b60c0a2a2a0a0603f016040a0b10402604001608051b0a101608052a0b3b2b1b0a1600160016101001b0316a152604001a3a3a0a2a4375fb201b1b0b15250b2b6b5505050505050565b5fa05fa0a6a6a6608051a263ffffffff166101e01ba152600401610c4fb1a152604001b0565b6040608051a0a303a1a65afa15a015610c6a573d5fa03e3d5ffd5b505050506080513d603f01603f19163da1a11015610c8b57a0a20336a2a501375b50a1016080a1b052610c9cb1612476565b608051a8a152600160016101e01b03196101e0a9b01b166040a20152b0b150604401608051a0b103b0206101001b7f3e85e019f156fb371415540e280c0864415370980dac796b574f42a76aa4d08f6101021ba8a8a4608051610d01b3b2b1b0611d6c565b608051a0b103b0c2b5b6b4b5b4b350505050565b610d1d611185565b60c0610d276111bc565b610d2f6111f3565ba8a8a8a8a8a46002a0604002608051b0a101608052a0b2b1b05fb05ba2a21015610daa576080a051a0a201a252b0a302a50160025fa2a2a55ba1a41015610d8a57a23561ffff16a152604001b1604001b1b2600101b2610d68565bb2505050505050600160016101001b0316a152604001b0600101b0610d4b565b50505050b450a3a3a0a0604002604001608051b0a101608052a0b3b2b1b0a1600160016101001b0316a1526040015fb05ba2a21015610e3a576080a051a0a201a252b0a302a60160025fa2a2a55ba1a41015610e1a57a23561ffff16a152604001b1604001b1b2600101b2610df8565bb2505050505050600160016101001b0316a152604001b0600101b0610ddb565b5050505050b250b0b1b250a1610e4fb0612f1a565bb150610e5aa1612f6e565bb3bdb2bc50b0ba50b1b850b650505050505050565b60805162461bcd6101e51ba15260406004a2015260196044a20152782b269039ba30b73230b932103932bb32b93a103932b0b9b7b76101391b6084a2015260c4015b608051a0b103b0fd5b608051a1a15261ffffa316b06040016107c2565ba060010ba2600160016101d81b031916a415157f19c59af463d0b89e6afb02db53c6ea998a04ce7bf1aa5c2c0d4c3ac9efc9e6596101001b608051608051a0b103b0c4505050565b610f1e613010565b565b5fa060c0610f2c611247565b6080a05160c0a1a101a3525f6040a301a1b052a252b1a101a2b052adadadadadadadada5a5a0a0603f016040a0b10402604001608051b0a101608052a0b3b2b1b0a1600160016101001b0316a152604001a3a3a0a2a4375fb201a2b052506080a051610100a101b0b152b4ba50b7b850b5b6b4b550b2b3b1b250a6b16002b150a2a2a55ba1a41015610fdf576040a3a1013563ffffffff16b0a20152a235a1526001b3b0b301b26080b2a301b201610fb0565bb2505050505050b350a2a2a0a0608002604001608051b0a101608052a0b3b2b1b0a1600160016101001b0316a152604001a3a35fb25ba1a41015611044576040a3a1013563ffffffff16b0a20152a235a1526001b3b0b301b26080b2a301b201611015565bb250505050505050b150b0b150a061105bb0613025565bb050b550b550b550b550b550b550b850b850b850b850b850b8b2505050565b5f610787a26001613081565b60805161ffffa216a1527f38e10c946553786c68c20c6706a95e949fdaa40be4cdb80e325a15f92c2e08d56101021bb0604001608051a0b103b0c150565b6110cc611275565b60c0a0a7a7a7a7a76110dda56130a3565bb4506110e9a3a56130ae565bb350b0b150610b23a1a3613111565ba7a7a7a7a7a7a7a760805163a6b3cee16101e01ba152600401610eb1b8b7b6b5b4b3b2b1b0613174565b608051a0608001608052a06002b06040a202a036a33750b1b2b15050565b608051a060c001608052a06003b06040a202a036a33750b1b2b15050565b608051a0608001608052a06002b05b60c0a1525f19b0b101b0604001a161116d57b05050b0565b608051a0608001608052a06002b05b61119c611122565b600160016101001b0316a152604001b06001b003b0a161119457b05050b0565b608051a0608001608052a06002b05b6111d3611275565b600160016101001b0316a152604001b06001b003b0a16111cb57b05050b0565b6080a051610180a101b0b1525f60c0a201a1a152610100a301a2b052610140a301b1b0b152600160016101001b0316a1526040a101611230611275565b600160016101001b0316a15260c06040b0b10152b0565b608051a061010001608052a06002b05b5f6040a201a1b052a1525f19b0b101b0608001a161125757b05050b0565b6080a051610100a101a2525fa15260c06040a201a1b052b1a101a2b052a1a101b1b0b152b0565b600160016101001b03b1b0b116a152604001b0565ba1a352a1a16040a50137505fa2a2016040b0a101b1b0b152603fb0b101603f1916b0b10101b0565b6080a1525f6112ec6080a301a5a76112b1565bb0506001a06101001b03a3166040a30152b4b350505050565ba06080a101a31015610787575fa0fd5b5fa0a3603fa40112611325575fa0fd5b50a1356001600160401b03a1111561133b575fa0fd5b6040a301b150a36040a260061ba501011115611355575fa0fd5bb250b2b050565b5fa05fa05fa0610180a7a9031215611372575fa0fd5b61137ca8a8611305565bb5506080a701356001600160401b03a0a21115611397575fa0fd5b6113a3aaa3ab01611315565bb0b750b550a5b1506113b8aa60c0ab01611305565bb450610140a90135b150a0a211156113ce575fa0fd5b506113dba9a2aa01611315565bb7bab6b950b4b750b2b5b3b4b2505050565ba05f5b6002a1101561140f57a151a4526040b3a401b3b0b101b06001016113f0565b50505050565b5fa151a0a4526040a0a501b4506040a4015f5ba3a1101561144457a151a752b5a201b5b0a201b0600101611428565b50b4b5b45050505050565b5f610180a2a101a3a8a45b6002a1101561147957a151a3526040b2a301b2b0b101b060010161145a565b5050506080a401b1b0b152a551b0a1b0526101c0a301b06040b0a1a8015f5ba2a110156114b457a151a552b3a301b3b0a301b0600101611498565b505050506114c560c0a401a66113ed565ba2a103610140a401526114d8a1a5611415565bb7b650505050505050565b5f6040a2a40312156114f3575fa0fd5b5035b1b050565b5fa0a3603fa4011261150a575fa0fd5b50a1356001600160401b03a11115611520575fa0fd5b6040a301b150a36040a2a501011115611355575fa0fd5b5fa06040a3a5031215611548575fa0fd5ba2356001600160401b03a1111561155d575fa0fd5b611569a5a2a6016114fa565bb0b6b0b550b350505050565ba03561ffffa116a114611586575fa0fd5bb1b050565b5f6040a2a403121561159b575fa0fd5b6115a4a2611575565bb3b2505050565ba0355fa1b00ba114611586575fa0fd5ba035600160016101001b03a116a114611586575fa0fd5ba035601fa1b00ba114611586575fa0fd5ba035600160016101d81b0319a116a114611586575fa0fd5ba060c0a101a31015610787575fa0fd5b5fa05fa05fa05fa0610280a9ab031215611623575fa0fd5ba83560ffa116a114611633575fa0fd5bb7506116416040aa016115ab565bb65061164f6080aa016115bb565bb55061165d60c0aa016115d2565bb45061166c610100aa016115e3565bb35061167caa610140ab016115fb565bb250610200a901356001600160401b03a0a21115611698575fa0fd5b6116a4aca3ad01611305565bb350610240ab0135b150a0a211156116ba575fa0fd5b506116c7aba2ac01611305565bb15050b2b5b850b2b5b8b0b3b650565b5fa151a0a4525f5ba1a110156116fb576040a1a501a10151a6a301a20152016116df565ba15ba1a11015611715575f6040a2a80101536001016116fd565b5050603f01603f1916b2b0b201604001b2b15050565b5fa26080a101a35f5b6002a1101561176357a3a303a75261174da3a3516116d7565b6040b7a801b7b0b350b1b0b101b0600101611734565b50b0b5b45050505050565b5fa26080a101a35f5b6002a1101561176357a3a303a752a151a051a0a5526040b1a201b1a0a601b1b05f5ba2a110156117b957a45161ffff16a452b3a101b3b2a101b2600101611799565b50b9aa01b9b1b55050b2b0b201b150600101611777565b60ffa916a1525fa8a10b6040a0a401b1b0b152600160016101001b03a9166080a40152601fa8b00b60c0a40152600160016101d81b0319a716610100a40152610280b0610140a401a7a45b6003a1101561183c57a15161ffff16a352b1a301b1b0a301b060010161181b565b50505050a0610200a40152611853a1a401a661172b565bb050a2a103610240a40152611868a1a561176e565bbbba5050505050505050505050565ba035a01515a114611586575fa0fd5b5fa05fa05fa05fa05f6101c0aaac03121561189f575fa0fd5ba935b8506040aa0135b7506080aa0135b65060c0aa0135b550610100aa01356001600160401b03a0a211156118d2575fa0fd5b6118deada3ae016114fa565bb0b750b550610140ac0135b150a0a211156118f7575fa0fd5b50611904aca2ad016114fa565bb0b450b250611918b050610180ab01611877565bb050b2b5b850b2b5b850b2b5b8565b5f6101c0a9a352a86040a40152a76080a40152a660c0a40152a0610100a40152611953a1a401a76116d7565bb050a2a103610140a40152611968a1a66116d7565bb15050a21515610180a30152b8b75050505050505050565b5f6103c0a2a4031215611991575fa0fd5b50b1b050565ba1516001600160f81b0316a1526103c0a1016040a301516119bd6040a401a2601e0bb052565b506080a301516119d96080a401a2600160016101001b0316b052565b5060c0a301516119ee60c0a401a2601f0bb052565b50610100a3a10151600160016101081b0316b0a30152610140a0a4015160200bb0a30152610180a0a40151600160016101f81b0316b0a301526101c0a0a40151603e0bb0a30152610200a0a40151b0a30152610240a0a40151b0a30152610280a0a40151600160016101081b031916b0a301526102c0a0a40151600160016101001b031916b0a30152610300a0a401516001600160f81b031916b0a30152610340a0a4015160ff1916b0a30152610380b2a30151b2b0b101b1b0b152b0565b5fa05fa05f60c0a6a8031215611ac1575fa0fd5ba5356001600160401b03a0a21115611ad7575fa0fd5b611ae3a9a3aa01611305565bb6506040a80135b150a0a21115611af8575fa0fd5b611b04a9a3aa01611315565bb0b650b4506080a80135b150a0a21115611b1c575fa0fd5b50611b29a8a2a901611315565bb6b9b5b850b3b650b2b4b3b2505050565b5fa2a251a0a5526040a0a601b5506040a260061ba401016040a6015f5ba4a11015611b8557603f19a6a40301a952611b73a3a3516116d7565bb8a401b8b250b0a301b0600101611b57565b50b0b7b650505050505050565b60c0a0a2525fb0610140a301b0a301a6a35b6002a11015611bd65760bf19a6a50301a352611bc1a4a3516116d7565bb3506040b2a301b2b1b0b101b0600101611ba4565b5050506040a3a203a1a50152a1a651a0a452a2a401b150a2a160061ba50101a3a9015f5ba3a11015611c2857603f19a7a40301a552611c16a3a3516116d7565bb4a601b4b250b0a501b0600101611bfa565b5050a6a1036080a80152611c3ca1a9611b3a565bbab950505050505050505050565b5f60c0a2a4031215611991575fa0fd5b5f60c0a2a4031215611c6a575fa0fd5b6115a4a3a3611c4a565b5f610100a2a4031215611991575fa0fd5b5fa05fa0610180a5a7031215611c99575fa0fd5ba4356001600160401b03a0a21115611caf575fa0fd5b611cbba8a3a901611c74565bb550611ccaa86040a9016115fb565bb450610100a70135b150a0a21115611ce0575fa0fd5b611ceca8a3a901611305565bb350610140a70135b150a0a21115611d02575fa0fd5b50611d0fa7a2a801611305565bb15050b2b5b1b450b250565b6040a1525f6115a46040a301a46116d7565b5fa05f60c0a4a6031215611d3f575fa0fd5b5050a135b36040a3013563ffffffff16b3506080b0b20135b1b050565ba25263ffffffff166040b0b10152565b60c0a101611d7ba2a5a7611d5c565ba26080a30152b4b350505050565ba0610100a101a31015610787575fa0fd5b5fa0a3603fa40112611daa575fa0fd5b50a1356001600160401b03a11115611dc0575fa0fd5b6040a301b150a36040a260071ba501011115611355575fa0fd5b5fa05fa05f6101c0a6a8031215611def575fa0fd5b611df9a7a7611d89565bb450610100a601356001600160401b03a0a21115611e15575fa0fd5b611e21a9a3aa01611d9a565bb0b650b450610140b150a7a20135a1a11115611e3b575fa0fd5b611e47aaa2ab01611305565bb45050610180a80135a1a11115611e5c575fa0fd5ba801b050a0a903a21315611e6e575fa0fd5ba0b2505050b2b550b2b5b0b350565b5fa2a2a25b6002a11015611ea557a15161ffff16a3526040b2a301b2b0b101b0600101611e82565b5050506080a301b050b2b15050565b5fa2a251a0a5526040a0a601b550a0a260061ba40101a1a6015f5ba4a11015611b8557a5a303603f1901a952a151a051a0a552b0a501b0a5a501b05f5ba1a11015611f1157a35161ffff16a352b2a701b2b1a701b1600101611ef1565b5050b9a501b9b35050b0a301b0600101611ecf565b5f610100a251a4526040a30151a16040a60152611f45a2a601a26116d7565bb150506080a30151a4a2036080a60152611f5fa2a26116d7565bb1505060c0a30151a4a20360c0a60152611f79a2a2611eb4565bb5b45050505050565b5fa26080a101a35f5b6002a1101561176357a3a303a752611fa4a3a351611f26565b6040b7a801b7b0b350b1b0b101b0600101611f8b565b5f610140a251a051a5526040a101516040a601526080a101516080a60152506040a30151a160c0a60152611ff0a2a601a2611f26565bb150506080a30151a4a203610100a60152611f79a2a26116d7565b5f6101c0a2a101a3a8a45b6002a1101561203b5761202aa3a351611e7d565bb2506040b1b0b101b0600101612016565b505050610100a401b1b0b152a551b0a1b052610200a301b06040b0a1a8015f5ba2a1101561207c5761206ea5a351611e7d565bb450b0a301b060010161205b565b50505050a2a103610140a40152612093a1a6611f82565bb050a2a103610180a401526114d8a1a5611fba565b5fa06080a3a50312156120b9575fa0fd5b6120c2a3611575565bb46040b3b0b30135b3505050565b5fa05f60c0a4a60312156120e2575fa0fd5b6120eba4611877565bb2506120f96040a5016115e3565bb1506080a40135a060010ba11461210e575fa0fd5ba0b15050b250b250b2565b5fa05fa05fa05fa0610240a9ab031215612131575fa0fd5ba835b7506040a9013563ffffffff16b6506080a901356001600160401b03a0a2111561215b575fa0fd5b612167aca3ad016114fa565bb0b850b650a6b15061217cac60c0ad01611d89565bb5506101c0ab0135b150a0a21115612192575fa0fd5b61219eaca3ad01611d9a565bb0b550b350610200ab0135b150a0a211156121b7575fa0fd5b506116c7aba2ac01611c4a565ba0516040b0b10151b0b163ffffffffb0b116b0565b5f6121e3a26121c4565b6121eea5a2a4611d5c565b50506080a2015160c06080a5015261220960c0a501a26116d7565bb4b350505050565b5f610240612220a3a9ab611d5c565b6080a16080a50152612234a2a501a96116d7565bb15060c0a401a75f5b6002a1101561226c5761224fa26121c4565b61225aa5a2a4611d5c565b5050b1a301b1b0a301b060010161223d565b505050a3a2036101c0a50152a551a0a3526040a0a801b301b05f5ba1a110156122b557612298a56121c4565b6122a3a5a2a4611d5c565b5050b3a301b3b1a301b1600101612287565b5050a4a103610200a60152611868a1a76121d9565b5fa05fa05f60c0a6a80312156122de575fa0fd5ba5356001600160401b03a0a211156122f4575fa0fd5b611ae3a9a3aa01611c74565b60c0a1525f61231260c0a301a6611f26565b6040a3a203a1a50152a1a651a0a452a2a401b150a2a160061ba50101a3a9015f5ba3a1101561236157603f19a7a40301a55261234fa3a351611f26565bb4a601b4b250b0a501b0600101612333565b5050a6a1036080a80152a751a0a252a4a201b550b2506006a3b01ba101a401b150a3a8015f5ba4a110156123b557603f19a3a50301a7526123a3a4a351611eb4565bb6a601b6b350b0a501b0600101612387565b50b1bab950505050505050505050565b5fa05fa05fa05fa06101c0a9ab0312156123dd575fa0fd5ba835b7506040a901356001600160401b03a0a211156123fa575fa0fd5b612406aca3ad016114fa565bb0b950b7506080ab0135b150a0a2111561241e575fa0fd5b61242aaca3ad016114fa565bb0b750b550a5b15061243fac60c0ad01611c4a565bb450610180ab0135b150a0a21115612455575fa0fd5b50612462aba2ac01611315565bb9bcb8bb50b6b950b4b7b3b6b2b5b4505050565b5f6040a2a4031215612486575fa0fd5b5051b1b050565b6040a1525f6122096040a301a4a66112b1565b634e487b716101e01b5f52604160045260445ffd5b6080516103c0a1016001600160401b03a111a2a21017156124d8576124d86124a0565b608052b0565b60805160c0a1016001600160401b03a111a2a21017156124d8576124d86124a0565b6080a051b0a1016001600160401b03a111a2a21017156124d8576124d86124a0565b608051603fa201603f1916a1016001600160401b03a111a2a210171561254a5761254a6124a0565b608052b1b050565b5fa2603fa30112612561575fa0fd5ba1356001600160401b03a1111561257a5761257a6124a0565b61258d603fa201603f1916604001612522565ba1a152a46040a3a6010111156125a1575fa0fd5ba16040a5016040a301375fb1a101604001b1b0b152b3b2505050565b5f6125c6612500565ba06080a40136a111156125d7575fa0fd5ba45ba1a1101561261157a0356001600160401b03a111156125f6575fa0fd5b61260236a2a901612552565ba552506040b3a401b3016125d9565b50b0b4b350505050565b5f6001600160401b03a21115612633576126336124a0565b5060061b604001b0565b5fa2603fa3011261264c575fa0fd5ba135604061266161265ca361261b565b612522565ba0a3a2526040a201b1506040a460061ba70101b350a6a41115612682575fa0fd5b6040a6015ba4a110156126a95761ffff61269ba2611575565b16a352b1a301b1a301612687565b50b6b5505050505050565b5f6126bd612500565ba06080a40136a111156126ce575fa0fd5ba45ba1a1101561261157a0356001600160401b03a111156126ed575fa0fd5b6126f936a2a90161263d565ba552506040b3a401b3016126d0565b5f610100a8a352a06040a40152612722a1a401a8aa6112b1565bb050a2a1036080a40152612737a1a6a86112b1565bb15050a2151560c0a30152b7b650505050505050565ba1a3a2375fb101b0a152b1b050565ba0356001600160f81b03a116a114611586575fa0fd5ba035601ea1b00ba114611586575fa0fd5ba035600160016101081b03a116a114611586575fa0fd5ba0356020a1b00ba114611586575fa0fd5ba035600160016101f81b03a116a114611586575fa0fd5ba035603ea1b00ba114611586575fa0fd5ba035600160016101081b0319a116a114611586575fa0fd5ba035600160016101001b0319a116a114611586575fa0fd5ba0356001600160f81b0319a116a114611586575fa0fd5ba03560ff19a116a114611586575fa0fd5b5f6103c0a2a403121561283c575fa0fd5b6128446124b5565b61285d612850a461275c565b6001600160f81b0316a252565b61287661286c6040a501612772565b601e0b6040a30152565b6128966128856080a5016115bb565b600160016101001b03166080a30152565b6128af6128a560c0a5016115d2565b601f0b60c0a30152565b6101006128d06128c0a2a601612783565b600160016101081b0316a3a30152565b506101406128eb6128e2a2a60161279a565b60200ba3a30152565b5061018061290d6128fda2a6016127ab565b600160016101f81b0316a3a30152565b506101c061292861291fa2a6016127c2565b603e0ba3a30152565b50610200a3a10135b0a20152610240a0a40135b0a20152610280612961612950a2a6016127d3565b600160016101081b031916a3a30152565b506102c0612984612973a2a6016127eb565b600160016101001b031916a3a30152565b506103006129a6612996a2a601612803565b6001600160f81b031916a3a30152565b506103406129c26129b8a2a60161281a565b60ff1916a3a30152565b50610380b2a30135b2a101b2b0b25250b1b050565b5f6129e0612500565ba06080a40136a111156129f1575fa0fd5ba45ba1a1101561261157a0356001600160401b03a11115612a10575fa0fd5b612a1c36a2a901612552565ba552506040b3a401b3016129f3565b5f612a3861265ca461261b565ba0a4a2526040a0a301b250a560061ba50136a11115612a55575fa0fd5ba55ba1a11015612a8e57a0356001600160401b03a11115612a74575fa0fd5b612a8036a2aa01612552565ba65250b3a201b3a201612a57565b50b1b6b5505050505050565b5f612aa761265ca461261b565ba0a4a2526040a0a301b250a560061ba50136a11115612ac4575fa0fd5ba55ba1a11015612a8e57a0356001600160401b03a11115612ae3575fa0fd5b612aef36a2aa01612552565ba65250b3a201b3a201612ac6565b634e487b716101e01b5f52601160045260445ffd5ba0a201a0a2111561078757610787612afd565b5fa0a3356001600160401b03a0a21115612b3d575fa0fd5ba4a201b150603f193601a2113660401117a5a3101715612b5b575fa0fd5ba135b2506040a201b350a0a31115612b71575fa0fd5b50a101604001a2a11036a2111715612b87575fa0fd5b50b250b2b050565b5fa0a3356001600160401b03a0a21115612ba7575fa0fd5ba4a201b150603f193601a2113660401117a5a3101715612bc5575fa0fd5ba135b2506040a201b350a0a31115612bdb575fa0fd5b506006a2b01b01604001a2a11036a2111715612b87575fa0fd5ba1a3525f6040a0a501b450a25f5ba5a110156114445761ffff612c17a3611575565b16a752b5a201b5b0a201b0600101612c03565b5fa3a3a5526040a0a601b5506040a560061ba30101a45f5ba7a11015611b8557a4a303603f1901a952612c5da2a8612b8f565b612c68a5a2a4612bf5565bbaa601bab4505050b0a301b0600101612c42565b5fa26080a101a35f5b6002a1101561176357a3a303a752612c9da2a7612b25565b612ca8a5a2a46112b1565b6040b9aa01b9b0b550b3b0b301b25050600101612c85565b5fa26080a101a35f5b6002a1101561176357a3a303a752612ce1a2a7612b8f565b612ceca5a2a4612bf5565b6040b9aa01b9b0b550b3b0b301b25050600101612cc9565b610180a0a252a535b0a201525f6040612d1fa1a801a8612b25565b610100a06101c0a70152612d38610280a701a3a56112b1565bb250612d476080ab01ab612b25565bb25061017f19a0a8a60301610200a90152612d63a5a5a46112b1565bb450612d7260c0ad01ad612b8f565bb450b150a0a8a60301610240a9015250612d8da4a4a3612c2a565bb350506040a601b150a85f5b6003a11015612dc15761ffff612daea3611575565b16a452b2a501b2b0a501b0600101612d99565b5050a5a303b0a6015250612dd5a1a7612c7c565bb15050a2a103610140a401526114d8a1a5612cc0565b5fa2603fa30112612dfa575fa0fd5ba1356040612e0a61265ca361261b565ba2a1526006b2b0b21ba401a101b1a1a101b0a6a41115612e28575fa0fd5ba2a6015ba4a110156126a957a0356001600160401b03a11115612e49575fa0fd5b612e57a9a6a3ab010161263d565ba45250b1a301b1a301612e2c565b5f610100a0a3a5031215612e77575fa0fd5b608051b0a101b06001600160401b03a0a311a2a4101715612e9a57612e9a6124a0565ba2608052a1b350a435a2526040a50135b250a0a31115612eb8575fa0fd5b612ec4a6a4a701612552565b6040a301526080a50135b250a0a31115612edc575fa0fd5b612ee8a6a4a701612552565b6080a3015260c0a50135b250a0a31115612f00575fa0fd5b50612f0da5a3a601612deb565b60c0a201525050b2b15050565b5f612f23612500565ba06080a40136a11115612f34575fa0fd5ba45ba1a1101561261157a0356001600160401b03a11115612f53575fa0fd5b612f5f36a2a901612e65565ba552506040b3a401b301612f36565b5fa13603610140a11215612f80575fa0fd5b612f886124de565b60c0a21215612f95575fa0fd5b612f9d6124de565ba435a1526040a0a60135b0a201526080a0a60135b0a20152a15260c0a40135b1506001600160401b03a0a31115612fd2575fa0fd5b612fde36a4a701612e65565b6040a30152610100a50135b250a0a31115612ff7575fa0fd5b5061300436a3a601612552565b6080a20152b3b2505050565b634e487b716101e01b5f52600160045260445ffd5b5f60c0a236031215613035575fa0fd5b61303d6124de565ba235a1526040a0a4013563ffffffff16b0a201526080a301356001600160401b03a11115613069575fa0fd5b61307536a2a601612552565b6080a3015250b2b15050565b61ffffa1a116a3a21601b0a0a2111561309c5761309c612afd565b50b2b15050565b5f61078736a3612e65565b5f6130bb61265ca461261b565ba0a4a2526040a0a301b250a560061ba50136a111156130d8575fa0fd5ba55ba1a11015612a8e57a0356001600160401b03a111156130f7575fa0fd5b61310336a2aa01612e65565ba65250b3a201b3a2016130da565b5f61311e61265ca461261b565ba0a4a2526040a0a301b250a560061ba50136a1111561313b575fa0fd5ba55ba1a11015612a8e57a0356001600160401b03a1111561315a575fa0fd5b61316636a2aa01612deb565ba65250b3a201b3a20161313d565b5f6101c0aaa352a06040a4015261318ea1a401aaac6112b1565bb050a2a1036080a401526131a3a1a8aa6112b1565bb050a53560c0a401526040a60135610100a401526080a60135610140a40152a2a103610180a40152611868a1a5a7612c2a56",
+	ABI: "[{\"inputs\":[{\"internalType\":\"uint512\",\"name\":\"initial\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.Record\",\"name\":\"record\",\"type\":\"tuple\"},{\"internalType\":\"uint16[]\",\"name\":\"numbers\",\"type\":\"uint16[]\"}],\"stateMutability\":\"payable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalType\":\"uint512\",\"name\":\"code\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"reason\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.Record\",\"name\":\"record\",\"type\":\"tuple\"},{\"internalType\":\"uint16[][]\",\"name\":\"nested\",\"type\":\"uint16[][]\"}],\"name\":\"ComplexFailure\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"Halted\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"indexed\":false,\"internalType\":\"structEventEmitter.DynamicRecord\",\"name\":\"record\",\"type\":\"tuple\"},{\"indexed\":false,\"internalType\":\"uint16[3]\",\"name\":\"fixedNumbers\",\"type\":\"uint16[3]\"},{\"indexed\":false,\"internalType\":\"string[2]\",\"name\":\"fixedStrings\",\"type\":\"string[2]\"},{\"indexed\":false,\"internalType\":\"uint16[][2]\",\"name\":\"mixed\",\"type\":\"uint16[][2]\"}],\"name\":\"Composite\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint512\",\"name\":\"value\",\"type\":\"uint512\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"indexed\":false,\"internalType\":\"structEventEmitter.Record\",\"name\":\"record\",\"type\":\"tuple\"},{\"indexed\":false,\"internalType\":\"uint16[]\",\"name\":\"numbers\",\"type\":\"uint16[]\"}],\"name\":\"Deployed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"indexed\":true,\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"}],\"name\":\"Dynamic\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"indexed\":false,\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"}],\"name\":\"FallbackCalled\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"indexedCallback\",\"type\":\"function\"},{\"indexed\":false,\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"callback\",\"type\":\"function\"},{\"indexed\":false,\"internalType\":\"uint512\",\"name\":\"result\",\"type\":\"uint512\"}],\"name\":\"FunctionObserved\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"bool\",\"name\":\"flag\",\"type\":\"bool\"},{\"indexed\":true,\"internalType\":\"bytes5\",\"name\":\"code\",\"type\":\"bytes5\"},{\"indexed\":true,\"internalType\":\"int16\",\"name\":\"delta\",\"type\":\"int16\"}],\"name\":\"IndexedScalars\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"sender\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"uint16\",\"name\":\"marker\",\"type\":\"uint16\"},{\"indexed\":false,\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"}],\"name\":\"Paid\",\"type\":\"event\"},{\"anonymous\":true,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint16\",\"name\":\"marker\",\"type\":\"uint16\"},{\"indexed\":false,\"internalType\":\"uint512\",\"name\":\"value\",\"type\":\"uint512\"}],\"name\":\"Pinged\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"}],\"name\":\"Received\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"indexed\":true,\"internalType\":\"structEventEmitter.Record\",\"name\":\"record\",\"type\":\"tuple\"}],\"name\":\"RecordSeen\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"indexed\":true,\"internalType\":\"int512\",\"name\":\"delta\",\"type\":\"int512\"},{\"indexed\":false,\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"},{\"indexed\":false,\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"bool\",\"name\":\"enabled\",\"type\":\"bool\"}],\"name\":\"Stored\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"uint16\",\"name\":\"value\",\"type\":\"uint16\"}],\"name\":\"Transformed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"string\",\"name\":\"value\",\"type\":\"string\"}],\"name\":\"Transformed\",\"type\":\"event\"},{\"stateMutability\":\"payable\",\"type\":\"fallback\"},{\"inputs\":[{\"internalType\":\"uint512\",\"name\":\"value\",\"type\":\"uint512\"}],\"name\":\"addViaLibrary\",\"outputs\":[{\"internalType\":\"uint512\",\"name\":\"\",\"type\":\"uint512\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"int512\",\"name\":\"delta\",\"type\":\"int512\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bool\",\"name\":\"enabled\",\"type\":\"bool\"}],\"name\":\"echo\",\"outputs\":[{\"internalType\":\"uint512\",\"name\":\"\",\"type\":\"uint512\"},{\"internalType\":\"int512\",\"name\":\"\",\"type\":\"int512\"},{\"internalType\":\"bytes64\",\"name\":\"\",\"type\":\"bytes64\"},{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"},{\"internalType\":\"bytes\",\"name\":\"\",\"type\":\"bytes\"},{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"},{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint8\",\"name\":\"smallUnsigned\",\"type\":\"uint8\"},{\"internalType\":\"int8\",\"name\":\"smallSigned\",\"type\":\"int8\"},{\"internalType\":\"uint256\",\"name\":\"wideUnsigned\",\"type\":\"uint256\"},{\"internalType\":\"int256\",\"name\":\"wideSigned\",\"type\":\"int256\"},{\"internalType\":\"bytes5\",\"name\":\"shortBytes\",\"type\":\"bytes5\"},{\"internalType\":\"uint16[3]\",\"name\":\"fixedNumbers\",\"type\":\"uint16[3]\"},{\"internalType\":\"string[2]\",\"name\":\"fixedStrings\",\"type\":\"string[2]\"},{\"internalType\":\"uint16[][2]\",\"name\":\"mixed\",\"type\":\"uint16[][2]\"}],\"name\":\"echoBoundaries\",\"outputs\":[{\"internalType\":\"uint8\",\"name\":\"\",\"type\":\"uint8\"},{\"internalType\":\"int8\",\"name\":\"\",\"type\":\"int8\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"int256\",\"name\":\"\",\"type\":\"int256\"},{\"internalType\":\"bytes5\",\"name\":\"\",\"type\":\"bytes5\"},{\"internalType\":\"uint16[3]\",\"name\":\"\",\"type\":\"uint16[3]\"},{\"internalType\":\"string[2]\",\"name\":\"\",\"type\":\"string[2]\"},{\"internalType\":\"uint16[][2]\",\"name\":\"\",\"type\":\"uint16[][2]\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"uint248\",\"name\":\"unsigned248\",\"type\":\"uint248\"},{\"internalType\":\"int248\",\"name\":\"signed248\",\"type\":\"int248\"},{\"internalType\":\"uint256\",\"name\":\"unsigned256\",\"type\":\"uint256\"},{\"internalType\":\"int256\",\"name\":\"signed256\",\"type\":\"int256\"},{\"internalType\":\"uint264\",\"name\":\"unsigned264\",\"type\":\"uint264\"},{\"internalType\":\"int264\",\"name\":\"signed264\",\"type\":\"int264\"},{\"internalType\":\"uint504\",\"name\":\"unsigned504\",\"type\":\"uint504\"},{\"internalType\":\"int504\",\"name\":\"signed504\",\"type\":\"int504\"},{\"internalType\":\"uint512\",\"name\":\"unsigned512\",\"type\":\"uint512\"},{\"internalType\":\"int512\",\"name\":\"signed512\",\"type\":\"int512\"},{\"internalType\":\"bytes31\",\"name\":\"bytes31Value\",\"type\":\"bytes31\"},{\"internalType\":\"bytes32\",\"name\":\"bytes32Value\",\"type\":\"bytes32\"},{\"internalType\":\"bytes33\",\"name\":\"bytes33Value\",\"type\":\"bytes33\"},{\"internalType\":\"bytes63\",\"name\":\"bytes63Value\",\"type\":\"bytes63\"},{\"internalType\":\"bytes64\",\"name\":\"bytes64Value\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.BoundaryEdges\",\"name\":\"edges\",\"type\":\"tuple\"}],\"name\":\"echoBoundaryEdges\",\"outputs\":[{\"components\":[{\"internalType\":\"uint248\",\"name\":\"unsigned248\",\"type\":\"uint248\"},{\"internalType\":\"int248\",\"name\":\"signed248\",\"type\":\"int248\"},{\"internalType\":\"uint256\",\"name\":\"unsigned256\",\"type\":\"uint256\"},{\"internalType\":\"int256\",\"name\":\"signed256\",\"type\":\"int256\"},{\"internalType\":\"uint264\",\"name\":\"unsigned264\",\"type\":\"uint264\"},{\"internalType\":\"int264\",\"name\":\"signed264\",\"type\":\"int264\"},{\"internalType\":\"uint504\",\"name\":\"unsigned504\",\"type\":\"uint504\"},{\"internalType\":\"int504\",\"name\":\"signed504\",\"type\":\"int504\"},{\"internalType\":\"uint512\",\"name\":\"unsigned512\",\"type\":\"uint512\"},{\"internalType\":\"int512\",\"name\":\"signed512\",\"type\":\"int512\"},{\"internalType\":\"bytes31\",\"name\":\"bytes31Value\",\"type\":\"bytes31\"},{\"internalType\":\"bytes32\",\"name\":\"bytes32Value\",\"type\":\"bytes32\"},{\"internalType\":\"bytes33\",\"name\":\"bytes33Value\",\"type\":\"bytes33\"},{\"internalType\":\"bytes63\",\"name\":\"bytes63Value\",\"type\":\"bytes63\"},{\"internalType\":\"bytes64\",\"name\":\"bytes64Value\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.BoundaryEdges\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint16[2][2]\",\"name\":\"fixedMatrix\",\"type\":\"uint16[2][2]\"},{\"internalType\":\"uint16[2][]\",\"name\":\"rows\",\"type\":\"uint16[2][]\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord[2]\",\"name\":\"records\",\"type\":\"tuple[2]\"},{\"components\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.Record\",\"name\":\"fixedRecord\",\"type\":\"tuple\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord\",\"name\":\"dynamicRecord\",\"type\":\"tuple\"},{\"internalType\":\"bytes\",\"name\":\"extra\",\"type\":\"bytes\"}],\"internalType\":\"structEventEmitter.NestedRecord\",\"name\":\"nested\",\"type\":\"tuple\"}],\"name\":\"echoCompositeContainers\",\"outputs\":[{\"internalType\":\"uint16[2][2]\",\"name\":\"\",\"type\":\"uint16[2][2]\"},{\"internalType\":\"uint16[2][]\",\"name\":\"\",\"type\":\"uint16[2][]\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord[2]\",\"name\":\"\",\"type\":\"tuple[2]\"},{\"components\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.Record\",\"name\":\"fixedRecord\",\"type\":\"tuple\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord\",\"name\":\"dynamicRecord\",\"type\":\"tuple\"},{\"internalType\":\"bytes\",\"name\":\"extra\",\"type\":\"bytes\"}],\"internalType\":\"structEventEmitter.NestedRecord\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes[2]\",\"name\":\"fixedBytes\",\"type\":\"bytes[2]\"},{\"internalType\":\"bytes[]\",\"name\":\"byteSlices\",\"type\":\"bytes[]\"},{\"internalType\":\"string[]\",\"name\":\"strings\",\"type\":\"string[]\"}],\"name\":\"echoDynamicContainers\",\"outputs\":[{\"internalType\":\"bytes[2]\",\"name\":\"\",\"type\":\"bytes[2]\"},{\"internalType\":\"bytes[]\",\"name\":\"\",\"type\":\"bytes[]\"},{\"internalType\":\"string[]\",\"name\":\"\",\"type\":\"string[]\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"callback\",\"type\":\"function\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"function(uint512)pureexternalreturns(uint512)[2]\",\"name\":\"fixedCallbacks\",\"type\":\"function[2]\"},{\"internalType\":\"function(uint512)pureexternalreturns(uint512)[]\",\"name\":\"callbacks\",\"type\":\"function[]\"},{\"components\":[{\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"callback\",\"type\":\"function\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"}],\"internalType\":\"structEventEmitter.FunctionRecord\",\"name\":\"record\",\"type\":\"tuple\"}],\"name\":\"echoFunctions\",\"outputs\":[{\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"\",\"type\":\"function\"},{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"},{\"internalType\":\"function(uint512)pureexternalreturns(uint512)[2]\",\"name\":\"\",\"type\":\"function[2]\"},{\"internalType\":\"function(uint512)pureexternalreturns(uint512)[]\",\"name\":\"\",\"type\":\"function[]\"},{\"components\":[{\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"callback\",\"type\":\"function\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"}],\"internalType\":\"structEventEmitter.FunctionRecord\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address[2]\",\"name\":\"fixedAddresses\",\"type\":\"address[2]\"},{\"internalType\":\"address[]\",\"name\":\"addresses\",\"type\":\"address[]\"},{\"internalType\":\"bytes64[2]\",\"name\":\"fixedTags\",\"type\":\"bytes64[2]\"},{\"internalType\":\"bytes64[]\",\"name\":\"tags\",\"type\":\"bytes64[]\"}],\"name\":\"echoLeafContainers\",\"outputs\":[{\"internalType\":\"address[2]\",\"name\":\"\",\"type\":\"address[2]\"},{\"internalType\":\"address[]\",\"name\":\"\",\"type\":\"address[]\"},{\"internalType\":\"bytes64[2]\",\"name\":\"\",\"type\":\"bytes64[2]\"},{\"internalType\":\"bytes64[]\",\"name\":\"\",\"type\":\"bytes64[]\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord\",\"name\":\"record\",\"type\":\"tuple\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord[]\",\"name\":\"records\",\"type\":\"tuple[]\"},{\"internalType\":\"uint16[][][]\",\"name\":\"cube\",\"type\":\"uint16[][][]\"}],\"name\":\"echoNested\",\"outputs\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord\",\"name\":\"\",\"type\":\"tuple\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord[]\",\"name\":\"\",\"type\":\"tuple[]\"},{\"internalType\":\"uint16[][][]\",\"name\":\"\",\"type\":\"uint16[][][]\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"uint16[][]\",\"name\":\"values\",\"type\":\"uint16[][]\"}],\"internalType\":\"structEventEmitter.DynamicRecord\",\"name\":\"record\",\"type\":\"tuple\"},{\"internalType\":\"uint16[3]\",\"name\":\"fixedNumbers\",\"type\":\"uint16[3]\"},{\"internalType\":\"string[2]\",\"name\":\"fixedStrings\",\"type\":\"string[2]\"},{\"internalType\":\"uint16[][2]\",\"name\":\"mixed\",\"type\":\"uint16[][2]\"}],\"name\":\"emitComposite\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bool\",\"name\":\"flag\",\"type\":\"bool\"},{\"internalType\":\"bytes5\",\"name\":\"code\",\"type\":\"bytes5\"},{\"internalType\":\"int16\",\"name\":\"delta\",\"type\":\"int16\"}],\"name\":\"emitIndexedScalars\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint16\",\"name\":\"marker\",\"type\":\"uint16\"},{\"internalType\":\"uint512\",\"name\":\"value\",\"type\":\"uint512\"}],\"name\":\"emitPinged\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.Record\",\"name\":\"record\",\"type\":\"tuple\"}],\"name\":\"emitRecordSeen\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint16\",\"name\":\"value\",\"type\":\"uint16\"}],\"name\":\"emitTransformed\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"string\",\"name\":\"value\",\"type\":\"string\"}],\"name\":\"emitTransformed\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"callback\",\"type\":\"function\"},{\"internalType\":\"uint512\",\"name\":\"value\",\"type\":\"uint512\"}],\"name\":\"exerciseFunction\",\"outputs\":[{\"internalType\":\"function(uint512)pureexternalreturns(uint512)\",\"name\":\"\",\"type\":\"function\"},{\"internalType\":\"uint512\",\"name\":\"\",\"type\":\"uint512\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint512\",\"name\":\"code\",\"type\":\"uint512\"},{\"internalType\":\"string\",\"name\":\"reason\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"components\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"}],\"internalType\":\"structEventEmitter.Record\",\"name\":\"record\",\"type\":\"tuple\"},{\"internalType\":\"uint16[][]\",\"name\":\"nested\",\"type\":\"uint16[][]\"}],\"name\":\"failComplex\",\"outputs\":[],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"failHalted\",\"outputs\":[],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"failPanic\",\"outputs\":[],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"failReason\",\"outputs\":[],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"observe\",\"outputs\":[{\"internalType\":\"uint512\",\"name\":\"value\",\"type\":\"uint512\"},{\"internalType\":\"address\",\"name\":\"caller\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint16\",\"name\":\"marker\",\"type\":\"uint16\"}],\"name\":\"pay\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint512\",\"name\":\"value\",\"type\":\"uint512\"}],\"name\":\"plusOne\",\"outputs\":[{\"internalType\":\"uint512\",\"name\":\"\",\"type\":\"uint512\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint512\",\"name\":\"amount\",\"type\":\"uint512\"},{\"internalType\":\"int512\",\"name\":\"delta\",\"type\":\"int512\"},{\"internalType\":\"bytes64\",\"name\":\"tag\",\"type\":\"bytes64\"},{\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"internalType\":\"bytes\",\"name\":\"payload\",\"type\":\"bytes\"},{\"internalType\":\"string\",\"name\":\"note\",\"type\":\"string\"},{\"internalType\":\"bool\",\"name\":\"enabled\",\"type\":\"bool\"}],\"name\":\"store\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"string\",\"name\":\"value\",\"type\":\"string\"}],\"name\":\"transform\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint16\",\"name\":\"value\",\"type\":\"uint16\"}],\"name\":\"transform\",\"outputs\":[{\"internalType\":\"uint16\",\"name\":\"\",\"type\":\"uint16\"}],\"stateMutability\":\"pure\",\"type\":\"function\"},{\"stateMutability\":\"payable\",\"type\":\"receive\"}]",
+	Bin: "0x6101006080526080516136ab3803a06136aba339a1016080a1b052610023b1610259565b5fa5b0556080519f92ee5481de7422388e95486678aefb01f1bf3880c60603dc20e4ed54c38e010516ddcc8969ed18e7498eaa002b6c490bb4bc7ab262ff92121cf7877dec523daab061007fb0a7b0a7b0a7b0a7b0a7b0610339565b608051a0b103b0c150505050506103cc565b63137f82bd6101e01b5f52604160045260445ffd5b608051603fa201603f1916a1016001600160401b03a111a2a21017156100ce576100ce610091565b608052b1b050565ba2a1a35e50603fa216a0156100fd57a0a303a201a0515f196003a6b01b6101f8161c1916b0525b505050565b5f6001600160401b03a3111561011a5761011a610091565b61012d603fa401603f19166040016100a6565bb050a2a152a3a3a3011115610140575fa0fd5b61014ea36040a301a46100d6565bb3b2505050565b5fa2603fa30112610164575fa0fd5b61014ea3a3516040a501610102565b5f60c0a2a4031215610183575fa0fd5b60805160c0a1016001600160401b03a111a2a21017156101a5576101a5610091565ba060805250a0b150a251a1526040a301516040a201526080a301516080a2015250b2b15050565b5fa2603fa301126101db575fa0fd5ba15160406001600160401b03a211156101f6576101f6610091565ba160061b610205a2a2016100a6565bb2a352a4a101a201b2a2a101b0a7a5111561021e575fa0fd5ba3a701b2505ba4a3101561024e57a25161ffffa116a0a21461023e575fa0fd5ba35250b1a301b1b0a301b0610224565bb7b650505050505050565b5fa05fa05f6101c0a6a803121561026e575fa0fd5ba5516040a70151b0b5506001600160401b03a0a2111561028c575fa0fd5ba1a801b150a8603fa3011261029f575fa0fd5b6102aea9a3516040a501610102565bb5506080a80151b150a0a211156102c3575fa0fd5b6102cfa9a3aa01610155565bb4506102dea960c0aa01610173565bb350610180a80151b150a0a211156102f4575fa0fd5b50610301a8a2a9016101cc565bb15050b2b550b2b5b0b350565b5fa151a0a452610325a16040a6016040a6016100d6565b603f01603f1916b2b0b201604001b2b15050565b5f6101c0a7a3526040a1a1a50152610353a2a501a961030e565bb150a3a2036080a50152610367a2a861030e565ba65160c0a60152a1a70151610100a601526080a70151610140a60152a4a103610180a60152a551a0a252a6a301b350b0a201b05f5ba1a110156103bc57a45161ffff16a352b3a301b3b1a301b160010161039c565b50b0bab950505050505050505050565b6132d2a06103d95f395ff3fe61010060805260043610610136575f356101e01ca0630220aca6146101e457a06304a21b1f146101fa57a0630a4635521461023657a063104821021461026857a06312f10a3f1461029557a0631697fdd4146102c357a0631d958857146102ef57a0634acb23b61461032057a0635e6d430a1461034e57a06367f630c81461037c57a0637262f1ed1461039b57a063754ea5f8146103ba57a06379fc3fe9146103e657a0639f6bff001461040557a063a30c0a8a1461042457a063a41887c71461043757a063a5aa01961461046957a063aa519c581461048857a063aff4beda146104a957a063c00cf29b146104bd57a063d19d5177146104d157a063d49f35021461050057a063d81124a31461051f57a063e0a934161461053e57a063ef28f5681461055d57a063fd3d6ef91461058c57610191565b366101915760805134a1529f107620523a781f3f64cf9f37b3ce79710303df5c374d99ebd20f91e794d27c85ed651213b1c70629c31016557dd6d2aea90c0edf51688ee6625280f1ae478b63b06040015b608051a0b103b0c1005b9faa9f3d92dd9b848c83161b2a30ac69955c3179a8cb951bac02ef95f1c6eab2627ef0b0bad7416015517f89355bb6acac34f1efbcb9683ad086675c42ad742ee45f3634608051610187b3b2b1b06113e8565b34a0156101ef575fa0fd5b506101f86105ab565b005b34a015610205575fa0fd5b50610219610214366004611480565b6105c5565b60805161022db8b7b6b5b4b3b2b1b061163b565b608051a0b103b0f35b34a015610241575fa0fd5b50610255610250366004611735565b610669565b60805161022db7b6b5b4b3b2b1b06117d6565b34a015610273575fa0fd5b5061028761028236600461182f565b610736565b608051b0a15260400161022d565b34a0156102a0575fa0fd5b506102b46102af366004611886565b610748565b60805161022db3b2b1b061196b565b34a0156102ce575fa0fd5b506102e26102dd366004611a23565b610790565b60805161022db1b0611a3a565b34a0156102fa575fa0fd5b5061030e610309366004611bb1565b61081b565b60805161022db6b5b4b3b2b1b0611cb9565b34a01561032b575fa0fd5b5061033f61033a366004611d72565b610975565b60805161022db3b2b1b0611da1565b34a015610359575fa0fd5b5061036d610368366004611dcf565b610a79565b60805161022db3b2b1b0611ed3565b34a015610387575fa0fd5b506101f8610396366004611f98565b610aad565b34a0156103a6575fa0fd5b506101f86103b5366004611ff2565b610b11565b34a0156103c5575fa0fd5b506103d96103d4366004612012565b610b6b565b60805161022db1b0612050565b34a0156103f1575fa0fd5b506101f8610400366004612012565b610bb4565b34a015610410575fa0fd5b506101f861041f366004612062565b610c11565b6101f8610432366004611ff2565b610c7f565b34a015610442575fa0fd5b50610456610451366004611ff2565b610ce1565b60805161ffffb0b116a15260400161022d565b34a015610474575fa0fd5b506101f861048336600461207c565b610ced565b34a015610493575fa0fd5b505f546080a051b1a252336040a301520161022d565b34a0156104b4575fa0fd5b506101f8610d50565b34a0156104c8575fa0fd5b506101f8610d9c565b34a0156104dc575fa0fd5b506104f06104eb366004612112565b610da6565b60805161022db4b3b2b1b0612275565b34a01561050b575fa0fd5b506101f861051a36600461231d565b610f00565b34a01561052a575fa0fd5b5061028761053936600461182f565b610f2a565b34a015610549575fa0fd5b506101f8610558366004611735565b610fd9565b34a015610568575fa0fd5b5061057c6105773660046123ce565b6110d0565b60805161022db4b3b2b1b06124c1565b34a015610597575fa0fd5b506101f86105a636600461254a565b611232565b608051632d4f04f96101e21ba152600401608051a0b103b0fd5b5fa05fa05f6105d2611246565b6105da611264565b6105e2611264565bafafafafafafafafa26003a0604002608051b0a101608052a0b2b1b0a260035fb25ba1a4101561062657a23561ffff16a152604001b1604001b1b2600101b2610604565bb2505050505050b250a1610639b061268f565bb150610644a1612786565bb050b750b750b750b750b750b750b750b750b850b850b850b850b850b850b850b8b050565b5fa05fa060c0a05fafafafafafafafafafa4a4a0a0603f016040a0b10402604001608051b0a101608052a0b3b2b1b0a1600160016101001b0316a152604001a3a3a0a2a4375fb201b1b0b15250506080a0516040603fa801a1b004a102a201a101b0b252600160016101001b03a716a152b3b850b5b650b3b4b2b350b0b1a5b150a4b0a1b0a401a3a2a0a2a4375fa1a40152603f19603fa20116b050a0a301b250505050505050b150b0b150b650b650b650b650b650b650b650b950b950b950b950b950b950b9b2505050565b5f610742a260016127ef565bb2b15050565b610750611264565b60c0a0a7a7a7a7a7610761a5612802565bb45061076da3a5612856565bb350b0b15061077ca1a36128c5565bb3bcb2bb50b2b950b0b75050505050505050565b6080a0516103c0a101a2525fa0a2526040a201a1b052b1a101a2b05260c0a101a2b052610100a101a2b052610140a101a2b052610180a101a2b0526101c0a101a2b052610200a101a2b052610240a101a2b052610280a101a2b0526102c0a101a2b052610300a101a2b052610340a101a2b052610380a101b1b0b15261074236a3b003a301a36129f7565b5fa060c061082761128b565b6080a05160c0a1a101a3525f6040a301a1b052a252b1a101a2b052adadadadadadadada5a5a0a0603f016040a0b10402604001608051b0a101608052a0b3b2b1b0a1600160016101001b0316a152604001a3a3a0a2a4375fb201a2b052506080a051610100a101b0b152b4ba50b7b850b5b6b4b550b2b3b1b250a6b16002b150a2a2a55ba1a410156108da576040a3a1013563ffffffff16b0a20152a235a1526001b3b0b301b26080b2a301b2016108ab565bb2505050505050b350a2a2a0a0608002604001608051b0a101608052a0b3b2b1b0a1600160016101001b0316a152604001a3a35fb25ba1a4101561093f576040a3a1013563ffffffff16b0a20152a235a1526001b3b0b301b26080b2a301b201610910565bb250505050505050b150b0b150a0610956b0612ba3565bb050b550b550b550b550b550b550b850b850b850b850b850b8b2505050565b5fa05fa0a6a6a6608051a263ffffffff166101e01ba15260040161099bb1a152604001b0565b6040608051a0a303a1a65afa15a0156109b6573d5fa03e3d5ffd5b505050506080513d603f01603f19163da1a110156109d757a0a20336a2a501375b50a1016080a1b0526109e8b1612bff565b608051a8a152600160016101e01b03196101e0a9b01b166040a20152b0b150604401608051a0b103b0219f2800065b3a683a11db516d737eebdbfde31143a1215db8309ed99d618397eea79367015fb8f7be42ee21cbec962a31ea7c66a4e6634e1ec07b1732cea9f20176a8a8a4608051610a65b3b2b1b0611da1565b608051a0b103b0c2b5b6b4b5b4b350505050565b610a816112b9565b60c0a0a7a7a7a7a7610a92a5612d45565bb450610a9ea3a5612d50565bb350b0b15061077ca1a3612db3565ba060010ba2600160016101d81b031916a415159f1a6d860874d13334ec39e0da5d02b556c9bc6c55e9f307d5f1256a8bac80ef452104ea5cca7fcdc787b886855cac50c1e6159cd175b295e7979bcacc535e10d2608051608051a0b103b0c4505050565b60805161ffffa216a1529f82eb6e6140210274157ff39a445a5d71ca3d56bea4d1df5bcec436712ed2b6270e6fbdff690558fa83061faafc40f08a9551f1d3d2f6bad0c140a973949029e4b0604001608051a0b103b0c150565b60c0a2a2a0a0603f016040a0b10402604001608051b0a101608052a0b3b2b1b0a1600160016101001b0316a152604001a3a3a0a2a4375fb201b1b0b15250b2b6b5505050505050565b9fb9547694bf04aeaf154c8f6ce80d7262d0a7db66a6270eee53e51ed897498a267acf6a0c2ffcc70471502f3b19a133a7ac83f6d1e86cd863c89455824cec9ad2a2a2608051610c05b2b1b0612e16565b608051a0b103b0c15050565b6080a051a235a1526040a0a40135b0a20152a2a20135a1a30152b051b0a1b00360c001a121b09f75eb1e32dfca0234457c4fdddfaa27bf2e5147d8344e2426189a01c99d011031536e3e6aa6b787bce1cefee3fb901c8f2be4c12542234b2d8e508fc96ca24848b05fb0c250565ba061ffff16339fa61e48a339d5a47fa52f0ae5ceb8d90a2dba80cfd26d610379f40047ade460af345b5190e57337c405a39169d633dc112e82875c6a66845c0c0944357d76931d34608051610cd6b1a152604001b0565b608051a0b103b0c350565b5f610742a26001612e29565b9f9427eef8c3e11954877c8f135ec4574bc9ea1e0f9006c09228f261ffec35730c754e169bf90596f5efc646e31fa627d97db407296ed31b1d68c5772ccecd88b2a4a4a4a4608051610d42b4b3b2b1b061302a565b608051a0b103b0c150505050565b6080516315925ea16101e11ba15260406004a2015260196044a20152782b269039ba30b73230b932103932bb32b93a103932b0b9b7b76101391b6084a2015260c4015b608051a0b103b0fd5b610da4613111565b565b610dae6112e0565b60c0610db8611317565b610dc061134e565ba8a8a8a8a8a46002a0604002608051b0a101608052a0b2b1b05fb05ba2a21015610e3b576080a051a0a201a252b0a302a50160025fa2a2a55ba1a41015610e1b57a23561ffff16a152604001b1604001b1b2600101b2610df9565bb2505050505050600160016101001b0316a152604001b0600101b0610ddc565b50505050b450a3a3a0a0604002604001608051b0a101608052a0b3b2b1b0a1600160016101001b0316a1526040015fb05ba2a21015610ecb576080a051a0a201a252b0a302a60160025fa2a2a55ba1a41015610eab57a23561ffff16a152604001b1604001b1b2600101b2610e89565bb2505050505050600160016101001b0316a152604001b0600101b0610e6c565b5050505050b250b0b1b250a1610ee0b0613126565bb150610eeba161317a565bb3bdb2bc50b0ba50b1b850b650505050505050565ba7a7a7a7a7a7a7a7608051632d9b57116101e11ba152600401610d93b8b7b6b5b4b3b2b1b061321c565b60805163082410816101e11ba1526004a101a2b0525fb09f__$38df29050b5681620ee2903b1353b058a5815cbfd1988bf0a0887c26d49304e21e207428a86d0c4ef12fec533515330e0e3f8bfed1cafda5df99079abf$__b06310482102b06044016040608051a0a303a1a65af415a015610fa7573d5fa03e3d5ffd5b505050506080513d603f01603f19163da1a11015610fc857a0a20336a2a501375b50a1016080a1b052610742b1612bff565ba85fa1b05550a7a9a79fc026b5100c0294ba838e25491f6c1d5cb7c0e16dc46ae5010fc1e57c054466abeb26711af204ee796cf1eba4294b66eeb40dd344a8242e981918e588e34ebd0aaaa9a9a9a9a960805161103bb6b5b4b3b2b1b061327e565b608051a0b103b0c4a2a2608051611053b2b1b06132c3565b608051a0b103b021a5a560805161106bb2b1b06132c3565b608051b0a1b003a121aba252b09f82c25909bdecbdd3ba8517cb2a592510ef2cf651e3599dafe4192e30d55e23de4e06b9b4698da2880cfdbce24bc456f847f58bf48686eb37c2737c1930f962d3b0604001608051a0b103b0c3505050505050505050565b6110d86113a2565b60c06110e26113a2565b60c0a9a9a9a9a9a9a56002a0604002608051b0a101608052a0b2b1b0a260025fb25ba1a4101561112257a235a152604001b1604001b1b2600101b2611104565bb2505050505050b550a4a4a0a0604002604001608051b0a101608052a0b3b2b1b0a1600160016101001b0316a152604001a3a35fb25ba1a4101561117657a235a152604001b1604001b1b2600101b2611158565bb250505050505050b350b0b1b2b350a26002a0604002608051b0a101608052a0b2b1b0a260025fb25ba1a410156111bd57a235a152604001b1604001b1b2600101b261119f565bb2505050505050b250a1a1a0a0604002604001608051b0a101608052a0b3b2b1b0a1600160016101001b0316a152604001a3a35fb25ba1a4101561121157a235a152604001b1604001b1b2600101b26111f3565bb250505050505050b050b050b350b350b350b350b650b650b650b6b2505050565b608051a1a15261ffffa316b0604001610c05565b608051a060c001608052a06003b06040a202a036a33750b1b2b15050565b608051a0608001608052a06002b05b60c0a1525f19b0b101b0604001a161127357b05050b0565b608051a061010001608052a06002b05b5f6040a201a1b052a1525f19b0b101b0608001a161129b57b05050b0565b6080a051610100a101a2525fa15260c06040a201a1b052b1a101a2b052a1a101b1b0b152b0565b608051a0608001608052a06002b05b6112f76113a2565b600160016101001b0316a152604001b06001b003b0a16112ef57b05050b0565b608051a0608001608052a06002b05b61132e6112b9565b600160016101001b0316a152604001b06001b003b0a161132657b05050b0565b6080a051610180a101b0b1525f60c0a201a1a152610100a301a2b052610140a301b1b0b152600160016101001b0316a1526040a10161138b6112b9565b600160016101001b0316a15260c06040b0b10152b0565b608051a0608001608052a06002b06040a202a036a33750b1b2b15050565ba1a352a1a16040a50137505fa2a2016040b0a101b1b0b152603fb0b101603f1916b0b10101b0565b6080a1525f6113fb6080a301a5a76113c0565bb050a26040a30152b4b350505050565ba0355fa1b00ba11461141b575fa0fd5bb1b050565ba035600160016101001b03a116a11461141b575fa0fd5ba035601fa1b00ba11461141b575fa0fd5ba035600160016101d81b0319a116a11461141b575fa0fd5ba060c0a101a31015610742575fa0fd5ba06080a101a31015610742575fa0fd5b5fa05fa05fa05fa0610280a9ab031215611498575fa0fd5ba83560ffa116a1146114a8575fa0fd5bb7506114b66040aa0161140b565bb6506114c46080aa01611420565bb5506114d260c0aa01611437565bb4506114e1610100aa01611448565bb3506114f1aa610140ab01611460565bb250610200a901356001600160401b03a0a2111561150d575fa0fd5b611519aca3ad01611470565bb350610240ab0135b150a0a2111561152f575fa0fd5b5061153caba2ac01611470565bb15050b2b5b850b2b5b8b0b3b650565b5fa151a0a452a06040a4016040a6015e603fa116a01561158157a0a203a501604001a0515f196003a5b01b6101f8161c1916b0525b50603f01603f1916b2b0b201604001b2b15050565b5fa26080a101a35f5b6002a110156115ce57a3a303a7526115b8a3a35161154c565b6040b7a801b7b0b350b1b0b101b060010161159f565b50b0b5b45050505050565b5fa26080a101a35f5b6002a110156115ce57a3a303a752a151a051a0a5526040b1a201b1a0a601b1b05f5ba2a1101561162457a45161ffff16a452b3a101b3b2a101b2600101611604565b50b9aa01b9b1b55050b2b0b201b1506001016115e2565b60ffa916a1525fa8a10b6040a0a401b1b0b152600160016101001b03a9166080a40152601fa8b00b60c0a40152600160016101d81b0319a716610100a40152610280b0610140a401a7a45b6003a110156116a757a15161ffff16a352b1a301b1b0a301b0600101611686565b50505050a0610200a401526116bea1a401a6611596565bb050a2a103610240a401526116d3a1a56115d9565bbbba5050505050505050505050565b5fa0a3603fa401126116f2575fa0fd5b50a1356001600160401b03a11115611708575fa0fd5b6040a301b150a36040a2a50101111561171f575fa0fd5bb250b2b050565ba035a01515a11461141b575fa0fd5b5fa05fa05fa05fa05f6101c0aaac03121561174e575fa0fd5ba935b8506040aa0135b7506080aa0135b65060c0aa0135b550610100aa01356001600160401b03a0a21115611781575fa0fd5b61178dada3ae016116e2565bb0b750b550610140ac0135b150a0a211156117a6575fa0fd5b506117b3aca2ad016116e2565bb0b450b2506117c7b050610180ab01611726565bb050b2b5b850b2b5b850b2b5b8565b5f6101c0a9a352a86040a40152a76080a40152a660c0a40152a0610100a40152611802a1a401a761154c565bb050a2a103610140a40152611817a1a661154c565bb15050a21515610180a30152b8b75050505050505050565b5f6040a2a403121561183f575fa0fd5b5035b1b050565b5fa0a3603fa40112611856575fa0fd5b50a1356001600160401b03a1111561186c575fa0fd5b6040a301b150a36040a260061ba50101111561171f575fa0fd5b5fa05fa05f60c0a6a803121561189a575fa0fd5ba5356001600160401b03a0a211156118b0575fa0fd5b6118bca9a3aa01611470565bb6506040a80135b150a0a211156118d1575fa0fd5b6118dda9a3aa01611846565bb0b650b4506080a80135b150a0a211156118f5575fa0fd5b50611902a8a2a901611846565bb6b9b5b850b3b650b2b4b3b2505050565b5fa2a251a0a5526040a0a601b5506040a260061ba401016040a6015f5ba4a1101561195e57603f19a6a40301a95261194ca3a35161154c565bb8a401b8b250b0a301b0600101611930565b50b0b7b650505050505050565b60c0a0a2525fb0610140a301b0a301a6a35b6002a110156119af5760bf19a6a50301a35261199aa4a35161154c565bb3506040b2a301b2b1b0b101b060010161197d565b5050506040a3a203a1a50152a1a651a0a452a2a401b150a2a160061ba50101a3a9015f5ba3a11015611a0157603f19a7a40301a5526119efa3a35161154c565bb4a601b4b250b0a501b06001016119d3565b5050a6a1036080a80152611a15a1a9611913565bbab950505050505050505050565b5f6103c0a2a4031215611a34575fa0fd5b50b1b050565ba1516001600160f81b0316a1526103c0a1016040a30151611a606040a401a2601e0bb052565b506080a30151611a7c6080a401a2600160016101001b0316b052565b5060c0a30151611a9160c0a401a2601f0bb052565b50610100a3a10151600160016101081b0316b0a30152610140a0a4015160200bb0a30152610180a0a40151600160016101f81b0316b0a301526101c0a0a40151603e0bb0a30152610200a0a40151b0a30152610240a0a40151b0a30152610280a0a40151600160016101081b031916b0a301526102c0a0a40151600160016101001b031916b0a30152610300a0a401516001600160f81b031916b0a30152610340a0a4015160ff1916b0a30152610380b2a30151b2b0b101b1b0b152b0565ba0610100a101a31015610742575fa0fd5b5fa0a3603fa40112611b71575fa0fd5b50a1356001600160401b03a11115611b87575fa0fd5b6040a301b150a36040a260071ba50101111561171f575fa0fd5b5f60c0a2a4031215611a34575fa0fd5b5fa05fa05fa05fa0610240a9ab031215611bc9575fa0fd5ba835b7506040a9013563ffffffff16b6506080a901356001600160401b03a0a21115611bf3575fa0fd5b611bffaca3ad016116e2565bb0b850b650a6b150611c14ac60c0ad01611b50565bb5506101c0ab0135b150a0a21115611c2a575fa0fd5b611c36aca3ad01611b61565bb0b550b350610200ab0135b150a0a21115611c4f575fa0fd5b5061153caba2ac01611ba1565ba25263ffffffff166040b0b10152565ba0516040b0b10151b0b163ffffffffb0b116b0565b5f611c8ba2611c6c565b611c96a5a2a4611c5c565b50506080a2015160c06080a50152611cb160c0a501a261154c565bb4b350505050565b5f610240611cc8a3a9ab611c5c565b6080a16080a50152611cdca2a501a961154c565bb15060c0a401a75f5b6002a11015611d1457611cf7a2611c6c565b611d02a5a2a4611c5c565b5050b1a301b1b0a301b0600101611ce5565b505050a3a2036101c0a50152a551a0a3526040a0a801b301b05f5ba1a11015611d5d57611d40a5611c6c565b611d4ba5a2a4611c5c565b5050b3a301b3b1a301b1600101611d2f565b5050a4a103610200a601526116d3a1a7611c81565b5fa05f60c0a4a6031215611d84575fa0fd5b5050a135b36040a3013563ffffffff16b3506080b0b20135b1b050565b60c0a101611db0a2a5a7611c5c565ba26080a30152b4b350505050565b5f610100a2a4031215611a34575fa0fd5b5fa05fa05f60c0a6a8031215611de3575fa0fd5ba5356001600160401b03a0a21115611df9575fa0fd5b6118bca9a3aa01611dbe565b5fa2a251a0a5526040a0a601b550a0a260061ba40101a1a6015f5ba4a1101561195e57a5a303603f1901a952a151a051a0a552b0a501b0a5a501b05f5ba1a11015611e6257a35161ffff16a352b2a701b2b1a701b1600101611e42565b5050b9a501b9b35050b0a301b0600101611e20565b5f610100a251a4526040a30151a16040a60152611e96a2a601a261154c565bb150506080a30151a4a2036080a60152611eb0a2a261154c565bb1505060c0a30151a4a20360c0a60152611ecaa2a2611e05565bb5b45050505050565b60c0a1525f611ee560c0a301a6611e77565b6040a3a203a1a50152a1a651a0a452a2a401b150a2a160061ba50101a3a9015f5ba3a11015611f3457603f19a7a40301a552611f22a3a351611e77565bb4a601b4b250b0a501b0600101611f06565b5050a6a1036080a80152a751a0a252a4a201b550b2506006a3b01ba101a401b150a3a8015f5ba4a11015611f8857603f19a3a50301a752611f76a4a351611e05565bb6a601b6b350b0a501b0600101611f5a565b50b1bab950505050505050505050565b5fa05f60c0a4a6031215611faa575fa0fd5b611fb3a4611726565bb250611fc16040a501611448565bb1506080a40135a060010ba114611fd6575fa0fd5ba0b15050b250b250b2565ba03561ffffa116a11461141b575fa0fd5b5f6040a2a4031215612002575fa0fd5b61200ba2611fe1565bb3b2505050565b5fa06040a3a5031215612023575fa0fd5ba2356001600160401b03a11115612038575fa0fd5b612044a5a2a6016116e2565bb0b6b0b550b350505050565b6040a1525f61200b6040a301a461154c565b5f60c0a2a4031215612072575fa0fd5b61200ba3a3611ba1565b5fa05fa0610180a5a7031215612090575fa0fd5ba4356001600160401b03a0a211156120a6575fa0fd5b6120b2a8a3a901611dbe565bb5506120c1a86040a901611460565bb450610100a70135b150a0a211156120d7575fa0fd5b6120e3a8a3a901611470565bb350610140a70135b150a0a211156120f9575fa0fd5b50612106a7a2a801611470565bb15050b2b5b1b450b250565b5fa05fa05f6101c0a6a8031215612127575fa0fd5b612131a7a7611b50565bb450610100a601356001600160401b03a0a2111561214d575fa0fd5b612159a9a3aa01611b61565bb0b650b450610140b150a7a20135a1a11115612173575fa0fd5b61217faaa2ab01611470565bb45050610180a80135a1a11115612194575fa0fd5ba801b050a0a903a213156121a6575fa0fd5ba0b2505050b2b550b2b5b0b350565b5fa2a2a25b6002a110156121dd57a15161ffff16a3526040b2a301b2b0b101b06001016121ba565b5050506080a301b050b2b15050565b5fa26080a101a35f5b6002a110156115ce57a3a303a75261220ea3a351611e77565b6040b7a801b7b0b350b1b0b101b06001016121f5565b5f610140a251a051a5526040a101516040a601526080a101516080a60152506040a30151a160c0a6015261225aa2a601a2611e77565bb150506080a30151a4a203610100a60152611ecaa2a261154c565b5f6101c0a2a101a3a8a45b6002a110156122a557612294a3a3516121b5565bb2506040b1b0b101b0600101612280565b505050610100a401b1b0b152a551b0a1b052610200a301b06040b0a1a8015f5ba2a110156122e6576122d8a5a3516121b5565bb450b0a301b06001016122c5565b50505050a2a103610140a401526122fda1a66121ec565bb050a2a103610180a40152612312a1a5612224565bb7b650505050505050565b5fa05fa05fa05fa06101c0a9ab031215612335575fa0fd5ba835b7506040a901356001600160401b03a0a21115612352575fa0fd5b61235eaca3ad016116e2565bb0b950b7506080ab0135b150a0a21115612376575fa0fd5b612382aca3ad016116e2565bb0b750b550a5b150612397ac60c0ad01611ba1565bb450610180ab0135b150a0a211156123ad575fa0fd5b506123baaba2ac01611846565bb9bcb8bb50b6b950b4b7b3b6b2b5b4505050565b5fa05fa05fa0610180a7a90312156123e4575fa0fd5b6123eea8a8611470565bb5506080a701356001600160401b03a0a21115612409575fa0fd5b612415aaa3ab01611846565bb0b750b550a5b15061242aaa60c0ab01611470565bb450610140a90135b150a0a21115612440575fa0fd5b5061244da9a2aa01611846565bb7bab6b950b4b750b2b5b3b4b2505050565ba05f5b6002a1101561248157a151a4526040b3a401b3b0b101b0600101612462565b50505050565b5fa151a0a4526040a0a501b4506040a4015f5ba3a110156124b657a151a752b5a201b5b0a201b060010161249a565b50b4b5b45050505050565b5f610180a2a101a3a8a45b6002a110156124eb57a151a3526040b2a301b2b0b101b06001016124cc565b5050506080a401b1b0b152a551b0a1b0526101c0a301b06040b0a1a8015f5ba2a1101561252657a151a552b3a301b3b0a301b060010161250a565b5050505061253760c0a401a661245f565ba2a103610140a40152612312a1a5612487565b5fa06080a3a503121561255b575fa0fd5b612564a3611fe1565bb46040b3b0b30135b3505050565b63137f82bd6101e01b5f52604160045260445ffd5b6080516103c0a1016001600160401b03a111a2a21017156125aa576125aa612572565b608052b0565b60805160c0a1016001600160401b03a111a2a21017156125aa576125aa612572565b6080a051b0a1016001600160401b03a111a2a21017156125aa576125aa612572565b608051603fa201603f1916a1016001600160401b03a111a2a210171561261c5761261c612572565b608052b1b050565b5fa2603fa30112612633575fa0fd5ba1356001600160401b03a1111561264c5761264c612572565b61265f603fa201603f19166040016125f4565ba1a152a46040a3a601011115612673575fa0fd5ba16040a5016040a301375fb1a101604001b1b0b152b3b2505050565b5f6126986125d2565ba06080a40136a111156126a9575fa0fd5ba45ba1a110156126e357a0356001600160401b03a111156126c8575fa0fd5b6126d436a2a901612624565ba552506040b3a401b3016126ab565b50b0b4b350505050565b5f6001600160401b03a2111561270557612705612572565b5060061b604001b0565b5fa2603fa3011261271e575fa0fd5ba135604061273361272ea36126ed565b6125f4565ba0a3a2526040a201b1506040a460061ba70101b350a6a41115612754575fa0fd5b6040a6015ba4a1101561277b5761ffff61276da2611fe1565b16a352b1a301b1a301612759565b50b6b5505050505050565b5f61278f6125d2565ba06080a40136a111156127a0575fa0fd5ba45ba1a110156126e357a0356001600160401b03a111156127bf575fa0fd5b6127cb36a2a90161270f565ba552506040b3a401b3016127a2565b63137f82bd6101e01b5f52601160045260445ffd5ba0a201a0a21115610742576107426127da565b5f61280b6125d2565ba06080a40136a1111561281c575fa0fd5ba45ba1a110156126e357a0356001600160401b03a1111561283b575fa0fd5b61284736a2a901612624565ba552506040b3a401b30161281e565b5f61286361272ea46126ed565ba0a4a2526040a0a301b250a560061ba50136a11115612880575fa0fd5ba55ba1a110156128b957a0356001600160401b03a1111561289f575fa0fd5b6128ab36a2aa01612624565ba65250b3a201b3a201612882565b50b1b6b5505050505050565b5f6128d261272ea46126ed565ba0a4a2526040a0a301b250a560061ba50136a111156128ef575fa0fd5ba55ba1a110156128b957a0356001600160401b03a1111561290e575fa0fd5b61291a36a2aa01612624565ba65250b3a201b3a2016128f1565ba0356001600160f81b03a116a11461141b575fa0fd5ba035601ea1b00ba11461141b575fa0fd5ba035600160016101081b03a116a11461141b575fa0fd5ba0356020a1b00ba11461141b575fa0fd5ba035600160016101f81b03a116a11461141b575fa0fd5ba035603ea1b00ba11461141b575fa0fd5ba035600160016101081b0319a116a11461141b575fa0fd5ba035600160016101001b0319a116a11461141b575fa0fd5ba0356001600160f81b0319a116a11461141b575fa0fd5ba03560ff19a116a11461141b575fa0fd5b5f6103c0a2a4031215612a08575fa0fd5b612a10612587565b612a29612a1ca4612928565b6001600160f81b0316a252565b612a42612a386040a50161293e565b601e0b6040a30152565b612a62612a516080a501611420565b600160016101001b03166080a30152565b612a7b612a7160c0a501611437565b601f0b60c0a30152565b610100612a9c612a8ca2a60161294f565b600160016101081b0316a3a30152565b50610140612ab7612aaea2a601612966565b60200ba3a30152565b50610180612ad9612ac9a2a601612977565b600160016101f81b0316a3a30152565b506101c0612af4612aeba2a60161298e565b603e0ba3a30152565b50610200a3a10135b0a20152610240a0a40135b0a20152610280612b2d612b1ca2a60161299f565b600160016101081b031916a3a30152565b506102c0612b50612b3fa2a6016129b7565b600160016101001b031916a3a30152565b50610300612b72612b62a2a6016129cf565b6001600160f81b031916a3a30152565b50610340612b8e612b84a2a6016129e6565b60ff1916a3a30152565b50610380b2a30135b2a101b2b0b25250b1b050565b5f60c0a236031215612bb3575fa0fd5b612bbb6125b0565ba235a1526040a0a4013563ffffffff16b0a201526080a301356001600160401b03a11115612be7575fa0fd5b612bf336a2a601612624565b6080a3015250b2b15050565b5f6040a2a4031215612c0f575fa0fd5b5051b1b050565b5fa2603fa30112612c25575fa0fd5ba1356040612c3561272ea36126ed565ba2a1526006b2b0b21ba401a101b1a1a101b0a6a41115612c53575fa0fd5ba2a6015ba4a1101561277b57a0356001600160401b03a11115612c74575fa0fd5b612c82a9a6a3ab010161270f565ba45250b1a301b1a301612c57565b5f610100a0a3a5031215612ca2575fa0fd5b608051b0a101b06001600160401b03a0a311a2a4101715612cc557612cc5612572565ba2608052a1b350a435a2526040a50135b250a0a31115612ce3575fa0fd5b612cefa6a4a701612624565b6040a301526080a50135b250a0a31115612d07575fa0fd5b612d13a6a4a701612624565b6080a3015260c0a50135b250a0a31115612d2b575fa0fd5b50612d38a5a3a601612c16565b60c0a201525050b2b15050565b5f61074236a3612c90565b5f612d5d61272ea46126ed565ba0a4a2526040a0a301b250a560061ba50136a11115612d7a575fa0fd5ba55ba1a110156128b957a0356001600160401b03a11115612d99575fa0fd5b612da536a2aa01612c90565ba65250b3a201b3a201612d7c565b5f612dc061272ea46126ed565ba0a4a2526040a0a301b250a560061ba50136a11115612ddd575fa0fd5ba55ba1a110156128b957a0356001600160401b03a11115612dfc575fa0fd5b612e0836a2aa01612c16565ba65250b3a201b3a201612ddf565b6040a1525f611cb16040a301a4a66113c0565b61ffffa1a116a3a21601b0a0a21115612e4457612e446127da565b50b2b15050565b5fa0a3356001600160401b03a0a21115612e63575fa0fd5ba4a201b150603f193601a2113660401117a5a3101715612e81575fa0fd5ba135b2506040a201b350a0a31115612e97575fa0fd5b50a101604001a2a11036a2111715612ead575fa0fd5b50b250b2b050565b5fa0a3356001600160401b03a0a21115612ecd575fa0fd5ba4a201b150603f193601a2113660401117a5a3101715612eeb575fa0fd5ba135b2506040a201b350a0a31115612f01575fa0fd5b506006a2b01b01604001a2a11036a2111715612ead575fa0fd5ba1a3525f6040a0a501b450a25f5ba5a110156124b65761ffff612f3da3611fe1565b16a752b5a201b5b0a201b0600101612f29565b5fa3a3a5526040a0a601b5506040a560061ba30101a45f5ba7a1101561195e57a4a303603f1901a952612f83a2a8612eb5565b612f8ea5a2a4612f1b565bbaa601bab4505050b0a301b0600101612f68565b5fa26080a101a35f5b6002a110156115ce57a3a303a752612fc3a2a7612e4b565b612fcea5a2a46113c0565b6040b9aa01b9b0b550b3b0b301b25050600101612fab565b5fa26080a101a35f5b6002a110156115ce57a3a303a752613007a2a7612eb5565b613012a5a2a4612f1b565b6040b9aa01b9b0b550b3b0b301b25050600101612fef565b610180a0a252a535b0a201525f6040613045a1a801a8612e4b565b610100a06101c0a7015261305e610280a701a3a56113c0565bb25061306d6080ab01ab612e4b565bb25061017f19a0a8a60301610200a90152613089a5a5a46113c0565bb45061309860c0ad01ad612eb5565bb450b150a0a8a60301610240a90152506130b3a4a4a3612f50565bb350506040a601b150a85f5b6003a110156130e75761ffff6130d4a3611fe1565b16a452b2a501b2b0a501b06001016130bf565b5050a5a303b0a60152506130fba1a7612fa2565bb15050a2a103610140a40152612312a1a5612fe6565b63137f82bd6101e01b5f52600160045260445ffd5b5f61312f6125d2565ba06080a40136a11115613140575fa0fd5ba45ba1a110156126e357a0356001600160401b03a1111561315f575fa0fd5b61316b36a2a901612c90565ba552506040b3a401b301613142565b5fa13603610140a1121561318c575fa0fd5b6131946125b0565b60c0a212156131a1575fa0fd5b6131a96125b0565ba435a1526040a0a60135b0a201526080a0a60135b0a20152a15260c0a40135b1506001600160401b03a0a311156131de575fa0fd5b6131ea36a4a701612c90565b6040a30152610100a50135b250a0a31115613203575fa0fd5b5061321036a3a601612624565b6080a20152b3b2505050565b5f6101c0aaa352a06040a40152613236a1a401aaac6113c0565bb050a2a1036080a4015261324ba1a8aa6113c0565bb050a53560c0a401526040a60135610100a401526080a60135610140a40152a2a103610180a401526116d3a1a5a7612f50565b5f610100a8a352a06040a40152613298a1a401a8aa6113c0565bb050a2a1036080a401526132ada1a6a86113c0565bb15050a2151560c0a30152b7b650505050505050565ba1a3a2375fb101b0a152b1b05056",
 }
 
 // EventEmitterABI is the input ABI used to generate the binding from.
@@ -101,7 +101,7 @@ func DeployEventEmitter(auth *bind.TransactOpts, backend bind.ContractBackend, i
 	}
 
 	math512Addr, _, _, _ := DeployMath512(auth, backend)
-	EventEmitterBin = strings.ReplaceAll(EventEmitterBin, "__$bb20a486e9d8facd9ad5845e2b631234ea570e84e2b9b419622e47b987957b7503a3e246dfdeefda4e603820934536ce3966f3adbe77b31c79d620f3e0$__", math512Addr.String()[1:])
+	EventEmitterBin = strings.ReplaceAll(EventEmitterBin, "__$38df29050b5681620ee2903b1353b058a5815cbfd1988bf0a0887c26d49304e21e207428a86d0c4ef12fec533515330e0e3f8bfed1cafda5df99079abf$__", math512Addr.String()[1:])
 
 	address, tx, contract, err := bind.DeployContract(auth, *parsed, common.FromHex(EventEmitterBin), backend, initial, note, payload, record, numbers)
 	if err != nil {
@@ -252,7 +252,7 @@ func (_EventEmitter *EventEmitterTransactorRaw) Transact(opts *bind.TransactOpts
 	return _EventEmitter.Contract.contract.Transact(opts, method, params...)
 }
 
-// AddViaLibrary is a free data retrieval call binding the contract method 0x173105a6.
+// AddViaLibrary is a free data retrieval call binding the contract method 0xd81124a3.
 //
 // Hyperion: function addViaLibrary(uint512 value) pure returns(uint512)
 func (_EventEmitter *EventEmitterCaller) AddViaLibrary(opts *bind.CallOpts, value *big.Int) (*big.Int, error) {
@@ -269,21 +269,21 @@ func (_EventEmitter *EventEmitterCaller) AddViaLibrary(opts *bind.CallOpts, valu
 
 }
 
-// AddViaLibrary is a free data retrieval call binding the contract method 0x173105a6.
+// AddViaLibrary is a free data retrieval call binding the contract method 0xd81124a3.
 //
 // Hyperion: function addViaLibrary(uint512 value) pure returns(uint512)
 func (_EventEmitter *EventEmitterSession) AddViaLibrary(value *big.Int) (*big.Int, error) {
 	return _EventEmitter.Contract.AddViaLibrary(&_EventEmitter.CallOpts, value)
 }
 
-// AddViaLibrary is a free data retrieval call binding the contract method 0x173105a6.
+// AddViaLibrary is a free data retrieval call binding the contract method 0xd81124a3.
 //
 // Hyperion: function addViaLibrary(uint512 value) pure returns(uint512)
 func (_EventEmitter *EventEmitterCallerSession) AddViaLibrary(value *big.Int) (*big.Int, error) {
 	return _EventEmitter.Contract.AddViaLibrary(&_EventEmitter.CallOpts, value)
 }
 
-// Echo is a free data retrieval call binding the contract method 0x4b79d0e3.
+// Echo is a free data retrieval call binding the contract method 0x0a463552.
 //
 // Hyperion: function echo(uint512 amount, int512 delta, bytes64 tag, address recipient, bytes payload, string note, bool enabled) pure returns(uint512, int512, bytes64, address, bytes, string, bool)
 func (_EventEmitter *EventEmitterCaller) Echo(opts *bind.CallOpts, amount *big.Int, delta *big.Int, tag [64]byte, recipient common.Address, payload []byte, note string, enabled bool) (*big.Int, *big.Int, [64]byte, common.Address, []byte, string, bool, error) {
@@ -306,21 +306,21 @@ func (_EventEmitter *EventEmitterCaller) Echo(opts *bind.CallOpts, amount *big.I
 
 }
 
-// Echo is a free data retrieval call binding the contract method 0x4b79d0e3.
+// Echo is a free data retrieval call binding the contract method 0x0a463552.
 //
 // Hyperion: function echo(uint512 amount, int512 delta, bytes64 tag, address recipient, bytes payload, string note, bool enabled) pure returns(uint512, int512, bytes64, address, bytes, string, bool)
 func (_EventEmitter *EventEmitterSession) Echo(amount *big.Int, delta *big.Int, tag [64]byte, recipient common.Address, payload []byte, note string, enabled bool) (*big.Int, *big.Int, [64]byte, common.Address, []byte, string, bool, error) {
 	return _EventEmitter.Contract.Echo(&_EventEmitter.CallOpts, amount, delta, tag, recipient, payload, note, enabled)
 }
 
-// Echo is a free data retrieval call binding the contract method 0x4b79d0e3.
+// Echo is a free data retrieval call binding the contract method 0x0a463552.
 //
 // Hyperion: function echo(uint512 amount, int512 delta, bytes64 tag, address recipient, bytes payload, string note, bool enabled) pure returns(uint512, int512, bytes64, address, bytes, string, bool)
 func (_EventEmitter *EventEmitterCallerSession) Echo(amount *big.Int, delta *big.Int, tag [64]byte, recipient common.Address, payload []byte, note string, enabled bool) (*big.Int, *big.Int, [64]byte, common.Address, []byte, string, bool, error) {
 	return _EventEmitter.Contract.Echo(&_EventEmitter.CallOpts, amount, delta, tag, recipient, payload, note, enabled)
 }
 
-// EchoBoundaries is a free data retrieval call binding the contract method 0x3b0e4d67.
+// EchoBoundaries is a free data retrieval call binding the contract method 0x04a21b1f.
 //
 // Hyperion: function echoBoundaries(uint8 smallUnsigned, int8 smallSigned, uint256 wideUnsigned, int256 wideSigned, bytes5 shortBytes, uint16[3] fixedNumbers, string[2] fixedStrings, uint16[][2] mixed) pure returns(uint8, int8, uint256, int256, bytes5, uint16[3], string[2], uint16[][2])
 func (_EventEmitter *EventEmitterCaller) EchoBoundaries(opts *bind.CallOpts, smallUnsigned uint8, smallSigned int8, wideUnsigned *big.Int, wideSigned *big.Int, shortBytes [5]byte, fixedNumbers [3]uint16, fixedStrings [2]string, mixed [2][]uint16) (uint8, int8, *big.Int, *big.Int, [5]byte, [3]uint16, [2]string, [2][]uint16, error) {
@@ -344,21 +344,21 @@ func (_EventEmitter *EventEmitterCaller) EchoBoundaries(opts *bind.CallOpts, sma
 
 }
 
-// EchoBoundaries is a free data retrieval call binding the contract method 0x3b0e4d67.
+// EchoBoundaries is a free data retrieval call binding the contract method 0x04a21b1f.
 //
 // Hyperion: function echoBoundaries(uint8 smallUnsigned, int8 smallSigned, uint256 wideUnsigned, int256 wideSigned, bytes5 shortBytes, uint16[3] fixedNumbers, string[2] fixedStrings, uint16[][2] mixed) pure returns(uint8, int8, uint256, int256, bytes5, uint16[3], string[2], uint16[][2])
 func (_EventEmitter *EventEmitterSession) EchoBoundaries(smallUnsigned uint8, smallSigned int8, wideUnsigned *big.Int, wideSigned *big.Int, shortBytes [5]byte, fixedNumbers [3]uint16, fixedStrings [2]string, mixed [2][]uint16) (uint8, int8, *big.Int, *big.Int, [5]byte, [3]uint16, [2]string, [2][]uint16, error) {
 	return _EventEmitter.Contract.EchoBoundaries(&_EventEmitter.CallOpts, smallUnsigned, smallSigned, wideUnsigned, wideSigned, shortBytes, fixedNumbers, fixedStrings, mixed)
 }
 
-// EchoBoundaries is a free data retrieval call binding the contract method 0x3b0e4d67.
+// EchoBoundaries is a free data retrieval call binding the contract method 0x04a21b1f.
 //
 // Hyperion: function echoBoundaries(uint8 smallUnsigned, int8 smallSigned, uint256 wideUnsigned, int256 wideSigned, bytes5 shortBytes, uint16[3] fixedNumbers, string[2] fixedStrings, uint16[][2] mixed) pure returns(uint8, int8, uint256, int256, bytes5, uint16[3], string[2], uint16[][2])
 func (_EventEmitter *EventEmitterCallerSession) EchoBoundaries(smallUnsigned uint8, smallSigned int8, wideUnsigned *big.Int, wideSigned *big.Int, shortBytes [5]byte, fixedNumbers [3]uint16, fixedStrings [2]string, mixed [2][]uint16) (uint8, int8, *big.Int, *big.Int, [5]byte, [3]uint16, [2]string, [2][]uint16, error) {
 	return _EventEmitter.Contract.EchoBoundaries(&_EventEmitter.CallOpts, smallUnsigned, smallSigned, wideUnsigned, wideSigned, shortBytes, fixedNumbers, fixedStrings, mixed)
 }
 
-// EchoBoundaryEdges is a free data retrieval call binding the contract method 0x4dc96ec0.
+// EchoBoundaryEdges is a free data retrieval call binding the contract method 0x1697fdd4.
 //
 // Hyperion: function echoBoundaryEdges((uint248,int248,uint256,int256,uint264,int264,uint504,int504,uint512,int512,bytes31,bytes32,bytes33,bytes63,bytes64) edges) pure returns((uint248,int248,uint256,int256,uint264,int264,uint504,int504,uint512,int512,bytes31,bytes32,bytes33,bytes63,bytes64))
 func (_EventEmitter *EventEmitterCaller) EchoBoundaryEdges(opts *bind.CallOpts, edges EventEmitterBoundaryEdges) (EventEmitterBoundaryEdges, error) {
@@ -375,21 +375,21 @@ func (_EventEmitter *EventEmitterCaller) EchoBoundaryEdges(opts *bind.CallOpts, 
 
 }
 
-// EchoBoundaryEdges is a free data retrieval call binding the contract method 0x4dc96ec0.
+// EchoBoundaryEdges is a free data retrieval call binding the contract method 0x1697fdd4.
 //
 // Hyperion: function echoBoundaryEdges((uint248,int248,uint256,int256,uint264,int264,uint504,int504,uint512,int512,bytes31,bytes32,bytes33,bytes63,bytes64) edges) pure returns((uint248,int248,uint256,int256,uint264,int264,uint504,int504,uint512,int512,bytes31,bytes32,bytes33,bytes63,bytes64))
 func (_EventEmitter *EventEmitterSession) EchoBoundaryEdges(edges EventEmitterBoundaryEdges) (EventEmitterBoundaryEdges, error) {
 	return _EventEmitter.Contract.EchoBoundaryEdges(&_EventEmitter.CallOpts, edges)
 }
 
-// EchoBoundaryEdges is a free data retrieval call binding the contract method 0x4dc96ec0.
+// EchoBoundaryEdges is a free data retrieval call binding the contract method 0x1697fdd4.
 //
 // Hyperion: function echoBoundaryEdges((uint248,int248,uint256,int256,uint264,int264,uint504,int504,uint512,int512,bytes31,bytes32,bytes33,bytes63,bytes64) edges) pure returns((uint248,int248,uint256,int256,uint264,int264,uint504,int504,uint512,int512,bytes31,bytes32,bytes33,bytes63,bytes64))
 func (_EventEmitter *EventEmitterCallerSession) EchoBoundaryEdges(edges EventEmitterBoundaryEdges) (EventEmitterBoundaryEdges, error) {
 	return _EventEmitter.Contract.EchoBoundaryEdges(&_EventEmitter.CallOpts, edges)
 }
 
-// EchoCompositeContainers is a free data retrieval call binding the contract method 0xaf73dcd1.
+// EchoCompositeContainers is a free data retrieval call binding the contract method 0xd19d5177.
 //
 // Hyperion: function echoCompositeContainers(uint16[2][2] fixedMatrix, uint16[2][] rows, (uint512,string,bytes,uint16[][])[2] records, ((uint512,address,bytes64),(uint512,string,bytes,uint16[][]),bytes) nested) pure returns(uint16[2][2], uint16[2][], (uint512,string,bytes,uint16[][])[2], ((uint512,address,bytes64),(uint512,string,bytes,uint16[][]),bytes))
 func (_EventEmitter *EventEmitterCaller) EchoCompositeContainers(opts *bind.CallOpts, fixedMatrix [2][2]uint16, rows [][2]uint16, records [2]EventEmitterDynamicRecord, nested EventEmitterNestedRecord) ([2][2]uint16, [][2]uint16, [2]EventEmitterDynamicRecord, EventEmitterNestedRecord, error) {
@@ -409,21 +409,21 @@ func (_EventEmitter *EventEmitterCaller) EchoCompositeContainers(opts *bind.Call
 
 }
 
-// EchoCompositeContainers is a free data retrieval call binding the contract method 0xaf73dcd1.
+// EchoCompositeContainers is a free data retrieval call binding the contract method 0xd19d5177.
 //
 // Hyperion: function echoCompositeContainers(uint16[2][2] fixedMatrix, uint16[2][] rows, (uint512,string,bytes,uint16[][])[2] records, ((uint512,address,bytes64),(uint512,string,bytes,uint16[][]),bytes) nested) pure returns(uint16[2][2], uint16[2][], (uint512,string,bytes,uint16[][])[2], ((uint512,address,bytes64),(uint512,string,bytes,uint16[][]),bytes))
 func (_EventEmitter *EventEmitterSession) EchoCompositeContainers(fixedMatrix [2][2]uint16, rows [][2]uint16, records [2]EventEmitterDynamicRecord, nested EventEmitterNestedRecord) ([2][2]uint16, [][2]uint16, [2]EventEmitterDynamicRecord, EventEmitterNestedRecord, error) {
 	return _EventEmitter.Contract.EchoCompositeContainers(&_EventEmitter.CallOpts, fixedMatrix, rows, records, nested)
 }
 
-// EchoCompositeContainers is a free data retrieval call binding the contract method 0xaf73dcd1.
+// EchoCompositeContainers is a free data retrieval call binding the contract method 0xd19d5177.
 //
 // Hyperion: function echoCompositeContainers(uint16[2][2] fixedMatrix, uint16[2][] rows, (uint512,string,bytes,uint16[][])[2] records, ((uint512,address,bytes64),(uint512,string,bytes,uint16[][]),bytes) nested) pure returns(uint16[2][2], uint16[2][], (uint512,string,bytes,uint16[][])[2], ((uint512,address,bytes64),(uint512,string,bytes,uint16[][]),bytes))
 func (_EventEmitter *EventEmitterCallerSession) EchoCompositeContainers(fixedMatrix [2][2]uint16, rows [][2]uint16, records [2]EventEmitterDynamicRecord, nested EventEmitterNestedRecord) ([2][2]uint16, [][2]uint16, [2]EventEmitterDynamicRecord, EventEmitterNestedRecord, error) {
 	return _EventEmitter.Contract.EchoCompositeContainers(&_EventEmitter.CallOpts, fixedMatrix, rows, records, nested)
 }
 
-// EchoDynamicContainers is a free data retrieval call binding the contract method 0x50aa10c9.
+// EchoDynamicContainers is a free data retrieval call binding the contract method 0x12f10a3f.
 //
 // Hyperion: function echoDynamicContainers(bytes[2] fixedBytes, bytes[] byteSlices, string[] strings) pure returns(bytes[2], bytes[], string[])
 func (_EventEmitter *EventEmitterCaller) EchoDynamicContainers(opts *bind.CallOpts, fixedBytes [2][]byte, byteSlices [][]byte, strings []string) ([2][]byte, [][]byte, []string, error) {
@@ -442,21 +442,21 @@ func (_EventEmitter *EventEmitterCaller) EchoDynamicContainers(opts *bind.CallOp
 
 }
 
-// EchoDynamicContainers is a free data retrieval call binding the contract method 0x50aa10c9.
+// EchoDynamicContainers is a free data retrieval call binding the contract method 0x12f10a3f.
 //
 // Hyperion: function echoDynamicContainers(bytes[2] fixedBytes, bytes[] byteSlices, string[] strings) pure returns(bytes[2], bytes[], string[])
 func (_EventEmitter *EventEmitterSession) EchoDynamicContainers(fixedBytes [2][]byte, byteSlices [][]byte, strings []string) ([2][]byte, [][]byte, []string, error) {
 	return _EventEmitter.Contract.EchoDynamicContainers(&_EventEmitter.CallOpts, fixedBytes, byteSlices, strings)
 }
 
-// EchoDynamicContainers is a free data retrieval call binding the contract method 0x50aa10c9.
+// EchoDynamicContainers is a free data retrieval call binding the contract method 0x12f10a3f.
 //
 // Hyperion: function echoDynamicContainers(bytes[2] fixedBytes, bytes[] byteSlices, string[] strings) pure returns(bytes[2], bytes[], string[])
 func (_EventEmitter *EventEmitterCallerSession) EchoDynamicContainers(fixedBytes [2][]byte, byteSlices [][]byte, strings []string) ([2][]byte, [][]byte, []string, error) {
 	return _EventEmitter.Contract.EchoDynamicContainers(&_EventEmitter.CallOpts, fixedBytes, byteSlices, strings)
 }
 
-// EchoFunctions is a free data retrieval call binding the contract method 0xe558a3a7.
+// EchoFunctions is a free data retrieval call binding the contract method 0x1d958857.
 //
 // Hyperion: function echoFunctions(function callback, string note, function[2] fixedCallbacks, function[] callbacks, (function,string) record) pure returns(function, string, function[2], function[], (function,string))
 func (_EventEmitter *EventEmitterCaller) EchoFunctions(opts *bind.CallOpts, callback [68]byte, note string, fixedCallbacks [2][68]byte, callbacks [][68]byte, record EventEmitterFunctionRecord) ([68]byte, string, [2][68]byte, [][68]byte, EventEmitterFunctionRecord, error) {
@@ -477,21 +477,21 @@ func (_EventEmitter *EventEmitterCaller) EchoFunctions(opts *bind.CallOpts, call
 
 }
 
-// EchoFunctions is a free data retrieval call binding the contract method 0xe558a3a7.
+// EchoFunctions is a free data retrieval call binding the contract method 0x1d958857.
 //
 // Hyperion: function echoFunctions(function callback, string note, function[2] fixedCallbacks, function[] callbacks, (function,string) record) pure returns(function, string, function[2], function[], (function,string))
 func (_EventEmitter *EventEmitterSession) EchoFunctions(callback [68]byte, note string, fixedCallbacks [2][68]byte, callbacks [][68]byte, record EventEmitterFunctionRecord) ([68]byte, string, [2][68]byte, [][68]byte, EventEmitterFunctionRecord, error) {
 	return _EventEmitter.Contract.EchoFunctions(&_EventEmitter.CallOpts, callback, note, fixedCallbacks, callbacks, record)
 }
 
-// EchoFunctions is a free data retrieval call binding the contract method 0xe558a3a7.
+// EchoFunctions is a free data retrieval call binding the contract method 0x1d958857.
 //
 // Hyperion: function echoFunctions(function callback, string note, function[2] fixedCallbacks, function[] callbacks, (function,string) record) pure returns(function, string, function[2], function[], (function,string))
 func (_EventEmitter *EventEmitterCallerSession) EchoFunctions(callback [68]byte, note string, fixedCallbacks [2][68]byte, callbacks [][68]byte, record EventEmitterFunctionRecord) ([68]byte, string, [2][68]byte, [][68]byte, EventEmitterFunctionRecord, error) {
 	return _EventEmitter.Contract.EchoFunctions(&_EventEmitter.CallOpts, callback, note, fixedCallbacks, callbacks, record)
 }
 
-// EchoLeafContainers is a free data retrieval call binding the contract method 0x0753c06a.
+// EchoLeafContainers is a free data retrieval call binding the contract method 0xef28f568.
 //
 // Hyperion: function echoLeafContainers(address[2] fixedAddresses, address[] addresses, bytes64[2] fixedTags, bytes64[] tags) pure returns(address[2], address[], bytes64[2], bytes64[])
 func (_EventEmitter *EventEmitterCaller) EchoLeafContainers(opts *bind.CallOpts, fixedAddresses [2]common.Address, addresses []common.Address, fixedTags [2][64]byte, tags [][64]byte) ([2]common.Address, []common.Address, [2][64]byte, [][64]byte, error) {
@@ -511,21 +511,21 @@ func (_EventEmitter *EventEmitterCaller) EchoLeafContainers(opts *bind.CallOpts,
 
 }
 
-// EchoLeafContainers is a free data retrieval call binding the contract method 0x0753c06a.
+// EchoLeafContainers is a free data retrieval call binding the contract method 0xef28f568.
 //
 // Hyperion: function echoLeafContainers(address[2] fixedAddresses, address[] addresses, bytes64[2] fixedTags, bytes64[] tags) pure returns(address[2], address[], bytes64[2], bytes64[])
 func (_EventEmitter *EventEmitterSession) EchoLeafContainers(fixedAddresses [2]common.Address, addresses []common.Address, fixedTags [2][64]byte, tags [][64]byte) ([2]common.Address, []common.Address, [2][64]byte, [][64]byte, error) {
 	return _EventEmitter.Contract.EchoLeafContainers(&_EventEmitter.CallOpts, fixedAddresses, addresses, fixedTags, tags)
 }
 
-// EchoLeafContainers is a free data retrieval call binding the contract method 0x0753c06a.
+// EchoLeafContainers is a free data retrieval call binding the contract method 0xef28f568.
 //
 // Hyperion: function echoLeafContainers(address[2] fixedAddresses, address[] addresses, bytes64[2] fixedTags, bytes64[] tags) pure returns(address[2], address[], bytes64[2], bytes64[])
 func (_EventEmitter *EventEmitterCallerSession) EchoLeafContainers(fixedAddresses [2]common.Address, addresses []common.Address, fixedTags [2][64]byte, tags [][64]byte) ([2]common.Address, []common.Address, [2][64]byte, [][64]byte, error) {
 	return _EventEmitter.Contract.EchoLeafContainers(&_EventEmitter.CallOpts, fixedAddresses, addresses, fixedTags, tags)
 }
 
-// EchoNested is a free data retrieval call binding the contract method 0xf8041229.
+// EchoNested is a free data retrieval call binding the contract method 0x5e6d430a.
 //
 // Hyperion: function echoNested((uint512,string,bytes,uint16[][]) record, (uint512,string,bytes,uint16[][])[] records, uint16[][][] cube) pure returns((uint512,string,bytes,uint16[][]), (uint512,string,bytes,uint16[][])[], uint16[][][])
 func (_EventEmitter *EventEmitterCaller) EchoNested(opts *bind.CallOpts, record EventEmitterDynamicRecord, records []EventEmitterDynamicRecord, cube [][][]uint16) (EventEmitterDynamicRecord, []EventEmitterDynamicRecord, [][][]uint16, error) {
@@ -544,21 +544,21 @@ func (_EventEmitter *EventEmitterCaller) EchoNested(opts *bind.CallOpts, record 
 
 }
 
-// EchoNested is a free data retrieval call binding the contract method 0xf8041229.
+// EchoNested is a free data retrieval call binding the contract method 0x5e6d430a.
 //
 // Hyperion: function echoNested((uint512,string,bytes,uint16[][]) record, (uint512,string,bytes,uint16[][])[] records, uint16[][][] cube) pure returns((uint512,string,bytes,uint16[][]), (uint512,string,bytes,uint16[][])[], uint16[][][])
 func (_EventEmitter *EventEmitterSession) EchoNested(record EventEmitterDynamicRecord, records []EventEmitterDynamicRecord, cube [][][]uint16) (EventEmitterDynamicRecord, []EventEmitterDynamicRecord, [][][]uint16, error) {
 	return _EventEmitter.Contract.EchoNested(&_EventEmitter.CallOpts, record, records, cube)
 }
 
-// EchoNested is a free data retrieval call binding the contract method 0xf8041229.
+// EchoNested is a free data retrieval call binding the contract method 0x5e6d430a.
 //
 // Hyperion: function echoNested((uint512,string,bytes,uint16[][]) record, (uint512,string,bytes,uint16[][])[] records, uint16[][][] cube) pure returns((uint512,string,bytes,uint16[][]), (uint512,string,bytes,uint16[][])[], uint16[][][])
 func (_EventEmitter *EventEmitterCallerSession) EchoNested(record EventEmitterDynamicRecord, records []EventEmitterDynamicRecord, cube [][][]uint16) (EventEmitterDynamicRecord, []EventEmitterDynamicRecord, [][][]uint16, error) {
 	return _EventEmitter.Contract.EchoNested(&_EventEmitter.CallOpts, record, records, cube)
 }
 
-// FailComplex is a free data retrieval call binding the contract method 0xfb144722.
+// FailComplex is a free data retrieval call binding the contract method 0xd49f3502.
 //
 // Hyperion: function failComplex(uint512 code, string reason, bytes payload, (uint512,address,bytes64) record, uint16[][] nested) pure returns()
 func (_EventEmitter *EventEmitterCaller) FailComplex(opts *bind.CallOpts, code *big.Int, reason string, payload []byte, record EventEmitterRecord, nested [][]uint16) error {
@@ -573,21 +573,21 @@ func (_EventEmitter *EventEmitterCaller) FailComplex(opts *bind.CallOpts, code *
 
 }
 
-// FailComplex is a free data retrieval call binding the contract method 0xfb144722.
+// FailComplex is a free data retrieval call binding the contract method 0xd49f3502.
 //
 // Hyperion: function failComplex(uint512 code, string reason, bytes payload, (uint512,address,bytes64) record, uint16[][] nested) pure returns()
 func (_EventEmitter *EventEmitterSession) FailComplex(code *big.Int, reason string, payload []byte, record EventEmitterRecord, nested [][]uint16) error {
 	return _EventEmitter.Contract.FailComplex(&_EventEmitter.CallOpts, code, reason, payload, record, nested)
 }
 
-// FailComplex is a free data retrieval call binding the contract method 0xfb144722.
+// FailComplex is a free data retrieval call binding the contract method 0xd49f3502.
 //
 // Hyperion: function failComplex(uint512 code, string reason, bytes payload, (uint512,address,bytes64) record, uint16[][] nested) pure returns()
 func (_EventEmitter *EventEmitterCallerSession) FailComplex(code *big.Int, reason string, payload []byte, record EventEmitterRecord, nested [][]uint16) error {
 	return _EventEmitter.Contract.FailComplex(&_EventEmitter.CallOpts, code, reason, payload, record, nested)
 }
 
-// FailHalted is a free data retrieval call binding the contract method 0x2f6077c0.
+// FailHalted is a free data retrieval call binding the contract method 0x0220aca6.
 //
 // Hyperion: function failHalted() pure returns()
 func (_EventEmitter *EventEmitterCaller) FailHalted(opts *bind.CallOpts) error {
@@ -602,21 +602,21 @@ func (_EventEmitter *EventEmitterCaller) FailHalted(opts *bind.CallOpts) error {
 
 }
 
-// FailHalted is a free data retrieval call binding the contract method 0x2f6077c0.
+// FailHalted is a free data retrieval call binding the contract method 0x0220aca6.
 //
 // Hyperion: function failHalted() pure returns()
 func (_EventEmitter *EventEmitterSession) FailHalted() error {
 	return _EventEmitter.Contract.FailHalted(&_EventEmitter.CallOpts)
 }
 
-// FailHalted is a free data retrieval call binding the contract method 0x2f6077c0.
+// FailHalted is a free data retrieval call binding the contract method 0x0220aca6.
 //
 // Hyperion: function failHalted() pure returns()
 func (_EventEmitter *EventEmitterCallerSession) FailHalted() error {
 	return _EventEmitter.Contract.FailHalted(&_EventEmitter.CallOpts)
 }
 
-// FailPanic is a free data retrieval call binding the contract method 0xc66c9028.
+// FailPanic is a free data retrieval call binding the contract method 0xc00cf29b.
 //
 // Hyperion: function failPanic() pure returns()
 func (_EventEmitter *EventEmitterCaller) FailPanic(opts *bind.CallOpts) error {
@@ -631,21 +631,21 @@ func (_EventEmitter *EventEmitterCaller) FailPanic(opts *bind.CallOpts) error {
 
 }
 
-// FailPanic is a free data retrieval call binding the contract method 0xc66c9028.
+// FailPanic is a free data retrieval call binding the contract method 0xc00cf29b.
 //
 // Hyperion: function failPanic() pure returns()
 func (_EventEmitter *EventEmitterSession) FailPanic() error {
 	return _EventEmitter.Contract.FailPanic(&_EventEmitter.CallOpts)
 }
 
-// FailPanic is a free data retrieval call binding the contract method 0xc66c9028.
+// FailPanic is a free data retrieval call binding the contract method 0xc00cf29b.
 //
 // Hyperion: function failPanic() pure returns()
 func (_EventEmitter *EventEmitterCallerSession) FailPanic() error {
 	return _EventEmitter.Contract.FailPanic(&_EventEmitter.CallOpts)
 }
 
-// FailReason is a free data retrieval call binding the contract method 0xb0b75436.
+// FailReason is a free data retrieval call binding the contract method 0xaff4beda.
 //
 // Hyperion: function failReason() pure returns()
 func (_EventEmitter *EventEmitterCaller) FailReason(opts *bind.CallOpts) error {
@@ -660,21 +660,21 @@ func (_EventEmitter *EventEmitterCaller) FailReason(opts *bind.CallOpts) error {
 
 }
 
-// FailReason is a free data retrieval call binding the contract method 0xb0b75436.
+// FailReason is a free data retrieval call binding the contract method 0xaff4beda.
 //
 // Hyperion: function failReason() pure returns()
 func (_EventEmitter *EventEmitterSession) FailReason() error {
 	return _EventEmitter.Contract.FailReason(&_EventEmitter.CallOpts)
 }
 
-// FailReason is a free data retrieval call binding the contract method 0xb0b75436.
+// FailReason is a free data retrieval call binding the contract method 0xaff4beda.
 //
 // Hyperion: function failReason() pure returns()
 func (_EventEmitter *EventEmitterCallerSession) FailReason() error {
 	return _EventEmitter.Contract.FailReason(&_EventEmitter.CallOpts)
 }
 
-// Observe is a free data retrieval call binding the contract method 0x14fc78fc.
+// Observe is a free data retrieval call binding the contract method 0xaa519c58.
 //
 // Hyperion: function observe() view returns(uint512 value, address caller)
 func (_EventEmitter *EventEmitterCaller) Observe(opts *bind.CallOpts) (struct {
@@ -699,7 +699,7 @@ func (_EventEmitter *EventEmitterCaller) Observe(opts *bind.CallOpts) (struct {
 
 }
 
-// Observe is a free data retrieval call binding the contract method 0x14fc78fc.
+// Observe is a free data retrieval call binding the contract method 0xaa519c58.
 //
 // Hyperion: function observe() view returns(uint512 value, address caller)
 func (_EventEmitter *EventEmitterSession) Observe() (struct {
@@ -709,7 +709,7 @@ func (_EventEmitter *EventEmitterSession) Observe() (struct {
 	return _EventEmitter.Contract.Observe(&_EventEmitter.CallOpts)
 }
 
-// Observe is a free data retrieval call binding the contract method 0x14fc78fc.
+// Observe is a free data retrieval call binding the contract method 0xaa519c58.
 //
 // Hyperion: function observe() view returns(uint512 value, address caller)
 func (_EventEmitter *EventEmitterCallerSession) Observe() (struct {
@@ -719,7 +719,7 @@ func (_EventEmitter *EventEmitterCallerSession) Observe() (struct {
 	return _EventEmitter.Contract.Observe(&_EventEmitter.CallOpts)
 }
 
-// PlusOne is a free data retrieval call binding the contract method 0x79531c40.
+// PlusOne is a free data retrieval call binding the contract method 0x10482102.
 //
 // Hyperion: function plusOne(uint512 value) pure returns(uint512)
 func (_EventEmitter *EventEmitterCaller) PlusOne(opts *bind.CallOpts, value *big.Int) (*big.Int, error) {
@@ -736,21 +736,21 @@ func (_EventEmitter *EventEmitterCaller) PlusOne(opts *bind.CallOpts, value *big
 
 }
 
-// PlusOne is a free data retrieval call binding the contract method 0x79531c40.
+// PlusOne is a free data retrieval call binding the contract method 0x10482102.
 //
 // Hyperion: function plusOne(uint512 value) pure returns(uint512)
 func (_EventEmitter *EventEmitterSession) PlusOne(value *big.Int) (*big.Int, error) {
 	return _EventEmitter.Contract.PlusOne(&_EventEmitter.CallOpts, value)
 }
 
-// PlusOne is a free data retrieval call binding the contract method 0x79531c40.
+// PlusOne is a free data retrieval call binding the contract method 0x10482102.
 //
 // Hyperion: function plusOne(uint512 value) pure returns(uint512)
 func (_EventEmitter *EventEmitterCallerSession) PlusOne(value *big.Int) (*big.Int, error) {
 	return _EventEmitter.Contract.PlusOne(&_EventEmitter.CallOpts, value)
 }
 
-// Transform is a free data retrieval call binding the contract method 0x9e420a8f.
+// Transform is a free data retrieval call binding the contract method 0x754ea5f8.
 //
 // Hyperion: function transform(string value) pure returns(string)
 func (_EventEmitter *EventEmitterCaller) Transform(opts *bind.CallOpts, value string) (string, error) {
@@ -767,21 +767,21 @@ func (_EventEmitter *EventEmitterCaller) Transform(opts *bind.CallOpts, value st
 
 }
 
-// Transform is a free data retrieval call binding the contract method 0x9e420a8f.
+// Transform is a free data retrieval call binding the contract method 0x754ea5f8.
 //
 // Hyperion: function transform(string value) pure returns(string)
 func (_EventEmitter *EventEmitterSession) Transform(value string) (string, error) {
 	return _EventEmitter.Contract.Transform(&_EventEmitter.CallOpts, value)
 }
 
-// Transform is a free data retrieval call binding the contract method 0x9e420a8f.
+// Transform is a free data retrieval call binding the contract method 0x754ea5f8.
 //
 // Hyperion: function transform(string value) pure returns(string)
 func (_EventEmitter *EventEmitterCallerSession) Transform(value string) (string, error) {
 	return _EventEmitter.Contract.Transform(&_EventEmitter.CallOpts, value)
 }
 
-// Transform0 is a free data retrieval call binding the contract method 0xed928c96.
+// Transform0 is a free data retrieval call binding the contract method 0xa41887c7.
 //
 // Hyperion: function transform(uint16 value) pure returns(uint16)
 func (_EventEmitter *EventEmitterCaller) Transform0(opts *bind.CallOpts, value uint16) (uint16, error) {
@@ -798,203 +798,203 @@ func (_EventEmitter *EventEmitterCaller) Transform0(opts *bind.CallOpts, value u
 
 }
 
-// Transform0 is a free data retrieval call binding the contract method 0xed928c96.
+// Transform0 is a free data retrieval call binding the contract method 0xa41887c7.
 //
 // Hyperion: function transform(uint16 value) pure returns(uint16)
 func (_EventEmitter *EventEmitterSession) Transform0(value uint16) (uint16, error) {
 	return _EventEmitter.Contract.Transform0(&_EventEmitter.CallOpts, value)
 }
 
-// Transform0 is a free data retrieval call binding the contract method 0xed928c96.
+// Transform0 is a free data retrieval call binding the contract method 0xa41887c7.
 //
 // Hyperion: function transform(uint16 value) pure returns(uint16)
 func (_EventEmitter *EventEmitterCallerSession) Transform0(value uint16) (uint16, error) {
 	return _EventEmitter.Contract.Transform0(&_EventEmitter.CallOpts, value)
 }
 
-// EmitComposite is a paid mutator transaction binding the contract method 0x99cf235f.
+// EmitComposite is a paid mutator transaction binding the contract method 0xa5aa0196.
 //
 // Hyperion: function emitComposite((uint512,string,bytes,uint16[][]) record, uint16[3] fixedNumbers, string[2] fixedStrings, uint16[][2] mixed) returns()
 func (_EventEmitter *EventEmitterTransactor) EmitComposite(opts *bind.TransactOpts, record EventEmitterDynamicRecord, fixedNumbers [3]uint16, fixedStrings [2]string, mixed [2][]uint16) (*types.Transaction, error) {
 	return _EventEmitter.contract.Transact(opts, "emitComposite", record, fixedNumbers, fixedStrings, mixed)
 }
 
-// EmitComposite is a paid mutator transaction binding the contract method 0x99cf235f.
+// EmitComposite is a paid mutator transaction binding the contract method 0xa5aa0196.
 //
 // Hyperion: function emitComposite((uint512,string,bytes,uint16[][]) record, uint16[3] fixedNumbers, string[2] fixedStrings, uint16[][2] mixed) returns()
 func (_EventEmitter *EventEmitterSession) EmitComposite(record EventEmitterDynamicRecord, fixedNumbers [3]uint16, fixedStrings [2]string, mixed [2][]uint16) (*types.Transaction, error) {
 	return _EventEmitter.Contract.EmitComposite(&_EventEmitter.TransactOpts, record, fixedNumbers, fixedStrings, mixed)
 }
 
-// EmitComposite is a paid mutator transaction binding the contract method 0x99cf235f.
+// EmitComposite is a paid mutator transaction binding the contract method 0xa5aa0196.
 //
 // Hyperion: function emitComposite((uint512,string,bytes,uint16[][]) record, uint16[3] fixedNumbers, string[2] fixedStrings, uint16[][2] mixed) returns()
 func (_EventEmitter *EventEmitterTransactorSession) EmitComposite(record EventEmitterDynamicRecord, fixedNumbers [3]uint16, fixedStrings [2]string, mixed [2][]uint16) (*types.Transaction, error) {
 	return _EventEmitter.Contract.EmitComposite(&_EventEmitter.TransactOpts, record, fixedNumbers, fixedStrings, mixed)
 }
 
-// EmitIndexedScalars is a paid mutator transaction binding the contract method 0xb94d6fa6.
+// EmitIndexedScalars is a paid mutator transaction binding the contract method 0x67f630c8.
 //
 // Hyperion: function emitIndexedScalars(bool flag, bytes5 code, int16 delta) returns()
 func (_EventEmitter *EventEmitterTransactor) EmitIndexedScalars(opts *bind.TransactOpts, flag bool, code [5]byte, delta int16) (*types.Transaction, error) {
 	return _EventEmitter.contract.Transact(opts, "emitIndexedScalars", flag, code, delta)
 }
 
-// EmitIndexedScalars is a paid mutator transaction binding the contract method 0xb94d6fa6.
+// EmitIndexedScalars is a paid mutator transaction binding the contract method 0x67f630c8.
 //
 // Hyperion: function emitIndexedScalars(bool flag, bytes5 code, int16 delta) returns()
 func (_EventEmitter *EventEmitterSession) EmitIndexedScalars(flag bool, code [5]byte, delta int16) (*types.Transaction, error) {
 	return _EventEmitter.Contract.EmitIndexedScalars(&_EventEmitter.TransactOpts, flag, code, delta)
 }
 
-// EmitIndexedScalars is a paid mutator transaction binding the contract method 0xb94d6fa6.
+// EmitIndexedScalars is a paid mutator transaction binding the contract method 0x67f630c8.
 //
 // Hyperion: function emitIndexedScalars(bool flag, bytes5 code, int16 delta) returns()
 func (_EventEmitter *EventEmitterTransactorSession) EmitIndexedScalars(flag bool, code [5]byte, delta int16) (*types.Transaction, error) {
 	return _EventEmitter.Contract.EmitIndexedScalars(&_EventEmitter.TransactOpts, flag, code, delta)
 }
 
-// EmitPinged is a paid mutator transaction binding the contract method 0xb2c83e2c.
+// EmitPinged is a paid mutator transaction binding the contract method 0xfd3d6ef9.
 //
 // Hyperion: function emitPinged(uint16 marker, uint512 value) returns()
 func (_EventEmitter *EventEmitterTransactor) EmitPinged(opts *bind.TransactOpts, marker uint16, value *big.Int) (*types.Transaction, error) {
 	return _EventEmitter.contract.Transact(opts, "emitPinged", marker, value)
 }
 
-// EmitPinged is a paid mutator transaction binding the contract method 0xb2c83e2c.
+// EmitPinged is a paid mutator transaction binding the contract method 0xfd3d6ef9.
 //
 // Hyperion: function emitPinged(uint16 marker, uint512 value) returns()
 func (_EventEmitter *EventEmitterSession) EmitPinged(marker uint16, value *big.Int) (*types.Transaction, error) {
 	return _EventEmitter.Contract.EmitPinged(&_EventEmitter.TransactOpts, marker, value)
 }
 
-// EmitPinged is a paid mutator transaction binding the contract method 0xb2c83e2c.
+// EmitPinged is a paid mutator transaction binding the contract method 0xfd3d6ef9.
 //
 // Hyperion: function emitPinged(uint16 marker, uint512 value) returns()
 func (_EventEmitter *EventEmitterTransactorSession) EmitPinged(marker uint16, value *big.Int) (*types.Transaction, error) {
 	return _EventEmitter.Contract.EmitPinged(&_EventEmitter.TransactOpts, marker, value)
 }
 
-// EmitRecordSeen is a paid mutator transaction binding the contract method 0x572a647e.
+// EmitRecordSeen is a paid mutator transaction binding the contract method 0x9f6bff00.
 //
 // Hyperion: function emitRecordSeen((uint512,address,bytes64) record) returns()
 func (_EventEmitter *EventEmitterTransactor) EmitRecordSeen(opts *bind.TransactOpts, record EventEmitterRecord) (*types.Transaction, error) {
 	return _EventEmitter.contract.Transact(opts, "emitRecordSeen", record)
 }
 
-// EmitRecordSeen is a paid mutator transaction binding the contract method 0x572a647e.
+// EmitRecordSeen is a paid mutator transaction binding the contract method 0x9f6bff00.
 //
 // Hyperion: function emitRecordSeen((uint512,address,bytes64) record) returns()
 func (_EventEmitter *EventEmitterSession) EmitRecordSeen(record EventEmitterRecord) (*types.Transaction, error) {
 	return _EventEmitter.Contract.EmitRecordSeen(&_EventEmitter.TransactOpts, record)
 }
 
-// EmitRecordSeen is a paid mutator transaction binding the contract method 0x572a647e.
+// EmitRecordSeen is a paid mutator transaction binding the contract method 0x9f6bff00.
 //
 // Hyperion: function emitRecordSeen((uint512,address,bytes64) record) returns()
 func (_EventEmitter *EventEmitterTransactorSession) EmitRecordSeen(record EventEmitterRecord) (*types.Transaction, error) {
 	return _EventEmitter.Contract.EmitRecordSeen(&_EventEmitter.TransactOpts, record)
 }
 
-// EmitTransformed is a paid mutator transaction binding the contract method 0x1e3ed7e4.
+// EmitTransformed is a paid mutator transaction binding the contract method 0x7262f1ed.
 //
-// Hyperion: function emitTransformed(string value) returns()
-func (_EventEmitter *EventEmitterTransactor) EmitTransformed(opts *bind.TransactOpts, value string) (*types.Transaction, error) {
+// Hyperion: function emitTransformed(uint16 value) returns()
+func (_EventEmitter *EventEmitterTransactor) EmitTransformed(opts *bind.TransactOpts, value uint16) (*types.Transaction, error) {
 	return _EventEmitter.contract.Transact(opts, "emitTransformed", value)
 }
 
-// EmitTransformed is a paid mutator transaction binding the contract method 0x1e3ed7e4.
-//
-// Hyperion: function emitTransformed(string value) returns()
-func (_EventEmitter *EventEmitterSession) EmitTransformed(value string) (*types.Transaction, error) {
-	return _EventEmitter.Contract.EmitTransformed(&_EventEmitter.TransactOpts, value)
-}
-
-// EmitTransformed is a paid mutator transaction binding the contract method 0x1e3ed7e4.
-//
-// Hyperion: function emitTransformed(string value) returns()
-func (_EventEmitter *EventEmitterTransactorSession) EmitTransformed(value string) (*types.Transaction, error) {
-	return _EventEmitter.Contract.EmitTransformed(&_EventEmitter.TransactOpts, value)
-}
-
-// EmitTransformed0 is a paid mutator transaction binding the contract method 0xf404ae99.
+// EmitTransformed is a paid mutator transaction binding the contract method 0x7262f1ed.
 //
 // Hyperion: function emitTransformed(uint16 value) returns()
-func (_EventEmitter *EventEmitterTransactor) EmitTransformed0(opts *bind.TransactOpts, value uint16) (*types.Transaction, error) {
+func (_EventEmitter *EventEmitterSession) EmitTransformed(value uint16) (*types.Transaction, error) {
+	return _EventEmitter.Contract.EmitTransformed(&_EventEmitter.TransactOpts, value)
+}
+
+// EmitTransformed is a paid mutator transaction binding the contract method 0x7262f1ed.
+//
+// Hyperion: function emitTransformed(uint16 value) returns()
+func (_EventEmitter *EventEmitterTransactorSession) EmitTransformed(value uint16) (*types.Transaction, error) {
+	return _EventEmitter.Contract.EmitTransformed(&_EventEmitter.TransactOpts, value)
+}
+
+// EmitTransformed0 is a paid mutator transaction binding the contract method 0x79fc3fe9.
+//
+// Hyperion: function emitTransformed(string value) returns()
+func (_EventEmitter *EventEmitterTransactor) EmitTransformed0(opts *bind.TransactOpts, value string) (*types.Transaction, error) {
 	return _EventEmitter.contract.Transact(opts, "emitTransformed0", value)
 }
 
-// EmitTransformed0 is a paid mutator transaction binding the contract method 0xf404ae99.
+// EmitTransformed0 is a paid mutator transaction binding the contract method 0x79fc3fe9.
 //
-// Hyperion: function emitTransformed(uint16 value) returns()
-func (_EventEmitter *EventEmitterSession) EmitTransformed0(value uint16) (*types.Transaction, error) {
+// Hyperion: function emitTransformed(string value) returns()
+func (_EventEmitter *EventEmitterSession) EmitTransformed0(value string) (*types.Transaction, error) {
 	return _EventEmitter.Contract.EmitTransformed0(&_EventEmitter.TransactOpts, value)
 }
 
-// EmitTransformed0 is a paid mutator transaction binding the contract method 0xf404ae99.
+// EmitTransformed0 is a paid mutator transaction binding the contract method 0x79fc3fe9.
 //
-// Hyperion: function emitTransformed(uint16 value) returns()
-func (_EventEmitter *EventEmitterTransactorSession) EmitTransformed0(value uint16) (*types.Transaction, error) {
+// Hyperion: function emitTransformed(string value) returns()
+func (_EventEmitter *EventEmitterTransactorSession) EmitTransformed0(value string) (*types.Transaction, error) {
 	return _EventEmitter.Contract.EmitTransformed0(&_EventEmitter.TransactOpts, value)
 }
 
-// ExerciseFunction is a paid mutator transaction binding the contract method 0xa43e73c9.
+// ExerciseFunction is a paid mutator transaction binding the contract method 0x4acb23b6.
 //
 // Hyperion: function exerciseFunction(function callback, uint512 value) returns(function, uint512)
 func (_EventEmitter *EventEmitterTransactor) ExerciseFunction(opts *bind.TransactOpts, callback [68]byte, value *big.Int) (*types.Transaction, error) {
 	return _EventEmitter.contract.Transact(opts, "exerciseFunction", callback, value)
 }
 
-// ExerciseFunction is a paid mutator transaction binding the contract method 0xa43e73c9.
+// ExerciseFunction is a paid mutator transaction binding the contract method 0x4acb23b6.
 //
 // Hyperion: function exerciseFunction(function callback, uint512 value) returns(function, uint512)
 func (_EventEmitter *EventEmitterSession) ExerciseFunction(callback [68]byte, value *big.Int) (*types.Transaction, error) {
 	return _EventEmitter.Contract.ExerciseFunction(&_EventEmitter.TransactOpts, callback, value)
 }
 
-// ExerciseFunction is a paid mutator transaction binding the contract method 0xa43e73c9.
+// ExerciseFunction is a paid mutator transaction binding the contract method 0x4acb23b6.
 //
 // Hyperion: function exerciseFunction(function callback, uint512 value) returns(function, uint512)
 func (_EventEmitter *EventEmitterTransactorSession) ExerciseFunction(callback [68]byte, value *big.Int) (*types.Transaction, error) {
 	return _EventEmitter.Contract.ExerciseFunction(&_EventEmitter.TransactOpts, callback, value)
 }
 
-// Pay is a paid mutator transaction binding the contract method 0x2fb0dbcd.
+// Pay is a paid mutator transaction binding the contract method 0xa30c0a8a.
 //
 // Hyperion: function pay(uint16 marker) payable returns()
 func (_EventEmitter *EventEmitterTransactor) Pay(opts *bind.TransactOpts, marker uint16) (*types.Transaction, error) {
 	return _EventEmitter.contract.Transact(opts, "pay", marker)
 }
 
-// Pay is a paid mutator transaction binding the contract method 0x2fb0dbcd.
+// Pay is a paid mutator transaction binding the contract method 0xa30c0a8a.
 //
 // Hyperion: function pay(uint16 marker) payable returns()
 func (_EventEmitter *EventEmitterSession) Pay(marker uint16) (*types.Transaction, error) {
 	return _EventEmitter.Contract.Pay(&_EventEmitter.TransactOpts, marker)
 }
 
-// Pay is a paid mutator transaction binding the contract method 0x2fb0dbcd.
+// Pay is a paid mutator transaction binding the contract method 0xa30c0a8a.
 //
 // Hyperion: function pay(uint16 marker) payable returns()
 func (_EventEmitter *EventEmitterTransactorSession) Pay(marker uint16) (*types.Transaction, error) {
 	return _EventEmitter.Contract.Pay(&_EventEmitter.TransactOpts, marker)
 }
 
-// Store is a paid mutator transaction binding the contract method 0x3d0e1089.
+// Store is a paid mutator transaction binding the contract method 0xe0a93416.
 //
 // Hyperion: function store(uint512 amount, int512 delta, bytes64 tag, address recipient, bytes payload, string note, bool enabled) returns()
 func (_EventEmitter *EventEmitterTransactor) Store(opts *bind.TransactOpts, amount *big.Int, delta *big.Int, tag [64]byte, recipient common.Address, payload []byte, note string, enabled bool) (*types.Transaction, error) {
 	return _EventEmitter.contract.Transact(opts, "store", amount, delta, tag, recipient, payload, note, enabled)
 }
 
-// Store is a paid mutator transaction binding the contract method 0x3d0e1089.
+// Store is a paid mutator transaction binding the contract method 0xe0a93416.
 //
 // Hyperion: function store(uint512 amount, int512 delta, bytes64 tag, address recipient, bytes payload, string note, bool enabled) returns()
 func (_EventEmitter *EventEmitterSession) Store(amount *big.Int, delta *big.Int, tag [64]byte, recipient common.Address, payload []byte, note string, enabled bool) (*types.Transaction, error) {
 	return _EventEmitter.Contract.Store(&_EventEmitter.TransactOpts, amount, delta, tag, recipient, payload, note, enabled)
 }
 
-// Store is a paid mutator transaction binding the contract method 0x3d0e1089.
+// Store is a paid mutator transaction binding the contract method 0xe0a93416.
 //
 // Hyperion: function store(uint512 amount, int512 delta, bytes64 tag, address recipient, bytes payload, string note, bool enabled) returns()
 func (_EventEmitter *EventEmitterTransactorSession) Store(amount *big.Int, delta *big.Int, tag [64]byte, recipient common.Address, payload []byte, note string, enabled bool) (*types.Transaction, error) {
@@ -1119,7 +1119,7 @@ type EventEmitterComposite struct {
 	Raw          types.Log // Blockchain specific contextual infos
 }
 
-// FilterComposite is a free log retrieval operation binding the contract event 0xa5d75a0c1afe7b82fadd41d2ad66b9fb0934d4aa36a730e5da8b22ae04352e0e.
+// FilterComposite is a free log retrieval operation binding the contract event 0x9427eef8c3e11954877c8f135ec4574bc9ea1e0f9006c09228f261ffec35730c754e169bf90596f5efc646e31fa627d97db407296ed31b1d68c5772ccecd88b2.
 //
 // Hyperion: event Composite((uint512,string,bytes,uint16[][]) record, uint16[3] fixedNumbers, string[2] fixedStrings, uint16[][2] mixed)
 func (_EventEmitter *EventEmitterFilterer) FilterComposite(opts *bind.FilterOpts) (*EventEmitterCompositeIterator, error) {
@@ -1131,7 +1131,7 @@ func (_EventEmitter *EventEmitterFilterer) FilterComposite(opts *bind.FilterOpts
 	return &EventEmitterCompositeIterator{contract: _EventEmitter.contract, event: "Composite", logs: logs, sub: sub}, nil
 }
 
-// WatchComposite is a free log subscription operation binding the contract event 0xa5d75a0c1afe7b82fadd41d2ad66b9fb0934d4aa36a730e5da8b22ae04352e0e.
+// WatchComposite is a free log subscription operation binding the contract event 0x9427eef8c3e11954877c8f135ec4574bc9ea1e0f9006c09228f261ffec35730c754e169bf90596f5efc646e31fa627d97db407296ed31b1d68c5772ccecd88b2.
 //
 // Hyperion: event Composite((uint512,string,bytes,uint16[][]) record, uint16[3] fixedNumbers, string[2] fixedStrings, uint16[][2] mixed)
 func (_EventEmitter *EventEmitterFilterer) WatchComposite(opts *bind.WatchOpts, sink chan<- *EventEmitterComposite) (event.Subscription, error) {
@@ -1168,7 +1168,7 @@ func (_EventEmitter *EventEmitterFilterer) WatchComposite(opts *bind.WatchOpts, 
 	}), nil
 }
 
-// ParseComposite is a log parse operation binding the contract event 0xa5d75a0c1afe7b82fadd41d2ad66b9fb0934d4aa36a730e5da8b22ae04352e0e.
+// ParseComposite is a log parse operation binding the contract event 0x9427eef8c3e11954877c8f135ec4574bc9ea1e0f9006c09228f261ffec35730c754e169bf90596f5efc646e31fa627d97db407296ed31b1d68c5772ccecd88b2.
 //
 // Hyperion: event Composite((uint512,string,bytes,uint16[][]) record, uint16[3] fixedNumbers, string[2] fixedStrings, uint16[][2] mixed)
 func (_EventEmitter *EventEmitterFilterer) ParseComposite(log types.Log) (*EventEmitterComposite, error) {
@@ -1257,7 +1257,7 @@ type EventEmitterDeployed struct {
 	Raw     types.Log // Blockchain specific contextual infos
 }
 
-// FilterDeployed is a free log retrieval operation binding the contract event 0x100ec3f67dbb9bac62c3c46aa9e2acda3788c474549e77c16e730ee2d023be00.
+// FilterDeployed is a free log retrieval operation binding the contract event 0x92ee5481de7422388e95486678aefb01f1bf3880c60603dc20e4ed54c38e010516ddcc8969ed18e7498eaa002b6c490bb4bc7ab262ff92121cf7877dec523daa.
 //
 // Hyperion: event Deployed(uint512 value, string note, bytes payload, (uint512,address,bytes64) record, uint16[] numbers)
 func (_EventEmitter *EventEmitterFilterer) FilterDeployed(opts *bind.FilterOpts) (*EventEmitterDeployedIterator, error) {
@@ -1269,7 +1269,7 @@ func (_EventEmitter *EventEmitterFilterer) FilterDeployed(opts *bind.FilterOpts)
 	return &EventEmitterDeployedIterator{contract: _EventEmitter.contract, event: "Deployed", logs: logs, sub: sub}, nil
 }
 
-// WatchDeployed is a free log subscription operation binding the contract event 0x100ec3f67dbb9bac62c3c46aa9e2acda3788c474549e77c16e730ee2d023be00.
+// WatchDeployed is a free log subscription operation binding the contract event 0x92ee5481de7422388e95486678aefb01f1bf3880c60603dc20e4ed54c38e010516ddcc8969ed18e7498eaa002b6c490bb4bc7ab262ff92121cf7877dec523daa.
 //
 // Hyperion: event Deployed(uint512 value, string note, bytes payload, (uint512,address,bytes64) record, uint16[] numbers)
 func (_EventEmitter *EventEmitterFilterer) WatchDeployed(opts *bind.WatchOpts, sink chan<- *EventEmitterDeployed) (event.Subscription, error) {
@@ -1306,7 +1306,7 @@ func (_EventEmitter *EventEmitterFilterer) WatchDeployed(opts *bind.WatchOpts, s
 	}), nil
 }
 
-// ParseDeployed is a log parse operation binding the contract event 0x100ec3f67dbb9bac62c3c46aa9e2acda3788c474549e77c16e730ee2d023be00.
+// ParseDeployed is a log parse operation binding the contract event 0x92ee5481de7422388e95486678aefb01f1bf3880c60603dc20e4ed54c38e010516ddcc8969ed18e7498eaa002b6c490bb4bc7ab262ff92121cf7877dec523daa.
 //
 // Hyperion: event Deployed(uint512 value, string note, bytes payload, (uint512,address,bytes64) record, uint16[] numbers)
 func (_EventEmitter *EventEmitterFilterer) ParseDeployed(log types.Log) (*EventEmitterDeployed, error) {
@@ -1387,13 +1387,13 @@ func (it *EventEmitterDynamicIterator) Close() error {
 
 // EventEmitterDynamic represents a Dynamic event raised by the EventEmitter contract.
 type EventEmitterDynamic struct {
-	Payload common.Hash
-	Note    common.Hash
+	Payload common.Hash512
+	Note    common.Hash512
 	Amount  *big.Int
 	Raw     types.Log // Blockchain specific contextual infos
 }
 
-// FilterDynamic is a free log retrieval operation binding the contract event 0x4ef7447df163d4aaeab9c66fa93651de5eebb002dcf9b60da1ebaa28ae95e825.
+// FilterDynamic is a free log retrieval operation binding the contract event 0x82c25909bdecbdd3ba8517cb2a592510ef2cf651e3599dafe4192e30d55e23de4e06b9b4698da2880cfdbce24bc456f847f58bf48686eb37c2737c1930f962d3.
 //
 // Hyperion: event Dynamic(bytes indexed payload, string indexed note, uint512 amount)
 func (_EventEmitter *EventEmitterFilterer) FilterDynamic(opts *bind.FilterOpts, payload [][]byte, note []string) (*EventEmitterDynamicIterator, error) {
@@ -1414,7 +1414,7 @@ func (_EventEmitter *EventEmitterFilterer) FilterDynamic(opts *bind.FilterOpts, 
 	return &EventEmitterDynamicIterator{contract: _EventEmitter.contract, event: "Dynamic", logs: logs, sub: sub}, nil
 }
 
-// WatchDynamic is a free log subscription operation binding the contract event 0x4ef7447df163d4aaeab9c66fa93651de5eebb002dcf9b60da1ebaa28ae95e825.
+// WatchDynamic is a free log subscription operation binding the contract event 0x82c25909bdecbdd3ba8517cb2a592510ef2cf651e3599dafe4192e30d55e23de4e06b9b4698da2880cfdbce24bc456f847f58bf48686eb37c2737c1930f962d3.
 //
 // Hyperion: event Dynamic(bytes indexed payload, string indexed note, uint512 amount)
 func (_EventEmitter *EventEmitterFilterer) WatchDynamic(opts *bind.WatchOpts, sink chan<- *EventEmitterDynamic, payload [][]byte, note []string) (event.Subscription, error) {
@@ -1460,7 +1460,7 @@ func (_EventEmitter *EventEmitterFilterer) WatchDynamic(opts *bind.WatchOpts, si
 	}), nil
 }
 
-// ParseDynamic is a log parse operation binding the contract event 0x4ef7447df163d4aaeab9c66fa93651de5eebb002dcf9b60da1ebaa28ae95e825.
+// ParseDynamic is a log parse operation binding the contract event 0x82c25909bdecbdd3ba8517cb2a592510ef2cf651e3599dafe4192e30d55e23de4e06b9b4698da2880cfdbce24bc456f847f58bf48686eb37c2737c1930f962d3.
 //
 // Hyperion: event Dynamic(bytes indexed payload, string indexed note, uint512 amount)
 func (_EventEmitter *EventEmitterFilterer) ParseDynamic(log types.Log) (*EventEmitterDynamic, error) {
@@ -1546,9 +1546,9 @@ type EventEmitterFallbackCalled struct {
 	Raw     types.Log // Blockchain specific contextual infos
 }
 
-// FilterFallbackCalled is a free log retrieval operation binding the contract event 0xe5b92b8ba08394dd9b027fafca0dc888f149e8f420b55893ecee14ea148aa08b.
+// FilterFallbackCalled is a free log retrieval operation binding the contract event 0xaa9f3d92dd9b848c83161b2a30ac69955c3179a8cb951bac02ef95f1c6eab2627ef0b0bad7416015517f89355bb6acac34f1efbcb9683ad086675c42ad742ee4.
 //
-// Hyperion: event FallbackCalled(bytes payload, uint256 amount)
+// Hyperion: event FallbackCalled(bytes payload, uint512 amount)
 func (_EventEmitter *EventEmitterFilterer) FilterFallbackCalled(opts *bind.FilterOpts) (*EventEmitterFallbackCalledIterator, error) {
 
 	logs, sub, err := _EventEmitter.contract.FilterLogs(opts, "FallbackCalled")
@@ -1558,9 +1558,9 @@ func (_EventEmitter *EventEmitterFilterer) FilterFallbackCalled(opts *bind.Filte
 	return &EventEmitterFallbackCalledIterator{contract: _EventEmitter.contract, event: "FallbackCalled", logs: logs, sub: sub}, nil
 }
 
-// WatchFallbackCalled is a free log subscription operation binding the contract event 0xe5b92b8ba08394dd9b027fafca0dc888f149e8f420b55893ecee14ea148aa08b.
+// WatchFallbackCalled is a free log subscription operation binding the contract event 0xaa9f3d92dd9b848c83161b2a30ac69955c3179a8cb951bac02ef95f1c6eab2627ef0b0bad7416015517f89355bb6acac34f1efbcb9683ad086675c42ad742ee4.
 //
-// Hyperion: event FallbackCalled(bytes payload, uint256 amount)
+// Hyperion: event FallbackCalled(bytes payload, uint512 amount)
 func (_EventEmitter *EventEmitterFilterer) WatchFallbackCalled(opts *bind.WatchOpts, sink chan<- *EventEmitterFallbackCalled) (event.Subscription, error) {
 
 	logs, sub, err := _EventEmitter.contract.WatchLogs(opts, "FallbackCalled")
@@ -1595,9 +1595,9 @@ func (_EventEmitter *EventEmitterFilterer) WatchFallbackCalled(opts *bind.WatchO
 	}), nil
 }
 
-// ParseFallbackCalled is a log parse operation binding the contract event 0xe5b92b8ba08394dd9b027fafca0dc888f149e8f420b55893ecee14ea148aa08b.
+// ParseFallbackCalled is a log parse operation binding the contract event 0xaa9f3d92dd9b848c83161b2a30ac69955c3179a8cb951bac02ef95f1c6eab2627ef0b0bad7416015517f89355bb6acac34f1efbcb9683ad086675c42ad742ee4.
 //
-// Hyperion: event FallbackCalled(bytes payload, uint256 amount)
+// Hyperion: event FallbackCalled(bytes payload, uint512 amount)
 func (_EventEmitter *EventEmitterFilterer) ParseFallbackCalled(log types.Log) (*EventEmitterFallbackCalled, error) {
 	event := new(EventEmitterFallbackCalled)
 	if err := _EventEmitter.contract.UnpackLog(event, "FallbackCalled", log); err != nil {
@@ -1676,13 +1676,13 @@ func (it *EventEmitterFunctionObservedIterator) Close() error {
 
 // EventEmitterFunctionObserved represents a FunctionObserved event raised by the EventEmitter contract.
 type EventEmitterFunctionObserved struct {
-	IndexedCallback common.Hash
+	IndexedCallback common.Hash512
 	Callback        [68]byte
 	Result          *big.Int
 	Raw             types.Log // Blockchain specific contextual infos
 }
 
-// FilterFunctionObserved is a free log retrieval operation binding the contract event 0xfa178067c55becdc50555038a0302191054dc26036b1e5ad5d3d0a9daa93423c.
+// FilterFunctionObserved is a free log retrieval operation binding the contract event 0x2800065b3a683a11db516d737eebdbfde31143a1215db8309ed99d618397eea79367015fb8f7be42ee21cbec962a31ea7c66a4e6634e1ec07b1732cea9f20176.
 //
 // Hyperion: event FunctionObserved(function indexed indexedCallback, function callback, uint512 result)
 func (_EventEmitter *EventEmitterFilterer) FilterFunctionObserved(opts *bind.FilterOpts, indexedCallback [][68]byte) (*EventEmitterFunctionObservedIterator, error) {
@@ -1699,7 +1699,7 @@ func (_EventEmitter *EventEmitterFilterer) FilterFunctionObserved(opts *bind.Fil
 	return &EventEmitterFunctionObservedIterator{contract: _EventEmitter.contract, event: "FunctionObserved", logs: logs, sub: sub}, nil
 }
 
-// WatchFunctionObserved is a free log subscription operation binding the contract event 0xfa178067c55becdc50555038a0302191054dc26036b1e5ad5d3d0a9daa93423c.
+// WatchFunctionObserved is a free log subscription operation binding the contract event 0x2800065b3a683a11db516d737eebdbfde31143a1215db8309ed99d618397eea79367015fb8f7be42ee21cbec962a31ea7c66a4e6634e1ec07b1732cea9f20176.
 //
 // Hyperion: event FunctionObserved(function indexed indexedCallback, function callback, uint512 result)
 func (_EventEmitter *EventEmitterFilterer) WatchFunctionObserved(opts *bind.WatchOpts, sink chan<- *EventEmitterFunctionObserved, indexedCallback [][68]byte) (event.Subscription, error) {
@@ -1741,7 +1741,7 @@ func (_EventEmitter *EventEmitterFilterer) WatchFunctionObserved(opts *bind.Watc
 	}), nil
 }
 
-// ParseFunctionObserved is a log parse operation binding the contract event 0xfa178067c55becdc50555038a0302191054dc26036b1e5ad5d3d0a9daa93423c.
+// ParseFunctionObserved is a log parse operation binding the contract event 0x2800065b3a683a11db516d737eebdbfde31143a1215db8309ed99d618397eea79367015fb8f7be42ee21cbec962a31ea7c66a4e6634e1ec07b1732cea9f20176.
 //
 // Hyperion: event FunctionObserved(function indexed indexedCallback, function callback, uint512 result)
 func (_EventEmitter *EventEmitterFilterer) ParseFunctionObserved(log types.Log) (*EventEmitterFunctionObserved, error) {
@@ -1828,7 +1828,7 @@ type EventEmitterIndexedScalars struct {
 	Raw   types.Log // Blockchain specific contextual infos
 }
 
-// FilterIndexedScalars is a free log retrieval operation binding the contract event 0x19c59af463d0b89e6afb02db53c6ea998a04ce7bf1aa5c2c0d4c3ac9efc9e659.
+// FilterIndexedScalars is a free log retrieval operation binding the contract event 0x1a6d860874d13334ec39e0da5d02b556c9bc6c55e9f307d5f1256a8bac80ef452104ea5cca7fcdc787b886855cac50c1e6159cd175b295e7979bcacc535e10d2.
 //
 // Hyperion: event IndexedScalars(bool indexed flag, bytes5 indexed code, int16 indexed delta)
 func (_EventEmitter *EventEmitterFilterer) FilterIndexedScalars(opts *bind.FilterOpts, flag []bool, code [][5]byte, delta []int16) (*EventEmitterIndexedScalarsIterator, error) {
@@ -1853,7 +1853,7 @@ func (_EventEmitter *EventEmitterFilterer) FilterIndexedScalars(opts *bind.Filte
 	return &EventEmitterIndexedScalarsIterator{contract: _EventEmitter.contract, event: "IndexedScalars", logs: logs, sub: sub}, nil
 }
 
-// WatchIndexedScalars is a free log subscription operation binding the contract event 0x19c59af463d0b89e6afb02db53c6ea998a04ce7bf1aa5c2c0d4c3ac9efc9e659.
+// WatchIndexedScalars is a free log subscription operation binding the contract event 0x1a6d860874d13334ec39e0da5d02b556c9bc6c55e9f307d5f1256a8bac80ef452104ea5cca7fcdc787b886855cac50c1e6159cd175b295e7979bcacc535e10d2.
 //
 // Hyperion: event IndexedScalars(bool indexed flag, bytes5 indexed code, int16 indexed delta)
 func (_EventEmitter *EventEmitterFilterer) WatchIndexedScalars(opts *bind.WatchOpts, sink chan<- *EventEmitterIndexedScalars, flag []bool, code [][5]byte, delta []int16) (event.Subscription, error) {
@@ -1903,7 +1903,7 @@ func (_EventEmitter *EventEmitterFilterer) WatchIndexedScalars(opts *bind.WatchO
 	}), nil
 }
 
-// ParseIndexedScalars is a log parse operation binding the contract event 0x19c59af463d0b89e6afb02db53c6ea998a04ce7bf1aa5c2c0d4c3ac9efc9e659.
+// ParseIndexedScalars is a log parse operation binding the contract event 0x1a6d860874d13334ec39e0da5d02b556c9bc6c55e9f307d5f1256a8bac80ef452104ea5cca7fcdc787b886855cac50c1e6159cd175b295e7979bcacc535e10d2.
 //
 // Hyperion: event IndexedScalars(bool indexed flag, bytes5 indexed code, int16 indexed delta)
 func (_EventEmitter *EventEmitterFilterer) ParseIndexedScalars(log types.Log) (*EventEmitterIndexedScalars, error) {
@@ -1990,9 +1990,9 @@ type EventEmitterPaid struct {
 	Raw    types.Log // Blockchain specific contextual infos
 }
 
-// FilterPaid is a free log retrieval operation binding the contract event 0x1398d89bb96c43f8c16ef74dee904b456a4fa8a5857191293b848ced1997a3d9.
+// FilterPaid is a free log retrieval operation binding the contract event 0xa61e48a339d5a47fa52f0ae5ceb8d90a2dba80cfd26d610379f40047ade460af345b5190e57337c405a39169d633dc112e82875c6a66845c0c0944357d76931d.
 //
-// Hyperion: event Paid(address indexed sender, uint16 indexed marker, uint256 amount)
+// Hyperion: event Paid(address indexed sender, uint16 indexed marker, uint512 amount)
 func (_EventEmitter *EventEmitterFilterer) FilterPaid(opts *bind.FilterOpts, sender []common.Address, marker []uint16) (*EventEmitterPaidIterator, error) {
 
 	var senderRule []any
@@ -2011,9 +2011,9 @@ func (_EventEmitter *EventEmitterFilterer) FilterPaid(opts *bind.FilterOpts, sen
 	return &EventEmitterPaidIterator{contract: _EventEmitter.contract, event: "Paid", logs: logs, sub: sub}, nil
 }
 
-// WatchPaid is a free log subscription operation binding the contract event 0x1398d89bb96c43f8c16ef74dee904b456a4fa8a5857191293b848ced1997a3d9.
+// WatchPaid is a free log subscription operation binding the contract event 0xa61e48a339d5a47fa52f0ae5ceb8d90a2dba80cfd26d610379f40047ade460af345b5190e57337c405a39169d633dc112e82875c6a66845c0c0944357d76931d.
 //
-// Hyperion: event Paid(address indexed sender, uint16 indexed marker, uint256 amount)
+// Hyperion: event Paid(address indexed sender, uint16 indexed marker, uint512 amount)
 func (_EventEmitter *EventEmitterFilterer) WatchPaid(opts *bind.WatchOpts, sink chan<- *EventEmitterPaid, sender []common.Address, marker []uint16) (event.Subscription, error) {
 
 	var senderRule []any
@@ -2057,9 +2057,9 @@ func (_EventEmitter *EventEmitterFilterer) WatchPaid(opts *bind.WatchOpts, sink 
 	}), nil
 }
 
-// ParsePaid is a log parse operation binding the contract event 0x1398d89bb96c43f8c16ef74dee904b456a4fa8a5857191293b848ced1997a3d9.
+// ParsePaid is a log parse operation binding the contract event 0xa61e48a339d5a47fa52f0ae5ceb8d90a2dba80cfd26d610379f40047ade460af345b5190e57337c405a39169d633dc112e82875c6a66845c0c0944357d76931d.
 //
-// Hyperion: event Paid(address indexed sender, uint16 indexed marker, uint256 amount)
+// Hyperion: event Paid(address indexed sender, uint16 indexed marker, uint512 amount)
 func (_EventEmitter *EventEmitterFilterer) ParsePaid(log types.Log) (*EventEmitterPaid, error) {
 	event := new(EventEmitterPaid)
 	if err := _EventEmitter.contract.UnpackLog(event, "Paid", log); err != nil {
@@ -2142,9 +2142,9 @@ type EventEmitterReceived struct {
 	Raw    types.Log // Blockchain specific contextual infos
 }
 
-// FilterReceived is a free log retrieval operation binding the contract event 0xa8142743f8f70a4c26f3691cf4ed59718381fb2f18070ec52be1f1022d855557.
+// FilterReceived is a free log retrieval operation binding the contract event 0x107620523a781f3f64cf9f37b3ce79710303df5c374d99ebd20f91e794d27c85ed651213b1c70629c31016557dd6d2aea90c0edf51688ee6625280f1ae478b63.
 //
-// Hyperion: event Received(uint256 amount)
+// Hyperion: event Received(uint512 amount)
 func (_EventEmitter *EventEmitterFilterer) FilterReceived(opts *bind.FilterOpts) (*EventEmitterReceivedIterator, error) {
 
 	logs, sub, err := _EventEmitter.contract.FilterLogs(opts, "Received")
@@ -2154,9 +2154,9 @@ func (_EventEmitter *EventEmitterFilterer) FilterReceived(opts *bind.FilterOpts)
 	return &EventEmitterReceivedIterator{contract: _EventEmitter.contract, event: "Received", logs: logs, sub: sub}, nil
 }
 
-// WatchReceived is a free log subscription operation binding the contract event 0xa8142743f8f70a4c26f3691cf4ed59718381fb2f18070ec52be1f1022d855557.
+// WatchReceived is a free log subscription operation binding the contract event 0x107620523a781f3f64cf9f37b3ce79710303df5c374d99ebd20f91e794d27c85ed651213b1c70629c31016557dd6d2aea90c0edf51688ee6625280f1ae478b63.
 //
-// Hyperion: event Received(uint256 amount)
+// Hyperion: event Received(uint512 amount)
 func (_EventEmitter *EventEmitterFilterer) WatchReceived(opts *bind.WatchOpts, sink chan<- *EventEmitterReceived) (event.Subscription, error) {
 
 	logs, sub, err := _EventEmitter.contract.WatchLogs(opts, "Received")
@@ -2191,9 +2191,9 @@ func (_EventEmitter *EventEmitterFilterer) WatchReceived(opts *bind.WatchOpts, s
 	}), nil
 }
 
-// ParseReceived is a log parse operation binding the contract event 0xa8142743f8f70a4c26f3691cf4ed59718381fb2f18070ec52be1f1022d855557.
+// ParseReceived is a log parse operation binding the contract event 0x107620523a781f3f64cf9f37b3ce79710303df5c374d99ebd20f91e794d27c85ed651213b1c70629c31016557dd6d2aea90c0edf51688ee6625280f1ae478b63.
 //
-// Hyperion: event Received(uint256 amount)
+// Hyperion: event Received(uint512 amount)
 func (_EventEmitter *EventEmitterFilterer) ParseReceived(log types.Log) (*EventEmitterReceived, error) {
 	event := new(EventEmitterReceived)
 	if err := _EventEmitter.contract.UnpackLog(event, "Received", log); err != nil {
@@ -2276,7 +2276,7 @@ type EventEmitterRecordSeen struct {
 	Raw    types.Log // Blockchain specific contextual infos
 }
 
-// FilterRecordSeen is a free log retrieval operation binding the contract event 0x58adb069ff9511033daf66a044c68afaf5ee830f0543ae234db74ca220fe4c12.
+// FilterRecordSeen is a free log retrieval operation binding the contract event 0x75eb1e32dfca0234457c4fdddfaa27bf2e5147d8344e2426189a01c99d011031536e3e6aa6b787bce1cefee3fb901c8f2be4c12542234b2d8e508fc96ca24848.
 //
 // Hyperion: event RecordSeen((uint512,address,bytes64) indexed record)
 func (_EventEmitter *EventEmitterFilterer) FilterRecordSeen(opts *bind.FilterOpts, record []EventEmitterRecord) (*EventEmitterRecordSeenIterator, error) {
@@ -2293,7 +2293,7 @@ func (_EventEmitter *EventEmitterFilterer) FilterRecordSeen(opts *bind.FilterOpt
 	return &EventEmitterRecordSeenIterator{contract: _EventEmitter.contract, event: "RecordSeen", logs: logs, sub: sub}, nil
 }
 
-// WatchRecordSeen is a free log subscription operation binding the contract event 0x58adb069ff9511033daf66a044c68afaf5ee830f0543ae234db74ca220fe4c12.
+// WatchRecordSeen is a free log subscription operation binding the contract event 0x75eb1e32dfca0234457c4fdddfaa27bf2e5147d8344e2426189a01c99d011031536e3e6aa6b787bce1cefee3fb901c8f2be4c12542234b2d8e508fc96ca24848.
 //
 // Hyperion: event RecordSeen((uint512,address,bytes64) indexed record)
 func (_EventEmitter *EventEmitterFilterer) WatchRecordSeen(opts *bind.WatchOpts, sink chan<- *EventEmitterRecordSeen, record []EventEmitterRecord) (event.Subscription, error) {
@@ -2335,7 +2335,7 @@ func (_EventEmitter *EventEmitterFilterer) WatchRecordSeen(opts *bind.WatchOpts,
 	}), nil
 }
 
-// ParseRecordSeen is a log parse operation binding the contract event 0x58adb069ff9511033daf66a044c68afaf5ee830f0543ae234db74ca220fe4c12.
+// ParseRecordSeen is a log parse operation binding the contract event 0x75eb1e32dfca0234457c4fdddfaa27bf2e5147d8344e2426189a01c99d011031536e3e6aa6b787bce1cefee3fb901c8f2be4c12542234b2d8e508fc96ca24848.
 //
 // Hyperion: event RecordSeen((uint512,address,bytes64) indexed record)
 func (_EventEmitter *EventEmitterFilterer) ParseRecordSeen(log types.Log) (*EventEmitterRecordSeen, error) {
@@ -2426,7 +2426,7 @@ type EventEmitterStored struct {
 	Raw       types.Log // Blockchain specific contextual infos
 }
 
-// FilterStored is a free log retrieval operation binding the contract event 0x0971a927eb69632cd5aced366c9dd3ee5626b6c0a27cb781139eeffab9e5372f.
+// FilterStored is a free log retrieval operation binding the contract event 0xc026b5100c0294ba838e25491f6c1d5cb7c0e16dc46ae5010fc1e57c054466abeb26711af204ee796cf1eba4294b66eeb40dd344a8242e981918e588e34ebd0a.
 //
 // Hyperion: event Stored(address indexed recipient, uint512 indexed amount, int512 indexed delta, bytes64 tag, bytes payload, string note, bool enabled)
 func (_EventEmitter *EventEmitterFilterer) FilterStored(opts *bind.FilterOpts, recipient []common.Address, amount []*big.Int, delta []*big.Int) (*EventEmitterStoredIterator, error) {
@@ -2451,7 +2451,7 @@ func (_EventEmitter *EventEmitterFilterer) FilterStored(opts *bind.FilterOpts, r
 	return &EventEmitterStoredIterator{contract: _EventEmitter.contract, event: "Stored", logs: logs, sub: sub}, nil
 }
 
-// WatchStored is a free log subscription operation binding the contract event 0x0971a927eb69632cd5aced366c9dd3ee5626b6c0a27cb781139eeffab9e5372f.
+// WatchStored is a free log subscription operation binding the contract event 0xc026b5100c0294ba838e25491f6c1d5cb7c0e16dc46ae5010fc1e57c054466abeb26711af204ee796cf1eba4294b66eeb40dd344a8242e981918e588e34ebd0a.
 //
 // Hyperion: event Stored(address indexed recipient, uint512 indexed amount, int512 indexed delta, bytes64 tag, bytes payload, string note, bool enabled)
 func (_EventEmitter *EventEmitterFilterer) WatchStored(opts *bind.WatchOpts, sink chan<- *EventEmitterStored, recipient []common.Address, amount []*big.Int, delta []*big.Int) (event.Subscription, error) {
@@ -2501,7 +2501,7 @@ func (_EventEmitter *EventEmitterFilterer) WatchStored(opts *bind.WatchOpts, sin
 	}), nil
 }
 
-// ParseStored is a log parse operation binding the contract event 0x0971a927eb69632cd5aced366c9dd3ee5626b6c0a27cb781139eeffab9e5372f.
+// ParseStored is a log parse operation binding the contract event 0xc026b5100c0294ba838e25491f6c1d5cb7c0e16dc46ae5010fc1e57c054466abeb26711af204ee796cf1eba4294b66eeb40dd344a8242e981918e588e34ebd0a.
 //
 // Hyperion: event Stored(address indexed recipient, uint512 indexed amount, int512 indexed delta, bytes64 tag, bytes payload, string note, bool enabled)
 func (_EventEmitter *EventEmitterFilterer) ParseStored(log types.Log) (*EventEmitterStored, error) {
@@ -2586,7 +2586,7 @@ type EventEmitterTransformed struct {
 	Raw   types.Log // Blockchain specific contextual infos
 }
 
-// FilterTransformed is a free log retrieval operation binding the contract event 0xe3843251954de1b1a308319c1aa57a527f6a902f9336e038c96857e4b0b82354.
+// FilterTransformed is a free log retrieval operation binding the contract event 0x82eb6e6140210274157ff39a445a5d71ca3d56bea4d1df5bcec436712ed2b6270e6fbdff690558fa83061faafc40f08a9551f1d3d2f6bad0c140a973949029e4.
 //
 // Hyperion: event Transformed(uint16 value)
 func (_EventEmitter *EventEmitterFilterer) FilterTransformed(opts *bind.FilterOpts) (*EventEmitterTransformedIterator, error) {
@@ -2598,7 +2598,7 @@ func (_EventEmitter *EventEmitterFilterer) FilterTransformed(opts *bind.FilterOp
 	return &EventEmitterTransformedIterator{contract: _EventEmitter.contract, event: "Transformed", logs: logs, sub: sub}, nil
 }
 
-// WatchTransformed is a free log subscription operation binding the contract event 0xe3843251954de1b1a308319c1aa57a527f6a902f9336e038c96857e4b0b82354.
+// WatchTransformed is a free log subscription operation binding the contract event 0x82eb6e6140210274157ff39a445a5d71ca3d56bea4d1df5bcec436712ed2b6270e6fbdff690558fa83061faafc40f08a9551f1d3d2f6bad0c140a973949029e4.
 //
 // Hyperion: event Transformed(uint16 value)
 func (_EventEmitter *EventEmitterFilterer) WatchTransformed(opts *bind.WatchOpts, sink chan<- *EventEmitterTransformed) (event.Subscription, error) {
@@ -2635,7 +2635,7 @@ func (_EventEmitter *EventEmitterFilterer) WatchTransformed(opts *bind.WatchOpts
 	}), nil
 }
 
-// ParseTransformed is a log parse operation binding the contract event 0xe3843251954de1b1a308319c1aa57a527f6a902f9336e038c96857e4b0b82354.
+// ParseTransformed is a log parse operation binding the contract event 0x82eb6e6140210274157ff39a445a5d71ca3d56bea4d1df5bcec436712ed2b6270e6fbdff690558fa83061faafc40f08a9551f1d3d2f6bad0c140a973949029e4.
 //
 // Hyperion: event Transformed(uint16 value)
 func (_EventEmitter *EventEmitterFilterer) ParseTransformed(log types.Log) (*EventEmitterTransformed, error) {
@@ -2720,7 +2720,7 @@ type EventEmitterTransformed0 struct {
 	Raw   types.Log // Blockchain specific contextual infos
 }
 
-// FilterTransformed0 is a free log retrieval operation binding the contract event 0x53b082deb2f7988df478883fee52c7e9450a5d38daee88ec2bef0543941b46ae.
+// FilterTransformed0 is a free log retrieval operation binding the contract event 0xb9547694bf04aeaf154c8f6ce80d7262d0a7db66a6270eee53e51ed897498a267acf6a0c2ffcc70471502f3b19a133a7ac83f6d1e86cd863c89455824cec9ad2.
 //
 // Hyperion: event Transformed(string value)
 func (_EventEmitter *EventEmitterFilterer) FilterTransformed0(opts *bind.FilterOpts) (*EventEmitterTransformed0Iterator, error) {
@@ -2732,7 +2732,7 @@ func (_EventEmitter *EventEmitterFilterer) FilterTransformed0(opts *bind.FilterO
 	return &EventEmitterTransformed0Iterator{contract: _EventEmitter.contract, event: "Transformed0", logs: logs, sub: sub}, nil
 }
 
-// WatchTransformed0 is a free log subscription operation binding the contract event 0x53b082deb2f7988df478883fee52c7e9450a5d38daee88ec2bef0543941b46ae.
+// WatchTransformed0 is a free log subscription operation binding the contract event 0xb9547694bf04aeaf154c8f6ce80d7262d0a7db66a6270eee53e51ed897498a267acf6a0c2ffcc70471502f3b19a133a7ac83f6d1e86cd863c89455824cec9ad2.
 //
 // Hyperion: event Transformed(string value)
 func (_EventEmitter *EventEmitterFilterer) WatchTransformed0(opts *bind.WatchOpts, sink chan<- *EventEmitterTransformed0) (event.Subscription, error) {
@@ -2769,7 +2769,7 @@ func (_EventEmitter *EventEmitterFilterer) WatchTransformed0(opts *bind.WatchOpt
 	}), nil
 }
 
-// ParseTransformed0 is a log parse operation binding the contract event 0x53b082deb2f7988df478883fee52c7e9450a5d38daee88ec2bef0543941b46ae.
+// ParseTransformed0 is a log parse operation binding the contract event 0xb9547694bf04aeaf154c8f6ce80d7262d0a7db66a6270eee53e51ed897498a267acf6a0c2ffcc70471502f3b19a133a7ac83f6d1e86cd863c89455824cec9ad2.
 //
 // Hyperion: event Transformed(string value)
 func (_EventEmitter *EventEmitterFilterer) ParseTransformed0(log types.Log) (*EventEmitterTransformed0, error) {
@@ -2784,7 +2784,7 @@ func (_EventEmitter *EventEmitterFilterer) ParseTransformed0(log types.Log) (*Ev
 // Math512MetaData contains all meta data concerning the Math512 contract.
 var Math512MetaData = &bind.MetaData{
 	ABI: "[{\"inputs\":[{\"internalType\":\"uint512\",\"name\":\"value\",\"type\":\"uint512\"}],\"name\":\"plusOne\",\"outputs\":[{\"internalType\":\"uint512\",\"name\":\"\",\"type\":\"uint512\"}],\"stateMutability\":\"pure\",\"type\":\"function\"}]",
-	Bin: "0x60ca6100355fa2a2a239a0515f1a609f1461002857634e487b716101e01b5f525f60045260445ffd5b30600152609fa153a2a1f3fe9f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003014610100608052600436106060575f356101e01ca06379531c40146064575b5fa0fd5b6073606f3660046095565b6085565b608051b0a152604001608051a0b103b0f35b5f608fa2600160ab565bb2b15050565b5f6040a2a403121560a4575fa0fd5b5035b1b050565ba0a201a0a21115608f57634e487b716101e01b5f52601160045260445ffd",
+	Bin: "0x60ca6100355fa2a2a239a0515f1a609f146100285763137f82bd6101e01b5f525f60045260445ffd5b30600152609fa153a2a1f3fe9f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003014610100608052600436106060575f356101e01ca06310482102146064575b5fa0fd5b6073606f3660046095565b6085565b608051b0a152604001608051a0b103b0f35b5f608fa2600160ab565bb2b15050565b5f6040a2a403121560a4575fa0fd5b5035b1b050565ba0a201a0a21115608f5763137f82bd6101e01b5f52601160045260445ffd",
 }
 
 // Math512ABI is the input ABI used to generate the binding from.
@@ -2954,7 +2954,7 @@ func (_Math512 *Math512TransactorRaw) Transact(opts *bind.TransactOpts, method s
 	return _Math512.Contract.contract.Transact(opts, method, params...)
 }
 
-// PlusOne is a free data retrieval call binding the contract method 0x79531c40.
+// PlusOne is a free data retrieval call binding the contract method 0x10482102.
 //
 // Hyperion: function plusOne(uint512 value) pure returns(uint512)
 func (_Math512 *Math512Caller) PlusOne(opts *bind.CallOpts, value *big.Int) (*big.Int, error) {
@@ -2971,14 +2971,14 @@ func (_Math512 *Math512Caller) PlusOne(opts *bind.CallOpts, value *big.Int) (*bi
 
 }
 
-// PlusOne is a free data retrieval call binding the contract method 0x79531c40.
+// PlusOne is a free data retrieval call binding the contract method 0x10482102.
 //
 // Hyperion: function plusOne(uint512 value) pure returns(uint512)
 func (_Math512 *Math512Session) PlusOne(value *big.Int) (*big.Int, error) {
 	return _Math512.Contract.PlusOne(&_Math512.CallOpts, value)
 }
 
-// PlusOne is a free data retrieval call binding the contract method 0x79531c40.
+// PlusOne is a free data retrieval call binding the contract method 0x10482102.
 //
 // Hyperion: function plusOne(uint512 value) pure returns(uint512)
 func (_Math512 *Math512CallerSession) PlusOne(value *big.Int) (*big.Int, error) {

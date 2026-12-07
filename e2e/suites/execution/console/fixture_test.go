@@ -12,6 +12,7 @@ import (
 	"github.com/theQRL/go-qrl/accounts/abi/bind"
 	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/common/hexutil"
+	"github.com/theQRL/go-qrl/crypto"
 )
 
 const storeLabel = "indexed dynamic label"
@@ -23,12 +24,23 @@ type deploymentParameters struct {
 	ABI            json.RawMessage `json:"abi"`
 }
 
+// contractParameters carry the Deployed event topic: the console's web3.sha3
+// is Keccak-256, while event topics are Keccak-512.
+type contractParameters struct {
+	deploymentParameters
+	DeployedTopic string `json:"deployedTopic"`
+}
+
+// eventParameters carry the indexed dynamic topics as Keccak-512 hashes, which
+// the console cannot compute.
 type eventParameters struct {
 	deploymentParameters
 	StoreData    string `json:"storeData"`
 	StoreValue   string `json:"storeValue"`
 	StoreLabel   string `json:"storeLabel"`
 	StorePayload string `json:"storePayload"`
+	LabelTopic   string `json:"labelTopic"`
+	PayloadTopic string `json:"payloadTopic"`
 }
 
 type constructorArguments struct {
@@ -119,11 +131,14 @@ func prepareContractParameters(
 	node *live.Node,
 	abiJSON, bytecode []byte,
 ) ([]byte, error) {
-	deployment, _, err := prepareConsoleProbeDeployment(ctx, node, abiJSON, bytecode)
+	deployment, contractABI, err := prepareConsoleProbeDeployment(ctx, node, abiJSON, bytecode)
 	if err != nil {
 		return nil, err
 	}
-	return json.Marshal(deployment)
+	return json.Marshal(contractParameters{
+		deploymentParameters: deployment,
+		DeployedTopic:        common.Hash512ToLogTopic(contractABI.Events["Deployed"].ID).Hex(),
+	})
 }
 
 func prepareEventParameters(
@@ -147,6 +162,8 @@ func prepareEventParameters(
 		StoreValue:           storeValue.String(),
 		StoreLabel:           storeLabel,
 		StorePayload:         hexutil.Encode(storePayload),
+		LabelTopic:           crypto.Keccak512Hash([]byte(storeLabel)).Hex(),
+		PayloadTopic:         crypto.Keccak512Hash(storePayload).Hex(),
 	}
 	return json.Marshal(parameters)
 }

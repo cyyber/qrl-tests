@@ -8,7 +8,7 @@ go test -tags=e2e -run '^$' ./e2e/suites/execution/abi
 
 Regenerate the bindings after changing the fixture contract at
 [`contracts/EventEmitter.hyp`](contracts/EventEmitter.hyp) —
-`hypc --version` must report `commit.2b9a0f1d`:
+`hypc --version` must report `commit.52ac0409`:
 
 ```bash
 go generate ./e2e/suites/execution/abi/contracts
@@ -39,7 +39,7 @@ Covered:
 - Library linking: an external library deployed and linked by the generated
   bindings, with its delegatecalled function exercised live.
 - Errors: complex and zero-argument custom errors, `Error(string)`,
-  `Panic(uint256)`, RPC revert data, and failed transaction receipts.
+  `Panic(uint512)`, RPC revert data, and failed transaction receipts.
 - Events and filters: scalar and composite events, supported indexed topics,
   indexed struct hashing, anonymous emission, overloaded events, and positive,
   negative, wildcard, and OR filters.

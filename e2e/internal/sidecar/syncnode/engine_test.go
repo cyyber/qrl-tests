@@ -61,7 +61,7 @@ func testBlock() *types.Block {
 		GasUsed:     21_000,
 		Time:        1_700_000_000,
 		Extra:       []byte("extra"),
-		Random:      common.Hash{5},
+		Random:      common.Hash512{5},
 		BaseFee:     big.NewInt(1_000_000_000),
 	}
 	transfer := types.NewTx(&types.DynamicFeeTx{

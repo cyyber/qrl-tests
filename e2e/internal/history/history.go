@@ -36,7 +36,7 @@ type History struct {
 	Contract   common.Address
 	Slots      []common.StorageKey
 	// Transactions are in nonce order; all were included and succeeded.
-	Transactions []common.Hash
+	Transactions []common.Hash512
 }
 
 // Write sends the plan from wallet: the transfers, the Filler contract and its

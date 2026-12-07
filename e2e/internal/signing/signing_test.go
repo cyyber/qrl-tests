@@ -24,11 +24,11 @@ func TestDepositRootsMatchQrysm(t *testing.T) {
 	}
 	messageRoot, err := message.HashTreeRoot()
 	require.NoError(t, err)
-	require.Equal(t, "d957a6404c9eca4e40f8de7005a25ad4b28467375aa328d889daff3d62909adf", hex.EncodeToString(messageRoot[:]))
+	require.Equal(t, "a4b8eccfe461dbc9bcda3524e9bf096aa7b4e245f7eb76cdddcc21a167bd6990", hex.EncodeToString(messageRoot[:]))
 
 	dataRoot, err := DepositData{DepositMessage: message, Signature: signature}.HashTreeRoot()
 	require.NoError(t, err)
-	require.Equal(t, "aebc87a70fe917788ede6ee25d3e3e453a42b856b46e54ccc73b67d9d95b3835", hex.EncodeToString(dataRoot[:]))
+	require.Equal(t, "91e072b0c1af4f7bdd79634895eadf82ade8ef1e77e7b79d66dd448d0f340123", hex.EncodeToString(dataRoot[:]))
 }
 
 func TestDepositRootsRejectWrongLengths(t *testing.T) {
@@ -71,5 +71,5 @@ func TestVerifyChecksMLDSASignatures(t *testing.T) {
 func TestRandaoCommitmentMatchesQrysm(t *testing.T) {
 	seed := testSeed()
 	commitment := RandaoCommitment(seed[:])
-	require.Equal(t, "3a4c6ce43d45814c5f37ef3d08b4888af27ffbfb8f2870d0229d3fabe941c6b9", hex.EncodeToString(commitment[:]))
+	require.Equal(t, "17cf549cff2f5b83c8c68e8a07c3e09783c3a7bbcd9f3098499ac5df90dec9e376c1d2d29e242c0b3f126045f9b15451334ae7df732fc18b34e73dc610e5cb60", hex.EncodeToString(commitment[:]))
 }

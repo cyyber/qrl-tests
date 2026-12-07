@@ -45,8 +45,9 @@ check("deployment transaction is accepted and mined", function () {
     }
 });
 
+// A 32-byte hash, which topic filters must reject.
 var signatureHash = web3.sha3(eventSignature);
-var expectedTopic = signatureHash + zeros(64);
+var expectedTopic = PARAMS.deployedTopic;
 var nonMatchingTopic = patternedHexData(64, 0, 0xab);
 var contract = qrl.contract(PARAMS.abi).at(receipt.contractAddress);
 

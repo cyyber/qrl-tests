@@ -121,7 +121,7 @@ func (fixture *liveFixture) assertFunctionValues(ctx context.Context) {
 	gomega.Expect(err).NotTo(gomega.HaveOccurred(), "generated ExerciseFunction transaction")
 	receipt := fixture.waitSuccessfulTransaction(ctx, functionTx)
 	gomega.Expect(receipt.Logs).To(gomega.HaveLen(1))
-	callbackHash := crypto.Keccak256Hash(callback[:])
+	callbackHash := crypto.Keccak512Hash(callback[:])
 	fixture.assertEvent(
 		ctx,
 		eventExpectation{
@@ -129,8 +129,8 @@ func (fixture *liveFixture) assertFunctionValues(ctx context.Context) {
 			log:  *receipt.Logs[0],
 			data: []any{callback, functionResult},
 			exactTopics: []common.LogTopic{
-				common.HashToLogTopic(fixture.contractABI.Events["FunctionObserved"].ID),
-				common.HashToLogTopic(callbackHash),
+				common.Hash512ToLogTopic(fixture.contractABI.Events["FunctionObserved"].ID),
+				common.Hash512ToLogTopic(callbackHash),
 			},
 			want: map[string]any{
 				"indexedCallback": callbackHash,

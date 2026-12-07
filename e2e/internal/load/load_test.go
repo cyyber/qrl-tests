@@ -165,11 +165,11 @@ func (node *fakeNode) GetBlockByNumber(number rpc.BlockNumber, _ bool) map[strin
 		"gasUsed":          hexutil.Uint64(transfers * params.TxGas),
 		"timestamp":        hexutil.Uint64(number),
 		"extraData":        hexutil.Bytes{},
-		"prevRandao":       common.Hash{},
+		"prevRandao":       common.Hash512{},
 		"baseFeePerGas":    (*hexutil.Big)(fakeBaseFee),
 		"withdrawalsRoot":  types.EmptyWithdrawalsHash,
 		"size":             hexutil.Uint64(fakeTransferBytes * transfers),
-		"transactions":     make([]common.Hash, transfers),
+		"transactions":     make([]common.Hash512, transfers),
 		"withdrawals":      []any{},
 	}
 }
@@ -183,21 +183,21 @@ func (node *fakeNode) GetTransactionCount(_ common.Address, block rpc.BlockNumbe
 	return hexutil.Uint64(node.mined)
 }
 
-func (node *fakeNode) SendRawTransaction(raw hexutil.Bytes) (common.Hash, error) {
+func (node *fakeNode) SendRawTransaction(raw hexutil.Bytes) (common.Hash512, error) {
 	node.mutex.Lock()
 	defer node.mutex.Unlock()
 
 	tx := new(types.Transaction)
 	if err := tx.UnmarshalBinary(raw); err != nil {
-		return common.Hash{}, err
+		return common.Hash512{}, err
 	}
 	// The pool only takes the next nonce: Fill sends in nonce order.
 	if want := node.mined + node.pooled; tx.Nonce() != want {
-		return common.Hash{}, fmt.Errorf("transfer has nonce %d, want %d", tx.Nonce(), want)
+		return common.Hash512{}, fmt.Errorf("transfer has nonce %d, want %d", tx.Nonce(), want)
 	}
 	if node.rejectTransfer != nil {
 		if err := node.rejectTransfer(tx); err != nil {
-			return common.Hash{}, err
+			return common.Hash512{}, err
 		}
 	}
 	node.pooled++

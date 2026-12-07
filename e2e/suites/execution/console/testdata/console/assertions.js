@@ -10,12 +10,6 @@ function requireDecimalString(name, value) {
     }
 }
 
-function requireHash(name, value) {
-    if (typeof value !== "string" || !/^0x[0-9a-f]{64}$/i.test(value)) {
-        throw new Error(name + " is not a 32-byte hash: " + value);
-    }
-}
-
 function requireHash512(name, value) {
     if (typeof value !== "string" || !/^0x[0-9a-f]{128}$/i.test(value)) {
         throw new Error(name + " is not a 64-byte hash: " + value);

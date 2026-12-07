@@ -105,9 +105,9 @@ contract EventEmitter {
     event Pinged(uint16 indexed marker, uint512 value) anonymous;
     event Transformed(uint16 value);
     event Transformed(string value);
-    event Paid(address indexed sender, uint16 indexed marker, uint256 amount);
-    event Received(uint256 amount);
-    event FallbackCalled(bytes payload, uint256 amount);
+    event Paid(address indexed sender, uint16 indexed marker, uint512 amount);
+    event Received(uint512 amount);
+    event FallbackCalled(bytes payload, uint512 amount);
 
     constructor(
         uint512 initial,
