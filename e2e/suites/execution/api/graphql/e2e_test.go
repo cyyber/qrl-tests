@@ -28,9 +28,11 @@ type liveFixture struct {
 // object is a JSON object.
 type object = map[string]any
 
-func (fixture *liveFixture) query(ctx context.Context, format string, args ...any) object {
+// query runs a GraphQL query, formatted from format and args, against url
+// and returns its data.
+func query(ctx context.Context, url, format string, args ...any) object {
 	ginkgo.GinkgoHelper()
-	return testsuite.MustSucceed(graphql.Query(ctx, fixture.url, fmt.Sprintf(format, args...)))
+	return testsuite.MustSucceed(graphql.Query(ctx, url, fmt.Sprintf(format, args...)))
 }
 
 func TestE2E(t *testing.T) {

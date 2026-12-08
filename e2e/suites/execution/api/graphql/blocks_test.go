@@ -28,7 +28,7 @@ var requiredBlockFields = []string{
 
 func (fixture *liveFixture) expectLatestBlock(ctx ginkgo.SpecContext) {
 	latest := testsuite.MustSucceed(fixture.node.Execution.BlockNumber(ctx))
-	block := fixture.query(ctx, `{ block { number } }`)["block"].(object)
+	block := query(ctx, fixture.url, `{ block { number } }`)["block"].(object)
 	gomega.Expect(hexutil.DecodeUint64(block["number"].(string))).To(gomega.BeNumerically(">=", latest))
 }
 
@@ -44,13 +44,13 @@ func (fixture *liveFixture) expectBlockRange(ctx ginkgo.SpecContext) {
 	last := fixture.receipt.BlockNumber.Uint64()
 	var want []any
 	for number := last - 1; number <= last; number++ {
-		want = append(want, fixture.query(ctx, `{ block(number: %d) { number hash } }`, number)["block"])
+		want = append(want, query(ctx, fixture.url, `{ block(number: %d) { number hash } }`, number)["block"])
 	}
-	gomega.Expect(fixture.query(ctx, `{ blocks(from: %d, to: %d) { number hash } }`, last-1, last)["blocks"]).To(gomega.Equal(want))
+	gomega.Expect(query(ctx, fixture.url, `{ blocks(from: %d, to: %d) { number hash } }`, last-1, last)["blocks"]).To(gomega.Equal(want))
 
 	// Without an end, the range ends at the latest block.
 	latest := testsuite.MustSucceed(fixture.node.Execution.BlockNumber(ctx))
-	open := fixture.query(ctx, `{ blocks(from: %d) { number hash } }`, last-1)["blocks"].([]any)
+	open := query(ctx, fixture.url, `{ blocks(from: %d) { number hash } }`, last-1)["blocks"].([]any)
 	gomega.Expect(len(open)).To(gomega.BeNumerically(">=", latest-last+2))
 	gomega.Expect(open[:2]).To(gomega.Equal(want))
 }
@@ -60,7 +60,7 @@ func (fixture *liveFixture) expectBlockRange(ctx ginkgo.SpecContext) {
 // returns the block.
 func (fixture *liveFixture) expectBlock(ctx context.Context, number *big.Int) object {
 	ginkgo.GinkgoHelper()
-	block := fixture.query(ctx, `{ block(number: %d) { %s } }`, number, blockFields)["block"].(object)
+	block := query(ctx, fixture.url, `{ block(number: %d) { %s } }`, number, blockFields)["block"].(object)
 	gomega.Expect(block).To(gomega.HaveKeyWithValue("number", hexutil.EncodeBig(number)))
 	for _, field := range requiredBlockFields {
 		gomega.Expect(block).To(gomega.HaveKeyWithValue(field, gomega.Not(gomega.BeNil())), "field %q of block %d", field, number)
@@ -69,13 +69,13 @@ func (fixture *liveFixture) expectBlock(ctx context.Context, number *big.Int) ob
 	gomega.Expect(block).To(gomega.HaveKeyWithValue("transactionCount", hexutil.EncodeUint64(uint64(len(transactions)))))
 
 	hash := block["hash"].(string)
-	byHash := fixture.query(ctx, `{ block(hash: "%s") { %s } }`, hash, blockFields)["block"]
+	byHash := query(ctx, fixture.url, `{ block(hash: "%s") { %s } }`, hash, blockFields)["block"]
 	gomega.Expect(byHash).To(gomega.Equal(block), "block %d by hash", number)
 
 	if number.Sign() == 0 {
 		gomega.Expect(block).To(gomega.HaveKeyWithValue("parent", gomega.BeNil()))
 	} else {
-		parent := fixture.query(ctx, `{ block(number: %d) { hash } }`, new(big.Int).Sub(number, common.Big1))["block"]
+		parent := query(ctx, fixture.url, `{ block(number: %d) { hash } }`, new(big.Int).Sub(number, common.Big1))["block"]
 		gomega.Expect(block).To(gomega.HaveKeyWithValue("parent", parent), "parent of block %d", number)
 	}
 	return block
