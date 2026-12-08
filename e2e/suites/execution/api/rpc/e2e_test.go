@@ -110,5 +110,10 @@ var _ = ginkgo.Describe(
 				fixture.expectFeeHistory(ctx, big.NewInt(int64(gorpc.PendingBlockNumber)))
 			}, specTimeout)
 		})
+
+		ginkgo.Describe("node", func() {
+			ginkgo.It("reports the chain and network IDs the beacon node follows", func(ctx ginkgo.SpecContext) { fixture.expectChainAndNetwork(ctx) }, specTimeout)
+			ginkgo.It("names its client and reports that it is not syncing", func(ctx ginkgo.SpecContext) { fixture.expectClientAndSync(ctx) }, specTimeout)
+		})
 	},
 )
