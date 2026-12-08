@@ -80,7 +80,7 @@ func (fixture *liveFixture) expectBlock(ctx context.Context, number uint64) test
 // JSON-RPC: the block, its raw header and encoding, and the next base fee.
 func (fixture *liveFixture) expectBlockMatchesRPC(ctx context.Context, number uint64, block testsuite.JSONObject) {
 	ginkgo.GinkgoHelper()
-	want := call[testsuite.JSONObject](ctx, fixture, "qrl_getBlockByNumber", hexutil.EncodeUint64(number), false)
+	want := testsuite.Call[testsuite.JSONObject](ctx, fixture.node, "qrl_getBlockByNumber", hexutil.EncodeUint64(number), false)
 	hash := want["hash"].(string)
 
 	want["parent"] = nil
@@ -95,8 +95,8 @@ func (fixture *liveFixture) expectBlockMatchesRPC(ctx context.Context, number ui
 	}
 	want["transactions"] = transactions
 	want["transactionCount"] = hexutil.EncodeUint64(uint64(len(hashes)))
-	want["rawHeader"] = call[string](ctx, fixture, "debug_getRawHeader", hash)
-	want["raw"] = call[string](ctx, fixture, "debug_getRawBlock", hash)
+	want["rawHeader"] = testsuite.Call[string](ctx, fixture.node, "debug_getRawHeader", hash)
+	want["raw"] = testsuite.Call[string](ctx, fixture.node, "debug_getRawBlock", hash)
 	fees := testsuite.MustSucceed(fixture.node.Execution.FeeHistory(ctx, 1, new(big.Int).SetUint64(number), nil))
 	want["nextBaseFeePerGas"] = hexutil.EncodeBig(fees.BaseFee[1])
 	delete(want, "parentHash")

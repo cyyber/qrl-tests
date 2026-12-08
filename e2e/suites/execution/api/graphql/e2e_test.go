@@ -29,14 +29,6 @@ func query(ctx context.Context, endpoint, format string, args ...any) testsuite.
 	return testsuite.MustSucceed(graphql.Query(ctx, endpoint, fmt.Sprintf(format, args...)))
 }
 
-// call returns the result of a JSON-RPC method.
-func call[T any](ctx context.Context, fixture *liveFixture, method string, args ...any) T {
-	ginkgo.GinkgoHelper()
-	var result T
-	gomega.Expect(fixture.node.Execution.Client().CallContext(ctx, &result, method, args...)).To(gomega.Succeed(), "%s%v", method, args)
-	return result
-}
-
 // account is the GraphQL account of a JSON-RPC address, which may be null.
 func account(address any) any {
 	if address == nil {
