@@ -19,13 +19,6 @@ const blockFields = `number hash parent { hash } miner { address } stateRoot tra
 	withdrawalsRoot withdrawals { index validatorIndex: validator address amount }
 	transactionCount transactions { hash } rawHeader raw`
 
-// Fields every block has; parent is null for the genesis block.
-var requiredBlockFields = []string{
-	"number", "hash", "miner", "stateRoot", "transactionsRoot", "receiptsRoot", "logsBloom",
-	"extraData", "gasLimit", "gasUsed", "timestamp", "prevRandao", "baseFeePerGas", "nextBaseFeePerGas",
-	"withdrawalsRoot", "withdrawals", "transactionCount", "transactions", "rawHeader", "raw",
-}
-
 func (fixture *liveFixture) expectLatestBlock(ctx ginkgo.SpecContext) {
 	latest := testsuite.MustSucceed(fixture.node.Execution.BlockNumber(ctx))
 	block := query(ctx, fixture.url, `{ block { number } }`)["block"].(jsonObject)
@@ -38,6 +31,8 @@ func (fixture *liveFixture) expectBlocksByNumberAndHash(ctx ginkgo.SpecContext) 
 	// withdrawal fields.
 	block := fixture.expectBlock(ctx, fixture.receipt.BlockNumber)
 	gomega.Expect(block["withdrawals"]).NotTo(gomega.BeEmpty(), "block %d has no withdrawals", fixture.receipt.BlockNumber)
+	gomega.Expect(block["hash"]).To(gomega.Equal(fixture.receipt.BlockHash.Hex()))
+	gomega.Expect(block["transactions"]).To(gomega.ContainElement(jsonObject{"hash": fixture.receipt.TxHash.Hex()}))
 }
 
 func (fixture *liveFixture) expectBlockRange(ctx ginkgo.SpecContext) {
@@ -62,8 +57,11 @@ func (fixture *liveFixture) expectBlock(ctx context.Context, number *big.Int) js
 	ginkgo.GinkgoHelper()
 	block := query(ctx, fixture.url, `{ block(number: %d) { %s } }`, number, blockFields)["block"].(jsonObject)
 	gomega.Expect(block).To(gomega.HaveKeyWithValue("number", hexutil.EncodeBig(number)))
-	for _, field := range requiredBlockFields {
-		gomega.Expect(block).To(gomega.HaveKeyWithValue(field, gomega.Not(gomega.BeNil())), "field %q of block %d", field, number)
+	// Parent is null for the genesis block.
+	for field, value := range block {
+		if field != "parent" {
+			gomega.Expect(value).NotTo(gomega.BeNil(), "field %q of block %d", field, number)
+		}
 	}
 	transactions := block["transactions"].([]any)
 	gomega.Expect(block).To(gomega.HaveKeyWithValue("transactionCount", hexutil.EncodeUint64(uint64(len(transactions)))))
