@@ -57,8 +57,6 @@ func (fixture *liveFixture) expectBlockRange(ctx ginkgo.SpecContext) {
 	gomega.Expect(end).To(gomega.Equal(hexutil.EncodeUint64(last - 2 + uint64(len(open)))))
 }
 
-// expectBlock checks that a block resolves to the same fields by number and
-// by hash, that it has every field, and that it links to its parent.
 func (fixture *liveFixture) expectBlock(ctx context.Context, number uint64) jsonObject {
 	ginkgo.GinkgoHelper()
 	block, _ := query(ctx, fixture.url, `{ block(number: %d) { %s } }`, number, blockFields)["block"].(jsonObject)
