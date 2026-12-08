@@ -3,9 +3,12 @@
 package graphql
 
 import (
+	"context"
+	"fmt"
 	"testing"
 	"time"
 
+	"github.com/cyyber/qrl-tests/e2e/internal/graphql"
 	"github.com/cyyber/qrl-tests/e2e/internal/live"
 	"github.com/cyyber/qrl-tests/e2e/internal/testsuite"
 	ginkgo "github.com/onsi/ginkgo/v2"
@@ -20,6 +23,14 @@ type liveFixture struct {
 	url  string
 
 	receipt *types.Receipt
+}
+
+// object is a JSON object.
+type object = map[string]any
+
+func (fixture *liveFixture) query(ctx context.Context, format string, args ...any) object {
+	ginkgo.GinkgoHelper()
+	return testsuite.MustSucceed(graphql.Query(ctx, fixture.url, fmt.Sprintf(format, args...)))
 }
 
 func TestE2E(t *testing.T) {
