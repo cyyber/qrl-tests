@@ -25,14 +25,11 @@ type liveFixture struct {
 	receipt *types.Receipt
 }
 
-// object is a JSON object.
-type object = map[string]any
+type jsonObject = map[string]any
 
-// query runs a GraphQL query, formatted from format and args, against url
-// and returns its data.
-func query(ctx context.Context, url, format string, args ...any) object {
+func query(ctx context.Context, endpoint, format string, args ...any) jsonObject {
 	ginkgo.GinkgoHelper()
-	return testsuite.MustSucceed(graphql.Query(ctx, url, fmt.Sprintf(format, args...)))
+	return testsuite.MustSucceed(graphql.Query(ctx, endpoint, fmt.Sprintf(format, args...)))
 }
 
 func TestE2E(t *testing.T) {

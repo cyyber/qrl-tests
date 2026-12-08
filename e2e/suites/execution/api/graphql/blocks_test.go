@@ -28,7 +28,7 @@ var requiredBlockFields = []string{
 
 func (fixture *liveFixture) expectLatestBlock(ctx ginkgo.SpecContext) {
 	latest := testsuite.MustSucceed(fixture.node.Execution.BlockNumber(ctx))
-	block := query(ctx, fixture.url, `{ block { number } }`)["block"].(object)
+	block := query(ctx, fixture.url, `{ block { number } }`)["block"].(jsonObject)
 	gomega.Expect(hexutil.DecodeUint64(block["number"].(string))).To(gomega.BeNumerically(">=", latest))
 }
 
@@ -58,9 +58,9 @@ func (fixture *liveFixture) expectBlockRange(ctx ginkgo.SpecContext) {
 // expectBlock checks that a block resolves to the same fields by number and
 // by hash, that it has every field, and that it links to its parent. It
 // returns the block.
-func (fixture *liveFixture) expectBlock(ctx context.Context, number *big.Int) object {
+func (fixture *liveFixture) expectBlock(ctx context.Context, number *big.Int) jsonObject {
 	ginkgo.GinkgoHelper()
-	block := query(ctx, fixture.url, `{ block(number: %d) { %s } }`, number, blockFields)["block"].(object)
+	block := query(ctx, fixture.url, `{ block(number: %d) { %s } }`, number, blockFields)["block"].(jsonObject)
 	gomega.Expect(block).To(gomega.HaveKeyWithValue("number", hexutil.EncodeBig(number)))
 	for _, field := range requiredBlockFields {
 		gomega.Expect(block).To(gomega.HaveKeyWithValue(field, gomega.Not(gomega.BeNil())), "field %q of block %d", field, number)
