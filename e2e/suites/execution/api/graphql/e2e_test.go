@@ -47,7 +47,6 @@ var _ = ginkgo.Describe(
 		ginkgo.Describe("blocks", func() {
 			ginkgo.It("resolves the latest block", func(ctx ginkgo.SpecContext) { fixture.expectLatestBlock(ctx) }, specTimeout)
 			ginkgo.It("resolves a block by number and hash", func(ctx ginkgo.SpecContext) { fixture.expectBlocksByNumberAndHash(ctx) }, specTimeout)
-			ginkgo.It("resolves a block with withdrawals", func(ctx ginkgo.SpecContext) { fixture.expectBlockWithWithdrawals(ctx) }, ginkgo.SpecTimeout(5*time.Minute))
 			ginkgo.It("resolves a range of blocks", func(ctx ginkgo.SpecContext) { fixture.expectBlockRange(ctx) }, specTimeout)
 		})
 	},

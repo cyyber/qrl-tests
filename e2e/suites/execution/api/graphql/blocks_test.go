@@ -5,12 +5,10 @@ package graphql
 import (
 	"context"
 	"math/big"
-	"time"
 
 	"github.com/cyyber/qrl-tests/e2e/internal/testsuite"
 	ginkgo "github.com/onsi/ginkgo/v2"
 	gomega "github.com/onsi/gomega"
-	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/common/hexutil"
 )
 
@@ -27,27 +25,12 @@ func (fixture *liveFixture) expectLatestBlock(ctx ginkgo.SpecContext) {
 }
 
 func (fixture *liveFixture) expectBlocksByNumberAndHash(ctx ginkgo.SpecContext) {
+	// Every post-genesis block carries withdrawals, so this one covers the withdrawal fields.
+	block := testsuite.MustSucceed(fixture.node.Execution.BlockByNumber(ctx, fixture.receipt.BlockNumber))
+	gomega.Expect(block.Withdrawals()).NotTo(gomega.BeEmpty(), "block %d has no withdrawals", block.Number())
 	for _, number := range []*big.Int{new(big.Int), fixture.receipt.BlockNumber} {
 		fixture.expectBlock(ctx, number)
 	}
-}
-
-func (fixture *liveFixture) expectBlockWithWithdrawals(ctx ginkgo.SpecContext) {
-	var number *big.Int
-	next := big.NewInt(1)
-	gomega.Eventually(func(g gomega.Gomega) {
-		head, err := fixture.node.Execution.BlockNumber(ctx)
-		g.Expect(err).NotTo(gomega.HaveOccurred())
-		for ; number == nil && next.Uint64() <= head; next.Add(next, common.Big1) {
-			block, err := fixture.node.Execution.BlockByNumber(ctx, next)
-			g.Expect(err).NotTo(gomega.HaveOccurred())
-			if len(block.Withdrawals()) > 0 {
-				number = block.Number()
-			}
-		}
-		g.Expect(number).NotTo(gomega.BeNil())
-	}).WithContext(ctx).WithTimeout(4*time.Minute).WithPolling(time.Second).Should(gomega.Succeed(), "no block has withdrawals")
-	fixture.expectBlock(ctx, number)
 }
 
 func (fixture *liveFixture) expectBlockRange(ctx ginkgo.SpecContext) {
