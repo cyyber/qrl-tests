@@ -151,7 +151,7 @@ func (fixture *liveFixture) assertStoredEventAndFilters(ctx context.Context) {
 		log:  *receipt.Logs[0],
 		data: []any{inputs.tag, inputs.payload, inputs.note, true},
 		exactTopics: []common.LogTopic{
-			common.HashToLogTopic(fixture.contractABI.Events["Stored"].ID),
+			common.Hash512ToLogTopic(fixture.contractABI.Events["Stored"].ID),
 			common.BytesToLeftAlignedLogTopic(sender[:]),
 			u512Topic(inputs.amount),
 			u512Topic(inputs.delta),
@@ -183,16 +183,16 @@ func (fixture *liveFixture) assertDynamicEventAndFilters(ctx context.Context) {
 	// Goal: dynamic indexed values use their Keccak-256 hashes as topics, and
 	// generated parsing plus filtering reproduce those hashes and event data.
 	ginkgo.By("hashing and filtering indexed dynamic event values")
-	payloadHash := crypto.Keccak256Hash(inputs.payload)
-	noteHash := crypto.Keccak256Hash([]byte(inputs.note))
+	payloadHash := crypto.Keccak512Hash(inputs.payload)
+	noteHash := crypto.Keccak512Hash([]byte(inputs.note))
 	fixture.assertEvent(ctx, eventExpectation{
 		name: "Dynamic",
 		log:  *receipt.Logs[1],
 		data: []any{inputs.amount},
 		exactTopics: []common.LogTopic{
-			common.HashToLogTopic(fixture.contractABI.Events["Dynamic"].ID),
-			common.HashToLogTopic(payloadHash),
-			common.HashToLogTopic(noteHash),
+			common.Hash512ToLogTopic(fixture.contractABI.Events["Dynamic"].ID),
+			common.Hash512ToLogTopic(payloadHash),
+			common.Hash512ToLogTopic(noteHash),
 		},
 		want: map[string]any{
 			"payload": payloadHash,
@@ -257,7 +257,7 @@ func (fixture *liveFixture) assertCompositeEvent(ctx context.Context) {
 		log:  *compositeReceipt.Logs[0],
 		data: []any{record, fixedNumbers, fixedStrings, mixed},
 		exactTopics: []common.LogTopic{
-			common.HashToLogTopic(fixture.contractABI.Events["Composite"].ID),
+			common.Hash512ToLogTopic(fixture.contractABI.Events["Composite"].ID),
 		},
 		want: map[string]any{
 			// UnpackLogIntoMap decodes tuples as anonymous structs, never the
@@ -308,8 +308,8 @@ func (fixture *liveFixture) assertRecordSeenEvent(ctx context.Context) {
 	gomega.Expect(err).NotTo(gomega.HaveOccurred(), "pack RecordSeen record")
 	log := receipt.Logs[0]
 	gomega.Expect(log.Topics).To(gomega.Equal([]common.LogTopic{
-		common.HashToLogTopic(definition.ID),
-		common.HashToLogTopic(crypto.Keccak256Hash(encoded)),
+		common.Hash512ToLogTopic(definition.ID),
+		common.Hash512ToLogTopic(crypto.Keccak512Hash(encoded)),
 	}))
 	gomega.Expect(log.Data).To(gomega.BeEmpty(), "every RecordSeen value is indexed")
 }
@@ -364,7 +364,7 @@ func (fixture *liveFixture) assertIndexedScalarEvent(ctx context.Context) {
 		name: "IndexedScalars",
 		log:  *indexedReceipt.Logs[0],
 		exactTopics: []common.LogTopic{
-			common.HashToLogTopic(fixture.contractABI.Events["IndexedScalars"].ID),
+			common.Hash512ToLogTopic(fixture.contractABI.Events["IndexedScalars"].ID),
 			{},
 			common.BytesToLeftAlignedLogTopic(code[:]),
 			u512Topic(big.NewInt(int64(delta))),
@@ -395,10 +395,10 @@ func (fixture *liveFixture) assertOverloadedEvents(ctx context.Context) {
 	// Goal: overloaded event lookup and generated parsers retain the correct
 	// canonical signature and decode each overload independently.
 	//
-	// Overload suffixes follow ABI array order, and hypc orders the two kinds
-	// differently — events keep declaration order, functions are sorted by
-	// signature — so the string overload is Transformed0 as an event but
-	// EmitTransformed as a method.
+	// Overload suffixes follow ABI array order. hypc keeps events in
+	// declaration order and sorts functions by selector; with Keccak-512
+	// selectors both put the uint16 overload first, so the string overload is
+	// Transformed0 as an event and EmitTransformed0 as a method.
 	ginkgo.By("resolving and decoding overloaded events")
 	auth := fixture.transactOpts(ctx)
 	gomega.Expect(fixture.contractABI.Events["Transformed"].Sig).To(
@@ -407,7 +407,7 @@ func (fixture *liveFixture) assertOverloadedEvents(ctx context.Context) {
 	gomega.Expect(fixture.contractABI.Events["Transformed0"].Sig).To(
 		gomega.Equal("Transformed(string)"),
 	)
-	stringTx := mustSucceed(fixture.binding.EmitTransformed(auth, inputs.note))
+	stringTx := mustSucceed(fixture.binding.EmitTransformed0(auth, inputs.note))
 	stringReceipt := fixture.waitSuccessfulTransaction(ctx, stringTx)
 	gomega.Expect(stringReceipt.Logs).To(gomega.HaveLen(1))
 	fixture.assertEvent(ctx, eventExpectation{
@@ -415,7 +415,7 @@ func (fixture *liveFixture) assertOverloadedEvents(ctx context.Context) {
 		log:  *stringReceipt.Logs[0],
 		data: []any{inputs.note},
 		exactTopics: []common.LogTopic{
-			common.HashToLogTopic(fixture.contractABI.Events["Transformed0"].ID),
+			common.Hash512ToLogTopic(fixture.contractABI.Events["Transformed0"].ID),
 		},
 		want: map[string]any{"value": inputs.note},
 	})
@@ -423,7 +423,7 @@ func (fixture *liveFixture) assertOverloadedEvents(ctx context.Context) {
 	gomega.Expect(stringEvent.Value).To(gomega.Equal(inputs.note))
 
 	const transformedInteger = uint16(0x1234)
-	integerTx := mustSucceed(fixture.binding.EmitTransformed0(auth, transformedInteger))
+	integerTx := mustSucceed(fixture.binding.EmitTransformed(auth, transformedInteger))
 	integerReceipt := fixture.waitSuccessfulTransaction(ctx, integerTx)
 	gomega.Expect(integerReceipt.Logs).To(gomega.HaveLen(1))
 	fixture.assertEvent(ctx, eventExpectation{
@@ -431,7 +431,7 @@ func (fixture *liveFixture) assertOverloadedEvents(ctx context.Context) {
 		log:  *integerReceipt.Logs[0],
 		data: []any{transformedInteger},
 		exactTopics: []common.LogTopic{
-			common.HashToLogTopic(fixture.contractABI.Events["Transformed"].ID),
+			common.Hash512ToLogTopic(fixture.contractABI.Events["Transformed"].ID),
 		},
 		want: map[string]any{"value": transformedInteger},
 	})

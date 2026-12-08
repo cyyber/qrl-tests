@@ -27,7 +27,7 @@ func TestRandaoCommitmentMatchesValidatorClient(t *testing.T) {
 	key, err := DeterministicKey(0x91)
 	require.NoError(t, err)
 	require.Equal(t,
-		"3a4c6ce43d45814c5f37ef3d08b4888af27ffbfb8f2870d0229d3fabe941c6b9",
+		"17cf549cff2f5b83c8c68e8a07c3e09783c3a7bbcd9f3098499ac5df90dec9e376c1d2d29e242c0b3f126045f9b15451334ae7df732fc18b34e73dc610e5cb60",
 		hex.EncodeToString(key.RandaoCommitment()),
 	)
 }

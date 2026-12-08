@@ -123,8 +123,8 @@ func (fixture *liveFixture) assertWebSocketWatcher(ctx context.Context) {
 		true,
 	))
 	dynamicReceipt := fixture.waitSuccessfulTransaction(ctx, matchingDynamicTx)
-	payloadHash := crypto.Keccak256Hash(fixture.inputs.payload)
-	noteHash := crypto.Keccak256Hash([]byte(fixture.inputs.note))
+	payloadHash := crypto.Keccak512Hash(fixture.inputs.payload)
+	noteHash := crypto.Keccak512Hash([]byte(fixture.inputs.note))
 
 	awaitEvent(ctx, "generated Dynamic", dynamicEvents, dynamicSubscription, func(received *contracts.EventEmitterDynamic) {
 		gomega.Expect(received.Raw.TxHash).To(gomega.Equal(dynamicReceipt.TxHash))

@@ -125,7 +125,7 @@ func TestDepositEvent(t *testing.T) {
 		require.NoError(t, err)
 		return &types.Log{
 			Address: logAddress,
-			Topics:  []common.LogTopic{common.HashToLogTopic(parsed.Events["DepositEvent"].ID)},
+			Topics:  []common.LogTopic{common.Hash512ToLogTopic(parsed.Events["DepositEvent"].ID)},
 			Data:    encoded,
 		}
 	}
