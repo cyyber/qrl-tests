@@ -53,8 +53,8 @@ func (fixture *liveFixture) expectBlockRange(ctx ginkgo.SpecContext) {
 	open := query(ctx, fixture.url, `{ blocks(from: %d) { number hash } }`, last-1)["blocks"].([]any)
 	gomega.Expect(len(open)).To(gomega.BeNumerically(">=", latest-last+2))
 	gomega.Expect(open[:2]).To(gomega.Equal(want))
-	end := open[len(open)-1].(jsonObject)["number"].(string)
-	gomega.Expect(hexutil.DecodeUint64(end)).To(gomega.BeNumerically(">=", latest))
+	end := open[len(open)-1].(jsonObject)["number"]
+	gomega.Expect(end).To(gomega.Equal(hexutil.EncodeUint64(last - 2 + uint64(len(open)))))
 }
 
 // expectBlock checks that a block resolves to the same fields by number and
