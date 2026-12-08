@@ -25,9 +25,7 @@ type liveFixture struct {
 	receipt *types.Receipt
 }
 
-type jsonObject = map[string]any
-
-func query(ctx context.Context, endpoint, format string, args ...any) jsonObject {
+func query(ctx context.Context, endpoint, format string, args ...any) testsuite.JSONObject {
 	ginkgo.GinkgoHelper()
 	return testsuite.MustSucceed(graphql.Query(ctx, endpoint, fmt.Sprintf(format, args...)))
 }

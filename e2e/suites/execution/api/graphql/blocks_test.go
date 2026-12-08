@@ -18,10 +18,10 @@ const blockFields = `number hash parent { hash } miner { address } stateRoot tra
 
 func (fixture *liveFixture) expectLatestBlock(ctx ginkgo.SpecContext) {
 	latest := testsuite.MustSucceed(fixture.node.Execution.BlockNumber(ctx))
-	block := query(ctx, fixture.url, `{ block { number hash } }`)["block"].(jsonObject)
+	block := query(ctx, fixture.url, `{ block { number hash } }`)["block"].(testsuite.JSONObject)
 	number := testsuite.MustSucceed(hexutil.DecodeUint64(block["number"].(string)))
 	gomega.Expect(number).To(gomega.BeNumerically(">=", latest))
-	gomega.Expect(query(ctx, fixture.url, `{ block(number: %d) { hash } }`, number)["block"]).To(gomega.Equal(jsonObject{"hash": block["hash"]}))
+	gomega.Expect(query(ctx, fixture.url, `{ block(number: %d) { hash } }`, number)["block"]).To(gomega.Equal(testsuite.JSONObject{"hash": block["hash"]}))
 }
 
 func (fixture *liveFixture) expectMissingBlock(ctx ginkgo.SpecContext) {
@@ -37,7 +37,7 @@ func (fixture *liveFixture) expectBlocksByNumberAndHash(ctx ginkgo.SpecContext) 
 	block := fixture.expectBlock(ctx, number)
 	gomega.Expect(block["withdrawals"]).NotTo(gomega.BeEmpty(), "block %d has no withdrawals", number)
 	gomega.Expect(block["hash"]).To(gomega.Equal(fixture.receipt.BlockHash.Hex()))
-	gomega.Expect(block["transactions"]).To(gomega.ContainElement(jsonObject{"hash": fixture.receipt.TxHash.Hex()}))
+	gomega.Expect(block["transactions"]).To(gomega.ContainElement(testsuite.JSONObject{"hash": fixture.receipt.TxHash.Hex()}))
 }
 
 func (fixture *liveFixture) expectBlockRange(ctx ginkgo.SpecContext) {
@@ -53,13 +53,13 @@ func (fixture *liveFixture) expectBlockRange(ctx ginkgo.SpecContext) {
 	open := query(ctx, fixture.url, `{ blocks(from: %d) { number hash } }`, last-1)["blocks"].([]any)
 	gomega.Expect(len(open)).To(gomega.BeNumerically(">=", latest-last+2))
 	gomega.Expect(open[:2]).To(gomega.Equal(want))
-	end := open[len(open)-1].(jsonObject)["number"]
+	end := open[len(open)-1].(testsuite.JSONObject)["number"]
 	gomega.Expect(end).To(gomega.Equal(hexutil.EncodeUint64(last - 2 + uint64(len(open)))))
 }
 
-func (fixture *liveFixture) expectBlock(ctx context.Context, number uint64) jsonObject {
+func (fixture *liveFixture) expectBlock(ctx context.Context, number uint64) testsuite.JSONObject {
 	ginkgo.GinkgoHelper()
-	block, _ := query(ctx, fixture.url, `{ block(number: %d) { %s } }`, number, blockFields)["block"].(jsonObject)
+	block, _ := query(ctx, fixture.url, `{ block(number: %d) { %s } }`, number, blockFields)["block"].(testsuite.JSONObject)
 	gomega.Expect(block).NotTo(gomega.BeNil(), "block %d", number)
 	gomega.Expect(block).To(gomega.HaveKeyWithValue("number", hexutil.EncodeUint64(number)))
 	for field, value := range block {
@@ -75,7 +75,7 @@ func (fixture *liveFixture) expectBlock(ctx context.Context, number uint64) json
 	gomega.Expect(byHash).To(gomega.Equal(block), "block %d by hash", number)
 
 	if number == 0 {
-		gomega.Expect(block).To(gomega.HaveKeyWithValue("parent", gomega.BeNil()))
+		testsuite.ExpectNullFields(block, "parent")
 	} else {
 		parent := query(ctx, fixture.url, `{ block(number: %d) { hash } }`, number-1)["block"]
 		gomega.Expect(block).To(gomega.HaveKeyWithValue("parent", parent), "parent of block %d", number)
