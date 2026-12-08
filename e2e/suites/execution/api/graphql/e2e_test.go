@@ -19,9 +19,8 @@ import (
 const specTimeout = ginkgo.SpecTimeout(time.Minute)
 
 type liveFixture struct {
-	node *live.Node
-	url  string
-
+	node    *live.Node
+	url     string
 	receipt *types.Receipt
 }
 
