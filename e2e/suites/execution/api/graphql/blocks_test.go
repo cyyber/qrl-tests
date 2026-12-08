@@ -4,6 +4,7 @@ package graphql
 
 import (
 	"context"
+	"math/big"
 
 	"github.com/cyyber/qrl-tests/e2e/internal/testsuite"
 	ginkgo "github.com/onsi/ginkgo/v2"
@@ -11,6 +12,7 @@ import (
 	"github.com/theQRL/go-qrl/common/hexutil"
 )
 
+// Aliases name fields as JSON-RPC does.
 const blockFields = `number hash parent { hash } miner { address } stateRoot transactionsRoot receiptsRoot
 	logsBloom extraData gasLimit gasUsed timestamp prevRandao: random baseFeePerGas nextBaseFeePerGas
 	withdrawalsRoot withdrawals { index validatorIndex: validator address amount }
@@ -60,24 +62,45 @@ func (fixture *liveFixture) expectBlock(ctx context.Context, number uint64) test
 	ginkgo.GinkgoHelper()
 	block, _ := query(ctx, fixture.url, `{ block(number: %d) { %s } }`, number, blockFields)["block"].(testsuite.JSONObject)
 	gomega.Expect(block).NotTo(gomega.BeNil(), "block %d", number)
-	gomega.Expect(block).To(gomega.HaveKeyWithValue("number", hexutil.EncodeUint64(number)))
 	for field, value := range block {
 		if field != "parent" {
 			gomega.Expect(value).NotTo(gomega.BeNil(), "field %q of block %d", field, number)
 		}
 	}
-	transactions := block["transactions"].([]any)
-	gomega.Expect(block).To(gomega.HaveKeyWithValue("transactionCount", hexutil.EncodeUint64(uint64(len(transactions)))))
 
 	hash := block["hash"].(string)
 	byHash := query(ctx, fixture.url, `{ block(hash: "%s") { %s } }`, hash, blockFields)["block"]
 	gomega.Expect(byHash).To(gomega.Equal(block), "block %d by hash", number)
 
-	if number == 0 {
-		testsuite.ExpectNullFields(block, "parent")
-	} else {
-		parent := query(ctx, fixture.url, `{ block(number: %d) { hash } }`, number-1)["block"]
-		gomega.Expect(block).To(gomega.HaveKeyWithValue("parent", parent), "parent of block %d", number)
-	}
+	fixture.expectBlockMatchesRPC(ctx, number, block)
 	return block
+}
+
+// expectBlockMatchesRPC checks every field of a GraphQL block against
+// JSON-RPC: the block, its raw header and encoding, and the next base fee.
+func (fixture *liveFixture) expectBlockMatchesRPC(ctx context.Context, number uint64, block testsuite.JSONObject) {
+	ginkgo.GinkgoHelper()
+	want := call[testsuite.JSONObject](ctx, fixture, "qrl_getBlockByNumber", hexutil.EncodeUint64(number), false)
+	hash := want["hash"].(string)
+
+	want["parent"] = nil
+	if number > 0 {
+		want["parent"] = testsuite.JSONObject{"hash": want["parentHash"]}
+	}
+	want["miner"] = account(want["miner"])
+	hashes := want["transactions"].([]any)
+	transactions := make([]any, len(hashes))
+	for i, txHash := range hashes {
+		transactions[i] = testsuite.JSONObject{"hash": txHash}
+	}
+	want["transactions"] = transactions
+	want["transactionCount"] = hexutil.EncodeUint64(uint64(len(hashes)))
+	want["rawHeader"] = call[string](ctx, fixture, "debug_getRawHeader", hash)
+	want["raw"] = call[string](ctx, fixture, "debug_getRawBlock", hash)
+	fees := testsuite.MustSucceed(fixture.node.Execution.FeeHistory(ctx, 1, new(big.Int).SetUint64(number), nil))
+	want["nextBaseFeePerGas"] = hexutil.EncodeBig(fees.BaseFee[1])
+	delete(want, "parentHash")
+	delete(want, "size")
+
+	gomega.Expect(block).To(gomega.Equal(want), "block %d against JSON-RPC", number)
 }
