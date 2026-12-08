@@ -4,16 +4,13 @@ package graphql
 
 import (
 	"context"
-	"math/big"
 
 	"github.com/cyyber/qrl-tests/e2e/internal/testsuite"
 	ginkgo "github.com/onsi/ginkgo/v2"
 	gomega "github.com/onsi/gomega"
-	"github.com/theQRL/go-qrl/common"
 	"github.com/theQRL/go-qrl/common/hexutil"
 )
 
-// Aliases name fields as JSON-RPC does.
 const blockFields = `number hash parent { hash } miner { address } stateRoot transactionsRoot receiptsRoot
 	logsBloom extraData gasLimit gasUsed timestamp prevRandao: random baseFeePerGas nextBaseFeePerGas
 	withdrawalsRoot withdrawals { index validatorIndex: validator address amount }
@@ -21,16 +18,24 @@ const blockFields = `number hash parent { hash } miner { address } stateRoot tra
 
 func (fixture *liveFixture) expectLatestBlock(ctx ginkgo.SpecContext) {
 	latest := testsuite.MustSucceed(fixture.node.Execution.BlockNumber(ctx))
-	block := query(ctx, fixture.url, `{ block { number } }`)["block"].(jsonObject)
-	gomega.Expect(hexutil.DecodeUint64(block["number"].(string))).To(gomega.BeNumerically(">=", latest))
+	block := query(ctx, fixture.url, `{ block { number hash } }`)["block"].(jsonObject)
+	number := testsuite.MustSucceed(hexutil.DecodeUint64(block["number"].(string)))
+	gomega.Expect(number).To(gomega.BeNumerically(">=", latest))
+	gomega.Expect(query(ctx, fixture.url, `{ block(number: %d) { hash } }`, number)["block"]).To(gomega.Equal(jsonObject{"hash": block["hash"]}))
+}
+
+func (fixture *liveFixture) expectMissingBlock(ctx ginkgo.SpecContext) {
+	latest := testsuite.MustSucceed(fixture.node.Execution.BlockNumber(ctx))
+	gomega.Expect(query(ctx, fixture.url, `{ block(number: %d) { hash } }`, latest+1000)).To(gomega.HaveKeyWithValue("block", gomega.BeNil()))
 }
 
 func (fixture *liveFixture) expectBlocksByNumberAndHash(ctx ginkgo.SpecContext) {
-	fixture.expectBlock(ctx, new(big.Int))
+	fixture.expectBlock(ctx, 0)
 	// Every post-genesis block carries withdrawals, so this one covers the
 	// withdrawal fields.
-	block := fixture.expectBlock(ctx, fixture.receipt.BlockNumber)
-	gomega.Expect(block["withdrawals"]).NotTo(gomega.BeEmpty(), "block %d has no withdrawals", fixture.receipt.BlockNumber)
+	number := fixture.receipt.BlockNumber.Uint64()
+	block := fixture.expectBlock(ctx, number)
+	gomega.Expect(block["withdrawals"]).NotTo(gomega.BeEmpty(), "block %d has no withdrawals", number)
 	gomega.Expect(block["hash"]).To(gomega.Equal(fixture.receipt.BlockHash.Hex()))
 	gomega.Expect(block["transactions"]).To(gomega.ContainElement(jsonObject{"hash": fixture.receipt.TxHash.Hex()}))
 }
@@ -48,16 +53,17 @@ func (fixture *liveFixture) expectBlockRange(ctx ginkgo.SpecContext) {
 	open := query(ctx, fixture.url, `{ blocks(from: %d) { number hash } }`, last-1)["blocks"].([]any)
 	gomega.Expect(len(open)).To(gomega.BeNumerically(">=", latest-last+2))
 	gomega.Expect(open[:2]).To(gomega.Equal(want))
+	end := open[len(open)-1].(jsonObject)["number"].(string)
+	gomega.Expect(hexutil.DecodeUint64(end)).To(gomega.BeNumerically(">=", latest))
 }
 
 // expectBlock checks that a block resolves to the same fields by number and
-// by hash, that it has every field, and that it links to its parent. It
-// returns the block.
-func (fixture *liveFixture) expectBlock(ctx context.Context, number *big.Int) jsonObject {
+// by hash, that it has every field, and that it links to its parent.
+func (fixture *liveFixture) expectBlock(ctx context.Context, number uint64) jsonObject {
 	ginkgo.GinkgoHelper()
-	block := query(ctx, fixture.url, `{ block(number: %d) { %s } }`, number, blockFields)["block"].(jsonObject)
-	gomega.Expect(block).To(gomega.HaveKeyWithValue("number", hexutil.EncodeBig(number)))
-	// Parent is null for the genesis block.
+	block, _ := query(ctx, fixture.url, `{ block(number: %d) { %s } }`, number, blockFields)["block"].(jsonObject)
+	gomega.Expect(block).NotTo(gomega.BeNil(), "block %d", number)
+	gomega.Expect(block).To(gomega.HaveKeyWithValue("number", hexutil.EncodeUint64(number)))
 	for field, value := range block {
 		if field != "parent" {
 			gomega.Expect(value).NotTo(gomega.BeNil(), "field %q of block %d", field, number)
@@ -70,10 +76,10 @@ func (fixture *liveFixture) expectBlock(ctx context.Context, number *big.Int) js
 	byHash := query(ctx, fixture.url, `{ block(hash: "%s") { %s } }`, hash, blockFields)["block"]
 	gomega.Expect(byHash).To(gomega.Equal(block), "block %d by hash", number)
 
-	if number.Sign() == 0 {
+	if number == 0 {
 		gomega.Expect(block).To(gomega.HaveKeyWithValue("parent", gomega.BeNil()))
 	} else {
-		parent := query(ctx, fixture.url, `{ block(number: %d) { hash } }`, new(big.Int).Sub(number, common.Big1))["block"]
+		parent := query(ctx, fixture.url, `{ block(number: %d) { hash } }`, number-1)["block"]
 		gomega.Expect(block).To(gomega.HaveKeyWithValue("parent", parent), "parent of block %d", number)
 	}
 	return block
