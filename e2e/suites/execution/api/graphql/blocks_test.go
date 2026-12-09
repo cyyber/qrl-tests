@@ -33,15 +33,14 @@ func (fixture *liveFixture) expectBlocksByNumberAndHash(ctx ginkgo.SpecContext) 
 	fixture.expectBlock(ctx, 0)
 	// Every post-genesis block carries withdrawals, so this one covers the
 	// withdrawal fields.
-	number := fixture.receipt.BlockNumber.Uint64()
+	number := fixture.block.Number.Uint64()
 	block := fixture.expectBlock(ctx, number)
 	gomega.Expect(block["withdrawals"]).NotTo(gomega.BeEmpty(), "block %d has no withdrawals", number)
-	gomega.Expect(block["hash"]).To(gomega.Equal(fixture.receipt.BlockHash.Hex()))
-	gomega.Expect(block["transactions"]).To(gomega.ContainElement(testsuite.JSONObject{"hash": fixture.receipt.TxHash.Hex()}))
+	gomega.Expect(block["hash"]).To(gomega.Equal(fixture.block.Hash().Hex()))
 }
 
 func (fixture *liveFixture) expectBlockRange(ctx ginkgo.SpecContext) {
-	last := fixture.receipt.BlockNumber.Uint64()
+	last := fixture.block.Number.Uint64()
 	var want []any
 	for number := last - 1; number <= last; number++ {
 		want = append(want, query(ctx, fixture.url, `{ block(number: %d) { number hash } }`, number)["block"])

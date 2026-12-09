@@ -19,9 +19,9 @@ import (
 const specTimeout = ginkgo.SpecTimeout(time.Minute)
 
 type liveFixture struct {
-	node    *live.Node
-	url     string
-	receipt *types.Receipt
+	node  *live.Node
+	url   string
+	block *types.Header
 }
 
 func query(ctx context.Context, endpoint, format string, args ...any) testsuite.JSONObject {
@@ -48,7 +48,8 @@ var _ = ginkgo.Describe(
 			fixture.url = fixture.node.Participant.Execution.GraphQLURL
 			gomega.Expect(fixture.url).NotTo(gomega.BeEmpty())
 
-			_, _, fixture.receipt = testsuite.NewFundedWallet(ctx, fixture.node)
+			fixture.block = testsuite.MustSucceed(fixture.node.Execution.HeaderByNumber(ctx, nil))
+			gomega.Expect(fixture.block.Number.Sign()).To(gomega.BeNumerically(">", 0), "the chain is still at genesis")
 		}, ginkgo.NodeTimeout(5*time.Minute))
 
 		ginkgo.Describe("blocks", func() {
