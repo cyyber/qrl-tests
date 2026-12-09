@@ -50,6 +50,7 @@ var _ = ginkgo.Describe(
 	func() {
 		var (
 			node          *live.Node
+			signer        types.Signer
 			sender        qrlwallet.Wallet
 			senderAddress common.Address
 			feeCap, tip   *big.Int
@@ -58,30 +59,48 @@ var _ = ginkgo.Describe(
 			recipient = common.BytesToAddress([]byte("txpool e2e recipient"))
 		)
 
-		// payment sends one planck from the sender.
-		payment := func(nonce uint64, to common.Address, gasFeeCap, gasTipCap *big.Int) *types.Transaction {
+		transfer := func(
+			wallet qrlwallet.Wallet,
+			nonce uint64,
+			to common.Address,
+			value, gasFeeCap, gasTipCap *big.Int,
+		) *types.Transaction {
 			ginkgo.GinkgoHelper()
-			return testsuite.MustSucceed(types.SignNewTx(sender, types.NewZondSigner(node.ChainID), &types.DynamicFeeTx{
+			return testsuite.MustSucceed(types.SignNewTx(wallet, signer, &types.DynamicFeeTx{
 				ChainID:   node.ChainID,
 				Nonce:     nonce,
 				GasTipCap: gasTipCap,
 				GasFeeCap: gasFeeCap,
 				Gas:       params.TxGas,
 				To:        &to,
-				Value:     big.NewInt(1),
+				Value:     value,
 			}))
+		}
+		// payment sends one planck from the sender.
+		payment := func(nonce uint64, to common.Address, gasFeeCap, gasTipCap *big.Int) *types.Transaction {
+			ginkgo.GinkgoHelper()
+			return transfer(sender, nonce, to, big.NewInt(1), gasFeeCap, gasTipCap)
 		}
 
 		ginkgo.BeforeAll(func(ctx ginkgo.SpecContext) {
 			node = testsuite.MustSucceed(testsuite.LoadRuntime().PrimaryNode(ctx))
+			signer = types.NewZondSigner(node.ChainID)
+			head := testsuite.MustSucceed(node.Execution.HeaderByNumber(ctx, nil))
+			tip = testsuite.MustSucceed(node.Execution.SuggestGasTipCap(ctx))
+			// Room for the base fee to double.
+			feeCap = new(big.Int).Mul(head.BaseFee, big.NewInt(2))
+			feeCap.Add(feeCap, tip)
 
 			ginkgo.By("funding a new account to send the transactions")
 			// A stuck transaction blocks its sender's later nonces, so the
 			// shared wallet does not send them.
-			var funding *types.Transaction
-			sender, funding, _ = testsuite.NewFundedWallet(ctx, node)
+			sender = testsuite.MustSucceed(qrlwallet.Generate(qrlwallet.ML_DSA_87))
 			senderAddress = common.Address(sender.GetAddress())
-			feeCap, tip = funding.GasFeeCap(), funding.GasTipCap()
+			funding := big.NewInt(params.Quanta)
+			walletNonce := testsuite.MustSucceed(node.Execution.PendingNonceAt(ctx, node.Address))
+			fund := transfer(node.Wallet, walletNonce, senderAddress, funding, feeCap, tip)
+			gomega.Expect(node.Execution.SendTransaction(ctx, fund)).To(gomega.Succeed())
+			testsuite.MustSucceed(bind.WaitMined(ctx, node.Execution, fund))
 		}, ginkgo.NodeTimeout(2*time.Minute))
 
 		// On a congested network a waiting transaction is first outbid by
