@@ -45,6 +45,7 @@ var _ = ginkgo.Describe(
 
 		startNode := func(ctx ginkgo.SpecContext, name, syncMode string) *syncnode.Node {
 			ginkgo.GinkgoHelper()
+			gomega.Expect(written.Transactions).NotTo(gomega.BeEmpty(), "there is no history to sync")
 			return testsuite.MustSucceed(syncnode.Start(ctx, syncnode.Config{
 				Name:           name,
 				ExecutionImage: runtime.ExecutionImage,
@@ -79,7 +80,6 @@ var _ = ginkgo.Describe(
 		}, ginkgo.SpecTimeout(30*time.Minute))
 
 		ginkgo.It("syncs with the default settings: gqrl in snap mode, Qrysm from genesis", func(ctx ginkgo.SpecContext) {
-			gomega.Expect(written.Transactions).NotTo(gomega.BeEmpty(), "there is no history to sync")
 			snapNode = startNode(ctx, "sync-snap", "snap")
 
 			sync := synccheck.WaitForHead(ctx, snapNode, source, chain)
@@ -124,7 +124,6 @@ var _ = ginkgo.Describe(
 		}, ginkgo.SpecTimeout(15*time.Minute))
 
 		ginkgo.It("syncs with gqrl in full mode and Qrysm from genesis", func(ctx ginkgo.SpecContext) {
-			gomega.Expect(written.Transactions).NotTo(gomega.BeEmpty(), "there is no history to sync")
 			fullNode = startNode(ctx, "sync-full", "full")
 
 			sync := synccheck.WaitForHead(ctx, fullNode, source, chain)
