@@ -29,6 +29,14 @@ func query(ctx context.Context, endpoint, format string, args ...any) testsuite.
 	return testsuite.MustSucceed(graphql.Query(ctx, endpoint, fmt.Sprintf(format, args...)))
 }
 
+// account is the GraphQL account of a JSON-RPC address, which may be null.
+func account(address any) any {
+	if address == nil {
+		return nil
+	}
+	return testsuite.JSONObject{"address": address}
+}
+
 func TestE2E(t *testing.T) {
 	testsuite.Run(t, "GraphQL E2E suite")
 }
