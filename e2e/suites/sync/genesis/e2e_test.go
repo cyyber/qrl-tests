@@ -83,11 +83,8 @@ var _ = ginkgo.Describe(
 			snapNode = startNode(ctx, "sync-snap", "snap")
 
 			sync := synccheck.WaitForHead(ctx, snapNode, source, chain)
-			// gqrl snap syncs the state at a pivot 64 blocks behind the first head it
-			// syncs to, so that head must be more than 64 blocks past genesis. Qrysm,
-			// starting from genesis, sends a forkchoice update only after each batch of
-			// --block-batch-limit (64) blocks, so here gqrl has no pivot and imports
-			// every block. The checkpoint suite covers a snap sync.
+			// Qrysm's first forkchoice head is at most block 64, too low for a snap
+			// pivot, so gqrl imports every block.
 			ginkgo.AddReportEntry("execution sync path", sync.Path.String())
 			gomega.Expect(sync.Path.Downloaded).To(gomega.BeTrue(),
 				"neither qrl_syncing nor the log shows the execution client downloading the chain")
