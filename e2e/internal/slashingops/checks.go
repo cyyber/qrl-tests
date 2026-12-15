@@ -27,19 +27,20 @@ func ExpectSlashedInBlock(
 
 	// The block's own duties change the balance too, and a block at an
 	// epoch's first slot also follows epoch processing, which applies the
-	// attestation rewards of epoch-2.
+	// attestation rewards of epoch-2 and can lower the effective balance that
+	// the penalty and the whistleblower reward are taken at.
 	epoch := val.Chain.Epoch(slot)
-	penalty := spec.InitialPenalty(before.EffectiveBalance)
 	blockChange := testsuite.MustSucceed(val.BlockBalanceChange(ctx, slot))
 	var epochChange int64
 	if slot%val.Chain.SlotsPerEpoch == 0 {
 		reward := testsuite.MustSucceed(val.AttestationReward(ctx, epoch-2))
 		epochChange = reward.Head + reward.Source + reward.Target + reward.Inactivity
 	}
-	want := int64(before.Balance) - int64(penalty) + blockChange + epochChange
+	want := spec.SlashedBalance(before, on, epochChange, blockChange)
 	gomega.Expect(int64(on.Balance)).To(gomega.Equal(want),
-		"balance at slot %d is %d, want %d: %d before, minus the %d shor penalty, plus %d shor from the block's duties and %d from epoch processing",
-		slot, on.Balance, want, before.Balance, penalty, blockChange, epochChange)
+		"balance at slot %d is %d, want %d: %d before, minus the %d shor penalty at a %d shor effective balance (%d at slot %d), plus %d shor from the block's duties and %d from epoch processing",
+		slot, on.Balance, want, before.Balance, spec.InitialPenalty(on.EffectiveBalance), on.EffectiveBalance,
+		before.EffectiveBalance, slot-1, blockChange, epochChange)
 
 	exit := spec.ExitEpoch(epoch)
 	gomega.Expect(on.ExitEpoch).To(gomega.Equal(exit), "exit epoch of a validator slashed in epoch %d", epoch)
@@ -47,7 +48,7 @@ func ExpectSlashedInBlock(
 		"withdrawable epoch of a validator slashed in epoch %d", epoch)
 
 	blockRewards := testsuite.MustSucceed(val.Client.BlockRewards(ctx, strconv.FormatUint(slot, 10)))
-	reward := spec.WhistleblowerReward(before.EffectiveBalance)
+	reward := spec.WhistleblowerReward(on.EffectiveBalance)
 	wantProposerSlashings, wantAttesterSlashings := uint64(0), reward
 	if offense == DoubleProposal {
 		wantProposerSlashings, wantAttesterSlashings = reward, 0
