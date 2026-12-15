@@ -52,10 +52,8 @@ func TestSlashedBalance(t *testing.T) {
 	// Within an epoch the effective balance holds.
 	require.Equal(t, int64(38_750_006_373_676), spec.SlashedBalance(before, before, 0, 6_373_676))
 
-	// At an epoch's first slot, missed votes take the balance below the
-	// hysteresis threshold and epoch processing lowers the effective balance
-	// before the block slashes the validator: the penalty is a 32nd of 39,998
-	// QRL, not of 40,000. The amounts are those of nightly run 49200206159.
+	// At an epoch's first slot, epoch processing lowered the effective balance
+	// before the slashing (nightly 49200206159).
 	on := beacon.Validator{EffectiveBalance: 39_998 * shorPerQRL}
 	require.Equal(t, int64(38_749_064_773_676), spec.SlashedBalance(before, on, -1_004_100_000, 6_373_676))
 }
