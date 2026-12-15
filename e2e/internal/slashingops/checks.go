@@ -27,7 +27,7 @@ func ExpectSlashedInBlock(
 
 	// The block's own duties change the balance too, and a block at an
 	// epoch's first slot also follows epoch processing, which applies the
-	// attestation rewards of epoch-2 and can lower the effective balance that
+	// attestation rewards of epoch-2 and can change the effective balance that
 	// the penalty and the whistleblower reward are taken at.
 	epoch := val.Chain.Epoch(slot)
 	blockChange := testsuite.MustSucceed(val.BlockBalanceChange(ctx, slot))
