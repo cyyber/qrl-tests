@@ -39,6 +39,13 @@ func (spec Spec) InitialPenalty(effectiveBalance uint64) uint64 {
 	return effectiveBalance / spec.minSlashingPenaltyQuotient
 }
 
+// SlashedBalance is the balance after the block that slashes a validator. The
+// penalty is taken at the effective balance at the block, which epoch
+// processing at the block's slot can change.
+func (spec Spec) SlashedBalance(before, on beacon.Validator, epochChange, blockChange int64) int64 {
+	return int64(before.Balance) + epochChange + blockChange - int64(spec.InitialPenalty(on.EffectiveBalance))
+}
+
 // WhistleblowerReward is what the proposer of the block that slashes a
 // validator with effectiveBalance earns.
 func (spec Spec) WhistleblowerReward(effectiveBalance uint64) uint64 {
