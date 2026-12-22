@@ -318,7 +318,8 @@ func TestEngineAuth(t *testing.T) {
 }
 
 func TestPeer(t *testing.T) {
-	const id = "aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899"
+	const id = "aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899" +
+		"aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899"
 	server := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
 		var call struct {
 			ID json.RawMessage `json:"id"`

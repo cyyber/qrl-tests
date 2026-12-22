@@ -1,6 +1,6 @@
 module github.com/cyyber/qrl-tests
 
-go 1.26.5
+go 1.26.12
 
 require (
 	github.com/containerd/errdefs v1.0.0
@@ -16,7 +16,7 @@ require (
 	github.com/onsi/ginkgo/v2 v2.32.0
 	github.com/onsi/gomega v1.42.1
 	github.com/stretchr/testify v1.11.1
-	github.com/theQRL/go-qrllib v0.10.0
+	github.com/theQRL/go-qrllib v0.11.0
 	github.com/urfave/cli/v2 v2.27.5
 	go.yaml.in/yaml/v3 v3.0.4
 	golang.org/x/crypto v0.53.0
@@ -171,4 +171,4 @@ require (
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 )
 
-replace github.com/theQRL/go-qrl => github.com/cyyber/go-qrl v0.3.2-0.20261206194730-9f946fd19fdb
+replace github.com/theQRL/go-qrl => github.com/cyyber/go-qrl v0.3.2-0.20261221164847-ec2090a99ed3
