@@ -1,7 +1,7 @@
 package signing
 
 import (
-	"crypto/sha256"
+	"crypto/sha512"
 	"encoding/binary"
 	"fmt"
 )
@@ -88,7 +88,7 @@ func merkleize(chunks []Root) Root {
 			var pair [RootLength * 2]byte
 			copy(pair[:RootLength], level[index][:])
 			copy(pair[RootLength:], level[index+1][:])
-			level[index/2] = sha256.Sum256(pair[:])
+			level[index/2] = sha512.Sum512(pair[:])
 		}
 		width /= 2
 		level = level[:width]

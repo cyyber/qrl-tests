@@ -3,7 +3,7 @@
 package signing
 
 import (
-	"crypto/sha256"
+	"crypto/sha512"
 	"errors"
 	"fmt"
 
@@ -11,7 +11,7 @@ import (
 )
 
 const (
-	RootLength      = sha256.Size
+	RootLength      = sha512.Size
 	PublicKeyLength = walletmldsa.PKSize
 	SignatureLength = walletmldsa.SigSize
 )
@@ -26,7 +26,7 @@ type (
 )
 
 // ComputeDomain mirrors compute_domain: the domain type followed by the first
-// 28 bytes of the fork data root.
+// 60 bytes of the fork data root.
 func ComputeDomain(domainType DomainType, forkVersion ForkVersion, genesisValidatorsRoot Root) Domain {
 	var version Root
 	copy(version[:4], forkVersion[:])

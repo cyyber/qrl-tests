@@ -24,11 +24,11 @@ func TestDepositRootsMatchQrysm(t *testing.T) {
 	}
 	messageRoot, err := message.HashTreeRoot()
 	require.NoError(t, err)
-	require.Equal(t, "a4b8eccfe461dbc9bcda3524e9bf096aa7b4e245f7eb76cdddcc21a167bd6990", hex.EncodeToString(messageRoot[:]))
+	require.Equal(t, "558c5daaf5a32c505dde3dc2c7128bc784fb1a9336db7cc8280cf955da5e0c54a814e26bae3b8c5d4b82f7c3616a99ba8782bf59b90546c7d6fbc6b29b75fe7b", hex.EncodeToString(messageRoot[:]))
 
 	dataRoot, err := DepositData{DepositMessage: message, Signature: signature}.HashTreeRoot()
 	require.NoError(t, err)
-	require.Equal(t, "91e072b0c1af4f7bdd79634895eadf82ade8ef1e77e7b79d66dd448d0f340123", hex.EncodeToString(dataRoot[:]))
+	require.Equal(t, "850cdf8d8d9db8a22ccb1a0683847b97050f634fc71c2f60312ccd1e63e7c917261e741c7af72f47b6be05366da422bcdf48ed24bdc2787f1ecf0afc80a104ff", hex.EncodeToString(dataRoot[:]))
 }
 
 func TestDepositRootsRejectWrongLengths(t *testing.T) {
@@ -38,7 +38,7 @@ func TestDepositRootsRejectWrongLengths(t *testing.T) {
 
 func TestDepositDomainMatchesQrysm(t *testing.T) {
 	domain := ComputeDomain(DomainDeposit, ForkVersion{0x10, 0x00, 0x00, 0x20}, Root{})
-	require.Equal(t, "0300000014a245e19985c526271213b92ac915999e4bd92e4c4a3c05e19f7557", hex.EncodeToString(domain[:]))
+	require.Equal(t, "0300000055f98a3996e94394a74b637a1cbc59f231966e2b60af5ac56c37eb275913e6fb637233593b13ba04cffbcbabc7dfff382d87899ee58d1baa3c608168", hex.EncodeToString(domain[:]))
 }
 
 func testSeed() common.Seed {

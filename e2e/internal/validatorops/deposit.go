@@ -22,7 +22,7 @@ import (
 
 const depositContractABI = `[
   {"anonymous":false,"inputs":[{"indexed":false,"name":"pubkey","type":"bytes"},{"indexed":false,"name":"withdrawal_recipient","type":"bytes"},{"indexed":false,"name":"amount","type":"bytes"},{"indexed":false,"name":"randao_commitment","type":"bytes"},{"indexed":false,"name":"signature","type":"bytes"},{"indexed":false,"name":"index","type":"bytes"}],"name":"DepositEvent","type":"event"},
-  {"inputs":[{"name":"pubkey","type":"bytes"},{"name":"withdrawal_recipient","type":"bytes"},{"name":"randao_commitment","type":"bytes"},{"name":"signature","type":"bytes"},{"name":"deposit_data_root","type":"bytes32"}],"name":"deposit","outputs":[],"stateMutability":"payable","type":"function"}
+  {"inputs":[{"name":"pubkey","type":"bytes"},{"name":"withdrawal_recipient","type":"bytes"},{"name":"randao_commitment","type":"bytes"},{"name":"signature","type":"bytes"},{"name":"deposit_data_root","type":"bytes64"}],"name":"deposit","outputs":[],"stateMutability":"payable","type":"function"}
 ]`
 
 type depositEvent struct {
